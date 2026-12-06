@@ -1,5 +1,7 @@
 import legal from './legal-terms.generated.json';
 import { TRIAL_DAYS, TRIAL_RECOS } from './trial';
+import { BCP47, type Locale } from './locale';
+import { traduire } from './traduction';
 
 /**
  * Accès au texte légal canonique (généré depuis cellier-vin par
@@ -10,7 +12,13 @@ import { TRIAL_DAYS, TRIAL_RECOS } from './trial';
  * (lui-même tiré de lib/mail/identite.ts du canonique).
  */
 
-export type LangueLegale = 'fr' | 'en';
+/**
+ * Six langues depuis le 2026-12-06. Le français et l'anglais viennent de
+ * l'application (source canonique) ; l'espagnol, le portugais, l'italien et
+ * l'allemand sont des traductions de l'anglais (`lib/traduction.ts`), et le
+ * bandeau de chaque page rappelle que le FRANÇAIS fait foi.
+ */
+export type LangueLegale = Locale;
 
 /**
  * LA DATE D'EFFET, DITE DANS LA LANGUE DE LA PAGE (2026-11-06).
@@ -47,10 +55,22 @@ const VALEURS: Record<string, string> = {
 };
 
 /** Remplace les paramètres ICU `{nom}` d'un texte canonique. */
+/** La date d'effet dans une langue traduite, par `Intl` depuis la date anglaise. */
+function dateTraduite(langue: LangueLegale): string {
+  const d = new Date(`${dateEnAnglais(legal.effectiveDate)} 12:00 UTC`);
+  return d.toLocaleDateString(BCP47[langue], {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 function interpoler(brut: string, langue: LangueLegale, cle: string): string {
   return brut.replace(/\{(\w+)\}/g, (_tout, nom: string) => {
     if (nom === 'date') {
-      return langue === 'en' ? dateEnAnglais(legal.effectiveDate) : legal.effectiveDate;
+      if (langue === 'fr') return legal.effectiveDate;
+      return langue === 'en' ? dateEnAnglais(legal.effectiveDate) : dateTraduite(langue);
     }
     const valeur = VALEURS[nom];
     if (valeur === undefined) throw new Error(`Paramètre légal inconnu : {${nom}} (clé ${cle})`);
@@ -60,7 +80,14 @@ function interpoler(brut: string, langue: LangueLegale, cle: string): string {
 
 /** Une clé des Conditions d'utilisation (`Legal.terms.*` du canonique). */
 export function texteLegal(langue: LangueLegale, cle: string): string {
-  const brut = (legal.terms as Record<LangueLegale, Record<string, string>>)[langue][cle];
+  const sources = legal.terms as Record<'fr' | 'en', Record<string, string>>;
+  const en = sources.en[cle];
+  const brut =
+    langue === 'fr' || langue === 'en'
+      ? sources[langue][cle]
+      : en === undefined
+        ? undefined
+        : traduire(langue, en, sources.fr[cle]);
   if (brut === undefined) throw new Error(`Clé légale absente du généré : ${cle}`);
   return interpoler(brut, langue, cle);
 }
@@ -71,10 +98,23 @@ export function texteLegal(langue: LangueLegale, cle: string): string {
  * Conditions. Même interpolation, mêmes garde-fous.
  */
 export function textePolitique(langue: LangueLegale, cle: string): string {
-  const brut = (legal.privacy as Record<LangueLegale, Record<string, string>>)[langue][cle];
+  const sources = legal.privacy as Record<'fr' | 'en', Record<string, string>>;
+  const en = sources.en[cle];
+  const brut =
+    langue === 'fr' || langue === 'en'
+      ? sources[langue][cle]
+      : en === undefined
+        ? undefined
+        : traduire(langue, en, sources.fr[cle]);
   if (brut === undefined) throw new Error(`Clé de Politique absente du généré : ${cle}`);
   return interpoler(brut, langue, cle);
 }
 
 /** Bandeau des pages légales EN : la version française fait foi. */
 export const NOTICE_EN = legal.enNotice;
+
+/** Le bandeau « le français fait foi », dans la langue de la page. Rien en français. */
+export function avisDeTraduction(langue: LangueLegale): string | null {
+  if (langue === 'fr') return null;
+  return traduire(langue, legal.enNotice);
+}

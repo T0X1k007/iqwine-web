@@ -1,11 +1,11 @@
 'use client';
 
+import { type Bilingue, choisir, localiser } from '@/lib/traduction';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import ScreenshotFrame from '@/components/screenshot/ScreenshotFrame';
 import OctaveDemoVideo from '@/components/sections/OctaveDemoVideo';
 import { useLocale } from '@/lib/i18n';
-import type { Locale } from '@/lib/i18n';
 
 /**
  * SectionTroisMoments, section unique « Partout où vous buvez ».
@@ -24,11 +24,11 @@ import type { Locale } from '@/lib/i18n';
  */
 
 type Moment = {
-  eyebrow: Record<Locale, string>;
-  title: Record<Locale, string>;
-  body: Record<Locale, string>;
+  eyebrow: Bilingue;
+  title: Bilingue;
+  body: Bilingue;
   src: string;
-  alt: Record<Locale, string>;
+  alt: Bilingue;
 };
 
 const MOMENTS: Moment[] = [
@@ -90,12 +90,10 @@ export default function SectionTroisMoments() {
       <FadeInOnScroll>
         <div className="text-center mb-14 sm:mb-20 max-w-3xl mx-auto">
           <div className="iq-eyebrow mb-6">
-            {locale === 'fr' ? 'Partout où vous buvez' : 'Wherever you drink'}
+            {choisir(locale, 'Partout où vous buvez', 'Wherever you drink')}
           </div>
           <h2 className="iq-display italic">
-            {locale === 'fr'
-              ? 'À la maison. En magasin. Au restaurant.'
-              : 'At home. At the store. At the restaurant.'}
+            {choisir(locale, 'À la maison. En magasin. Au restaurant.', 'At home. At the store. At the restaurant.')}
           </h2>
         </div>
       </FadeInOnScroll>
@@ -108,21 +106,21 @@ export default function SectionTroisMoments() {
                 mode="static"
                 frame="iphone"
                 src={m.src}
-                alt={m.alt[locale]}
+                alt={localiser(m.alt, locale)}
                 width={264}
                 rotation={1}
                 glow
               />
               <div className="mt-8 flex items-baseline gap-3 mb-3">
                 <span className="font-body text-[10px] tracking-[0.32em] uppercase text-or/85 tabular-nums">
-                  {m.eyebrow[locale]}
+                  {localiser(m.eyebrow, locale)}
                 </span>
               </div>
               <h3 className="font-[family-name:var(--font-display)] italic text-2xl sm:text-[26px] text-foreground leading-snug mb-4 tracking-[-0.01em] max-w-[260px]">
-                {m.title[locale]}
+                {localiser(m.title, locale)}
               </h3>
               <p className="iq-body text-foreground-dim leading-relaxed max-w-[280px]">
-                {m.body[locale]}
+                {localiser(m.body, locale)}
               </p>
             </article>
           </FadeInOnScroll>
@@ -133,18 +131,14 @@ export default function SectionTroisMoments() {
       <FadeInOnScroll delay={0.35}>
         <div className="mt-16 sm:mt-20 text-center max-w-3xl mx-auto">
           <div className="iq-eyebrow mb-5">
-            {locale === 'fr' ? 'Au restaurant' : 'At the restaurant'}
+            {choisir(locale, 'Au restaurant', 'At the restaurant')}
           </div>
           <p className="font-[family-name:var(--font-display)] text-foreground/90 text-xl sm:text-2xl leading-relaxed">
-            {locale === 'fr'
-              ? 'Vivino note une bouteille. ChatGPT ne voit pas la carte. Octave lit CETTE carte, pour CE plat, dans CE budget, à CETTE table.'
-              : 'Vivino rates a bottle. ChatGPT can’t see the list. Octave reads THIS list, for THIS dish, in THIS budget, at THIS table.'}
+            {choisir(locale, 'Vivino note une bouteille. ChatGPT ne voit pas la carte. Octave lit CETTE carte, pour CE plat, dans CE budget, à CETTE table.', 'Vivino rates a bottle. ChatGPT can’t see the list. Octave reads THIS list, for THIS dish, in THIS budget, at THIS table.')}
           </p>
           <span className="mx-auto mt-7 mb-6 block h-px w-12 bg-or/40" aria-hidden />
           <p className="font-[family-name:var(--font-display)] italic text-or text-lg sm:text-xl leading-relaxed">
-            {locale === 'fr'
-              ? 'Le seul sommelier qui vous suit jusqu’à la table du restaurant.'
-              : 'The only sommelier that follows you to the restaurant table.'}
+            {choisir(locale, 'Le seul sommelier qui vous suit jusqu’à la table du restaurant.', 'The only sommelier that follows you to the restaurant table.')}
           </p>
         </div>
       </FadeInOnScroll>
@@ -159,9 +153,7 @@ export default function SectionTroisMoments() {
       <FadeInOnScroll delay={0.55}>
         <div className="mt-16 sm:mt-20 text-center max-w-2xl mx-auto">
           <p className="font-[family-name:var(--font-display)] italic text-or/90 text-lg sm:text-xl leading-relaxed">
-            {locale === 'fr'
-              ? '« Conçu au Québec, par des amateurs de vin, pour une seule question : quoi ouvrir ce soir ? »'
-              : '"Made in Québec, by wine lovers, for one question: what should you open tonight?"'}
+            {choisir(locale, '« Conçu au Québec, par des amateurs de vin, pour une seule question : quoi ouvrir ce soir ? »', '"Made in Québec, by wine lovers, for one question: what should you open tonight?"')}
           </p>
         </div>
       </FadeInOnScroll>

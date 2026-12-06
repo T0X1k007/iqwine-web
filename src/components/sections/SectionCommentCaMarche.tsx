@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import { useLocale } from '@/lib/i18n';
@@ -12,7 +13,7 @@ import { useLocale } from '@/lib/i18n';
 
 export default function SectionCommentCaMarche() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const steps = [
     t(

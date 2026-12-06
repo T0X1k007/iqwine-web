@@ -1,9 +1,10 @@
 'use client';
 
+import { type Bilingue, choisir, localiser } from '@/lib/traduction';
 import { ArrowRight } from 'lucide-react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
-import { useLocale, type Locale } from '@/lib/i18n';
+import { useLocale } from '@/lib/i18n';
 
 /**
  * SectionPiliers (#piliers), « Les grands piliers » (VISUAL 2.0, 9 mouvements).
@@ -16,7 +17,7 @@ import { useLocale, type Locale } from '@/lib/i18n';
  * ils deviendront les routes landing dédiées quand elles seront construites.
  */
 
-type L = Record<Locale, string>;
+type L = Bilingue;
 type Pilier = {
   num: string;
   href: string; // futur: /octave /apogee /recherche /recevoir
@@ -82,12 +83,10 @@ export default function SectionPiliers() {
       <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
         <FadeInOnScroll>
           <div className="iq-eyebrow mb-5">
-            {locale === 'fr' ? 'Les grands piliers' : 'The pillars'}
+            {choisir(locale, 'Les grands piliers', 'The pillars')}
           </div>
           <h2 className="iq-h1 italic">
-            {locale === 'fr'
-              ? 'Quatre chapitres, un seul sommelier.'
-              : 'Four chapters, one sommelier.'}
+            {choisir(locale, 'Quatre chapitres, un seul sommelier.', 'Four chapters, one sommelier.')}
           </h2>
         </FadeInOnScroll>
       </div>
@@ -121,16 +120,16 @@ export default function SectionPiliers() {
                     </span>
                     <span className="h-px w-10 bg-or/30 shrink-0" aria-hidden />
                   </div>
-                  <h3 className="iq-h2 italic mt-4">{p.name[locale]}</h3>
+                  <h3 className="iq-h2 italic mt-4">{localiser(p.name, locale)}</h3>
                 </div>
 
                 {/* Émotion + tagline + line + lien */}
                 <div className="max-w-md text-center">
-                  <div className="iq-eyebrow mb-4">{p.emotion[locale]}</div>
-                  <p className="iq-lead">{p.tagline[locale]}</p>
-                  <p className="mt-3 iq-body text-foreground-dim">{p.line[locale]}</p>
+                  <div className="iq-eyebrow mb-4">{localiser(p.emotion, locale)}</div>
+                  <p className="iq-lead">{localiser(p.tagline, locale)}</p>
+                  <p className="mt-3 iq-body text-foreground-dim">{localiser(p.line, locale)}</p>
                   <span className="mt-6 inline-flex items-center gap-2 font-body text-[13px] font-medium tracking-[0.02em] text-or transition-transform duration-300 group-hover:translate-x-1">
-                    {locale === 'fr' ? 'Découvrir' : 'Discover'}
+                    {choisir(locale, 'Découvrir', 'Discover')}
                     <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
                   </span>
                 </div>

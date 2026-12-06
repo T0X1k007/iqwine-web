@@ -6,6 +6,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbLd, faqPageDepuis } from '@/lib/structured-data';
 import { FAQ_SOMMELIER } from '@/lib/octave-verifiable';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/locale';
+import { choisir } from '@/lib/traduction';
 
 /**
  * /sommelier-ia — REFONTE v3 (conception LOCK, Eric 2026-08-13). La page de
@@ -41,8 +42,8 @@ export default async function OctavePage({ params }: ParamsLocale) {
       <JsonLd
         data={[
           breadcrumbLd(l, [
-            { nom: l === 'fr' ? 'Accueil' : 'Home', chemin: '/' },
-            { nom: l === 'fr' ? 'Octave, sommelier IA' : 'Octave, AI sommelier', chemin: '/sommelier-ia' },
+            { nom: choisir(l, 'Accueil', 'Home'), chemin: '/' },
+            { nom: choisir(l, 'Octave, sommelier IA', 'Octave, AI sommelier'), chemin: '/sommelier-ia' },
           ]),
           faqPageDepuis(l, '/sommelier-ia', FAQ_SOMMELIER),
         ]}

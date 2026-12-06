@@ -53,6 +53,8 @@
  * que le produit, mais en décrivant une mécanique qui n'existe pas.
  */
 
+import type { Bilingue } from "@/lib/traduction";
+
 /**
  * ⚠️ LE COMPTEUR SE DIT « CONSEIL PERSONNALISÉ D'OCTAVE » (Eric, 2026-09-13).
  *
@@ -134,7 +136,7 @@ export const TRIAL_PLAN_ID = "standard";
  *
  * Elle vit au SECOND niveau : balisage (`RegisterAction`), pages de fonctions.
  */
-export const TRIAL_FULL: Record<SiteLocale, string> = {
+export const TRIAL_FULL: Bilingue = {
   fr: `${TRIAL_DAYS} jours, avec ${TRIAL_RECOS} conseils personnalisés d’Octave inclus`,
   en: `${TRIAL_DAYS} days, with ${TRIAL_RECOS} pieces of personalized advice from Octave included`,
 };
@@ -161,7 +163,7 @@ export const TRIAL_FULL: Record<SiteLocale, string> = {
  * concept là où il faudrait encore le nommer. NE PAS la remettre sur un
  * bouton sans rouvrir la question du quatrième objet.
  */
-export const TRIAL_CTA: Record<SiteLocale, string> = {
+export const TRIAL_CTA: Bilingue = {
   fr: "Essai gratuit",
   en: "Free trial",
 };
@@ -174,7 +176,7 @@ export const TRIAL_CTA: Record<SiteLocale, string> = {
  * laisserait croire que le 25e conseil ferme l'essai, ce que l'application ne
  * fait plus depuis le 2026-11-03.
  */
-export const TRIAL_SHORT: Record<SiteLocale, string> = {
+export const TRIAL_SHORT: Bilingue = {
   fr: `${TRIAL_DAYS} jours et ${TRIAL_RECOS} conseils`,
   en: `${TRIAL_DAYS} days and ${TRIAL_RECOS} pieces of advice`,
 };
@@ -253,7 +255,7 @@ export const TRIAL_SHORT: Record<SiteLocale, string> = {
  *    choisissez votre forfait » laisserait supposer qu'il faut payer ; nommer
  *    le Gratuit d'abord dit le contraire sans avoir à le plaider.
  */
-export const SIGNUP_SUB: Record<SiteLocale, string> = {
+export const SIGNUP_SUB: Bilingue = {
   fr: `Découvrez le forfait Passionné gratuitement pendant ${TRIAL_DAYS} jours. Ensuite, à vous de choisir : continuer gratuitement ou profiter pleinement d’Octave avec Passionné ou Premium.`,
   en: `Discover the Enthusiast plan free for ${TRIAL_DAYS} days. Then it’s your choice: keep going for free, or get the most out of Octave with Enthusiast or Premium.`,
 };
@@ -265,7 +267,7 @@ export const SIGNUP_SUB: Record<SiteLocale, string> = {
  * et sans carte. Il ne nomme pas le Standard — délibérément. Le nommer ferait
  * du bénéfice une offre, donc un choix, donc le quatrième objet interdit.
  */
-export const SIGNUP_CTA: Record<SiteLocale, string> = {
+export const SIGNUP_CTA: Bilingue = {
   fr: "Commencer gratuitement",
   en: "Start for free",
 };
@@ -280,7 +282,7 @@ export const SIGNUP_CTA: Record<SiteLocale, string> = {
  * navigation d'un iPhone SE. Le libellé plein s'affiche dès qu'il y a la
  * place, et se replie en dessous.
  */
-export const SIGNUP_CTA_TINY: Record<SiteLocale, string> = {
+export const SIGNUP_CTA_TINY: Bilingue = {
   fr: "Commencer",
   en: "Start free",
 };
@@ -292,13 +294,13 @@ export const SIGNUP_CTA_TINY: Record<SiteLocale, string> = {
  * ferait croire que le Standard fait partie du Gratuit ; « offert » décrit un
  * cadeau daté, ce qu'il est.
  */
-export const TRIAL_ON_SIGNUP: Record<SiteLocale, string> = {
+export const TRIAL_ON_SIGNUP: Bilingue = {
   fr: `Passionné offert ${TRIAL_DAYS} jours`,
   en: `Enthusiast free for ${TRIAL_DAYS} days`,
 };
 
 /** Le même bénéfice, forme PLEINE — chapeaux, preuves, réponses. */
-export const TRIAL_ON_SIGNUP_FULL: Record<SiteLocale, string> = {
+export const TRIAL_ON_SIGNUP_FULL: Bilingue = {
   fr: `Passionné offert les ${TRIAL_DAYS} premiers jours`,
   en: `Enthusiast included for your first ${TRIAL_DAYS} days`,
 };
@@ -310,7 +312,7 @@ export const TRIAL_ON_SIGNUP_FULL: Record<SiteLocale, string> = {
  * archive en lecture seule, ni prélèvement. Aucune de ces trois lectures ne
  * doit pouvoir se déduire de la copie du site.
  */
-export const TRIAL_ENDS_FREE: Record<SiteLocale, string> = {
+export const TRIAL_ENDS_FREE: Bilingue = {
   fr: `Après ${TRIAL_DAYS} jours, continuez gratuitement à 0 $, ou choisissez Passionné ou Premium. Aucune carte requise.`,
   en: `After ${TRIAL_DAYS} days, keep going for free at $0, or choose Enthusiast or Premium. No card required.`,
 };
@@ -339,25 +341,25 @@ export const TRIAL_ENDS_FREE: Record<SiteLocale, string> = {
  * aucune grille n'est visible dans un résultat de recherche (décision d'Eric,
  * 2026-09-14). Ne pas « finir le travail » en les migrant aussi.
  */
-export const SIGNUP_REASSURANCE_BASE: Record<SiteLocale, string> = {
+export const SIGNUP_REASSURANCE_BASE: Bilingue = {
   fr: `Inscription gratuite · ${TRIAL_ON_SIGNUP.fr}`,
   en: `Free sign-up · ${TRIAL_ON_SIGNUP.en}`,
 };
 
 /** La forme complète, celle qui convient partout où rien de plus n'est utile. */
-export const SIGNUP_REASSURANCE: Record<SiteLocale, string> = {
+export const SIGNUP_REASSURANCE: Bilingue = {
   fr: `${SIGNUP_REASSURANCE_BASE.fr} · Sans carte`,
   en: `${SIGNUP_REASSURANCE_BASE.en} · No card`,
 };
 
 /** La permanence du Gratuit, forme courte : bandeau, en-tête de comparatif. */
-export const FREE_ALWAYS: Record<SiteLocale, string> = {
+export const FREE_ALWAYS: Bilingue = {
   fr: "Toujours gratuit",
   en: "Always free",
 };
 
 /** La même, tournée vers l'échéance qu'il n'a pas. */
-export const FREE_NO_END: Record<SiteLocale, string> = {
+export const FREE_NO_END: Bilingue = {
   fr: "Sans date de fin",
   en: "No end date",
 };
@@ -365,7 +367,7 @@ export const FREE_NO_END: Record<SiteLocale, string> = {
 /**
  * « 14 jours », forme NOMINALE — celle qui suit un verbe ou tient seule.
  */
-export const TRIAL_DAYS_LABEL: Record<SiteLocale, string> = {
+export const TRIAL_DAYS_LABEL: Bilingue = {
   fr: `${TRIAL_DAYS} jours`,
   en: `${TRIAL_DAYS} days`,
 };
@@ -382,7 +384,7 @@ export const TRIAL_DAYS_LABEL: Record<SiteLocale, string> = {
  * Même réflexe que « pieces of personalized advice » : un mot anglais ne se
  * déduit pas du français, il se décide.
  */
-export const TRIAL_DAYS_ADJ: Record<SiteLocale, string> = {
+export const TRIAL_DAYS_ADJ: Bilingue = {
   fr: `de ${TRIAL_DAYS} jours`,
   en: `${TRIAL_DAYS}-day`,
 };
@@ -410,7 +412,7 @@ export const TRIAL_DAYS_ADJ: Record<SiteLocale, string> = {
  * Les nombres sont tous dérivés, aucun n'est écrit à la main — c'est la garde
  * qui a manqué à « deux mois offerts ».
  */
-export const TRIAL_MECHANICS: Record<SiteLocale, string> = {
+export const TRIAL_MECHANICS: Bilingue = {
   fr: `Pendant ${TRIAL_DAYS} jours, vous profitez des fonctionnalités du Passionné, avec ${TRIAL_RECOS} conseils personnalisés d’Octave inclus. Si vous les utilisez tous avant la fin, seuls les conseils d’Octave s’arrêtent : votre cave et le reste du Passionné restent à vous jusqu’au bout des ${TRIAL_DAYS} jours.
 
 Ces ${TRIAL_DAYS} jours peuvent aussi s’allonger : chaque palier de cave franchi, ${TRIAL_BOTTLE_TIERS.slice(0, -1).join(", ")} puis ${TRIAL_BOTTLE_TIERS.at(-1)} bouteilles, ajoute ${TRIAL_TIER_BONUS_DAYS} jours, jusqu’à ${TRIAL_MAX_BONUS_DAYS} jours de plus, soit ${TRIAL_DAYS_MAX} jours au total.`,

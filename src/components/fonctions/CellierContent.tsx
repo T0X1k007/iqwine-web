@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir, formater } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -88,7 +90,7 @@ function CellierVisuelAnime({ t }: { t: (fr: string, en: string) => string }) {
 
 export default function CellierContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <main>
@@ -187,8 +189,9 @@ export default function CellierContent() {
                   className="font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {t('Votre cave entre ', 'Your cellar gets in ')}
-                  <span className="text-bordeaux-jour">{t('en un geste.', 'with one gesture.')}</span>
+                  {riche(t('Votre cave entre <s>en un geste.</s>', 'Your cellar gets in <s>with one gesture.</s>'), {
+                    s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+                  })}
                 </h2>
                 <p className="mt-4 max-w-[50ch] text-[15.5px] leading-relaxed text-encre-2">
                   {t(
@@ -316,8 +319,9 @@ export default function CellierContent() {
                   className="font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {t('Une mémoire, ', 'A memory, ')}
-                  <span className="text-or">{t('pas un registre.', 'not a ledger.')}</span>
+                  {riche(t('Une mémoire, <s>pas un registre.</s>', 'A memory, <s>not a ledger.</s>'), {
+                    s: (morceau) => <span className="text-or">{morceau}</span>,
+                  })}
                 </h2>
                 <p className="mt-4 max-w-[42ch] font-[family-name:var(--font-display)] text-[19px] italic leading-snug text-foreground sm:text-[21px]">
                   {t(
@@ -375,13 +379,16 @@ export default function CellierContent() {
                 className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
                 style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}
               >
-                {t(`Gratuit jusqu’à ${FREE_PLAN.maxBottles} bouteilles. `, `Free up to ${FREE_PLAN.maxBottles} bottles. `)}
+                {formater(t('Gratuit jusqu’à {n} bouteilles. ', 'Free up to {n} bottles. '), { n: FREE_PLAN.maxBottles })}
                 <span className="text-bordeaux-jour">{t('Sans date de fin.', 'No end date.')}</span>
               </h2>
               <p className="mt-4 max-w-[50ch] text-[15.5px] leading-relaxed text-encre-2">
-                {t(
-                  `Le forfait Gratuit n’expire pas et ne demande aucune carte : ${FREE_PLAN.maxBottles} bouteilles, ${FREE_PLAN.monthlyRecommendations} conseils personnalisés d’Octave par mois, une personne. Entrer, ranger ou importer vos bouteilles n’utilise aucun conseil. Pour une plus grande cave ou plus de conseils, il y a le Passionné et le Premium.`,
-                  `The Free plan never expires and asks for no card: ${FREE_PLAN.maxBottles} bottles, ${FREE_PLAN.monthlyRecommendations} pieces of personalized advice from Octave per month, one person. Adding, organizing or importing bottles never uses any advice. For a bigger cellar or more advice, there’s Enthusiast and Premium.`,
+                {formater(
+                  t(
+                    'Le forfait Gratuit n’expire pas et ne demande aucune carte : {bouteilles} bouteilles, {conseils} conseils personnalisés d’Octave par mois, une personne. Entrer, ranger ou importer vos bouteilles n’utilise aucun conseil. Pour une plus grande cave ou plus de conseils, il y a le Passionné et le Premium.',
+                    'The Free plan never expires and asks for no card: {bouteilles} bottles, {conseils} pieces of personalized advice from Octave per month, one person. Adding, organizing or importing bottles never uses any advice. For a bigger cellar or more advice, there’s Enthusiast and Premium.',
+                  ),
+                  { bouteilles: FREE_PLAN.maxBottles, conseils: FREE_PLAN.monthlyRecommendations },
                 )}
               </p>
               <LocaleLink
@@ -400,8 +407,9 @@ export default function CellierContent() {
                 className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
                 style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}
               >
-                {t('Sur iPhone, Android ', 'On iPhone, Android ')}
-                <span className="text-bordeaux-jour">{t('et le web.', 'and the web.')}</span>
+                {riche(t('Sur iPhone, Android <s>et le web.</s>', 'On iPhone, Android <s>and the web.</s>'), {
+                  s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+                })}
               </h2>
               <p className="mt-4 max-w-[50ch] text-[15.5px] leading-relaxed text-encre-2">
                 {t(
@@ -452,11 +460,10 @@ export default function CellierContent() {
                 <Button variant="primary" size="lg">{t(SIGNUP_CTA.fr, SIGNUP_CTA.en)}</Button>
               </a>
               <p className="mt-4 text-[13px] tracking-wide text-encre-3">
-                {t(
-                  // Objection propre à la page cellier, gardée en fin de ligne.
-                  `${SIGNUP_REASSURANCE.fr} · Aucune cave à saisir à la main`,
-                  `${SIGNUP_REASSURANCE.en} · No cellar to type in by hand`,
-                )}
+                {t(SIGNUP_REASSURANCE.fr, SIGNUP_REASSURANCE.en)}
+                {' · '}
+                {/* Objection propre à la page cellier, gardée en fin de ligne. */}
+                {t('Aucune cave à saisir à la main', 'No cellar to type in by hand')}
               </p>
             </div>
             <div className="mx-auto mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[14px]">

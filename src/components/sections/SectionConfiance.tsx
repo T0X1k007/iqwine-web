@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { Lock, MapPin, Server } from 'lucide-react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -24,7 +25,7 @@ import { TESTIMONIALS } from '@/lib/testimonials';
 
 export default function SectionConfiance() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const badges = [
     { icon: <FleurDeLys size={26} />, label: t('Québec-natif', 'Québec-native') },
@@ -59,7 +60,7 @@ export default function SectionConfiance() {
           <FadeInOnScroll key={item.name} delay={0.12 + i * 0.1} className="h-full">
             <figure className="flex h-full flex-col rounded-2xl border border-border-strong bg-card p-7">
               <blockquote className="font-[family-name:var(--font-display)] italic text-foreground text-lg leading-relaxed flex-1">
-                « {locale === 'fr' ? item.quoteFr : item.quoteEn} »
+                « {choisir(locale, item.quoteFr, item.quoteEn)} »
               </blockquote>
               <figcaption className="mt-6 flex items-baseline gap-2">
                 <span className="text-foreground font-medium">{item.name}</span>

@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -115,7 +117,7 @@ const COURBE = 'M0,86 C110,84 180,70 250,42 C310,18 350,12 420,12 C490,12 540,26
 
 export default function ApogeeContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const reduced = useReducedMotion();
 
   // Fail-visible : le serveur rend l'état FINAL ; l'animation ne s'arme
@@ -310,8 +312,9 @@ export default function ApogeeContent() {
                 className="text-center font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(26px, 3.8vw, 44px)' }}
               >
-                {t('Quatre repères, ', 'Four markers, ')}
-                <span className="text-or">{t('une seule fenêtre.', 'one window.')}</span>
+                {riche(t('Quatre repères, <s>une seule fenêtre.</s>', 'Four markers, <s>one window.</s>'), {
+                  s: (morceau) => <span className="text-or">{morceau}</span>,
+                })}
               </h2>
             </FadeInOnScroll>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -369,8 +372,9 @@ export default function ApogeeContent() {
                 className="font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(26px, 3.8vw, 44px)' }}
               >
-                {t('Chaque bouteille vous dit ', 'Every bottle tells you ')}
-                <span className="text-or">{t('où elle en est.', 'where it stands.')}</span>
+                {riche(t('Chaque bouteille vous dit <s>où elle en est.</s>', 'Every bottle tells you <s>where it stands.</s>'), {
+                  s: (morceau) => <span className="text-or">{morceau}</span>,
+                })}
               </h2>
               <p className="mx-auto mt-4 max-w-[52ch] text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
                 {t(

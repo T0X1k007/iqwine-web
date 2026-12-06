@@ -16,14 +16,12 @@
  * loin des 10 ms du plan gratuit qui avaient arrêté la tentative d'août.
  */
 import {
-  DEFAULT_LOCALE,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
   isLocale,
   localePath,
   negotiateLocale,
-  resoudreAlias,
-  segmentCanonique,
+  cheminNuVersLocalise,
   splitLocalePath,
 } from '../src/lib/locale';
 import { enTetesDeSecurite } from '../src/lib/regles-de-bord';
@@ -56,12 +54,7 @@ function langue(requete: Request, url: URL): Response | null {
 
   const cible = new URL(url);
   if (rest !== '/') {
-    const [premier, ...suite] = rest.replace(/^\//, '').split('/');
-    const canoniqueEn = segmentCanonique(premier ?? '', 'en');
-    cible.pathname =
-      premier && canoniqueEn !== premier
-        ? localePath(['', canoniqueEn, ...suite].join('/'), 'en')
-        : localePath(resoudreAlias(rest), DEFAULT_LOCALE);
+    cible.pathname = cheminNuVersLocalise(rest);
     return redirection(cible, 308);
   }
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir, localiser } from '@/lib/traduction';
 import { useState } from 'react';
 import { ImageStatique } from '@/components/ui/ImageStatique';
 import { MapPin, Sun, ChevronLeft, Heart, Wine, Search } from 'lucide-react';
@@ -56,7 +57,7 @@ export default function DemoPhone({
   locale: Locale;
   caption?: string;
 }) {
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const [imgError, setImgError] = useState(false);
   const isCave = card.source === 'cave';
   const photo = WINE_PHOTOS[card.producer];
@@ -177,7 +178,7 @@ export default function DemoPhone({
                 {t('Octave recommande', 'Octave recommends')}
               </p>
               <p className="font-[family-name:var(--font-display)] text-foreground text-[14px] leading-relaxed line-clamp-3">
-                {card.why[locale]}
+                {localiser(card.why, locale)}
               </p>
             </div>
 

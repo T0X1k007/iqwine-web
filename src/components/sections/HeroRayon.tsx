@@ -1,5 +1,8 @@
 'use client';
 
+import BulleInternationale from '@/components/international/BulleInternationale';
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import Button from '@/components/ui/Button';
 import LigneAccord from '@/components/ui/LigneAccord';
 import BadgesPlateformes from '@/components/ui/BadgesPlateformes';
@@ -157,7 +160,7 @@ function SceneRayon() {
 
 export default function HeroRayon() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const ctaLabel = CTA_VERS_STORE
     ? t('Télécharger iQWine', 'Download iQWine')
@@ -181,6 +184,7 @@ export default function HeroRayon() {
             titre restait collé sous la barre quelle que soit la hauteur
             d'écran (168 px, mesuré à 800, 1000 et 1200 px de haut). */}
         <div className="my-auto max-w-[760px]">
+          <BulleInternationale />
           <h1
             className="font-[family-name:var(--font-display)] font-medium leading-[1.04] tracking-[-0.025em] text-encre"
             style={{ fontSize: 'clamp(40px, 6.2vw, 84px)' }}
@@ -188,8 +192,9 @@ export default function HeroRayon() {
             {t('Vous ne cherchez plus un bon vin.', "You're no longer looking for a good wine.")}
             <br />
             <span className="text-bordeaux-jour">
-              {t('Vous cherchez ', "You're looking for ")}
-              <em>{t('le vôtre.', 'yours.')}</em>
+              {riche(t('Vous cherchez <em>le vôtre.</em>', "You're looking for <em>yours.</em>"), {
+                em: (c) => <em>{c}</em>,
+              })}
             </span>
           </h1>
 

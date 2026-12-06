@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import Logo from '@/components/ui/Logo';
 import { useLocale } from '@/lib/i18n';
@@ -18,7 +19,7 @@ type FooterLink = { label: string; href: string };
 
 export default function Footer() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const fonctions: FooterLink[] = [
     { label: t('Choisir un vin', 'Choosing a wine'), href: '/choisir-un-vin' },

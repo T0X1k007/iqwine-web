@@ -1,5 +1,7 @@
 "use client";
 
+import { choisir, formater, localiser } from "@/lib/traduction";
+import { BCP47 } from '@/lib/locale';
 import LocaleLink from "@/components/ui/LocaleLink";
 import OctaveWordmark from "@/components/octave/OctaveWordmark";
 import {
@@ -142,7 +144,7 @@ const COMPARE_COLUMNS = GRILLE;
 
 export default function TarifsContent() {
   const { locale } = useLocale();
-  const t: T = (fr, en) => (locale === "fr" ? fr : en);
+  const t: T = (fr, en) => choisir(locale, fr, en);
 
   /**
    * LES QUATRE LIGNES QUI DIFFÈRENT VRAIMENT, toutes lues dans `plans.ts`.
@@ -193,7 +195,7 @@ export default function TarifsContent() {
       cells: COMPARE_COLUMNS.map((p) =>
         p.maxBottles < 0
           ? t("Illimité", "Unlimited")
-          : p.maxBottles.toLocaleString(locale === "en" ? "en-CA" : "fr-CA"),
+          : p.maxBottles.toLocaleString(BCP47[locale]),
       ),
     },
     {
@@ -470,9 +472,9 @@ export default function TarifsContent() {
                   ait besoin à cet endroit — on vient de comparer, il reste à
                   savoir ce qu'on risque. */}
               <p className="mt-4 text-[13px] leading-relaxed tracking-wide text-foreground-faint">
-                {t(
-                  `${TRIAL_ON_SIGNUP_FULL.fr}, sans carte. Ensuite, vous choisissez.`,
-                  `${TRIAL_ON_SIGNUP_FULL.en}, no card. Then you choose.`,
+                {formater(
+                  t('{essai}, sans carte. Ensuite, vous choisissez.', '{essai}, no card. Then you choose.'),
+                  { essai: t(TRIAL_ON_SIGNUP_FULL.fr, TRIAL_ON_SIGNUP_FULL.en) },
                 )}
               </p>
             </div>
@@ -493,7 +495,7 @@ export default function TarifsContent() {
       >
         <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {REASSURANCE.map((r, i) => {
-            const [title, body] = locale === "fr" ? r.fr : r.en;
+            const [title, body] = localiser(r, locale);
             const Icon = r.icon;
             return (
               <FadeInOnScroll key={i} delay={Math.min(i * 0.06, 0.24)}>

@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import LocaleLink from '@/components/ui/LocaleLink';
 import Button from '@/components/ui/Button';
@@ -35,7 +36,7 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 
 export default function SectionResolution() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const ctaLabel = CTA_VERS_STORE
     ? t('Télécharger iQWine', 'Download iQWine')

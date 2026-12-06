@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import Button from '@/components/ui/Button';
 import LocaleLink from '@/components/ui/LocaleLink';
@@ -23,7 +24,7 @@ import { ArrowRight } from 'lucide-react';
 /** La carte de preuve, le Compagnon d'achat, thème clair, dessiné. */
 function CartePreuve() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <div className="rounded-[18px] border border-encre/10 bg-[#fdfaf3] p-4 shadow-[0_34px_80px_-30px_rgba(36,27,20,0.55)] sm:p-5">
@@ -78,7 +79,7 @@ function CartePreuve() {
 
 export default function SectionRayonMagasin() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <section id="rayon" className="mouvement-jour relative">

@@ -1,15 +1,16 @@
 'use client';
 
+import { choisir, localiser, type Bilingue } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import FilmPlayer from '@/components/film/FilmPlayer';
 import Button from '@/components/ui/Button';
-import { useLocale, type Locale } from '@/lib/i18n';
+import { useLocale } from '@/lib/i18n';
 import { buildSignupUrl } from '@/lib/constants';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 
 /** Les 7 scènes du film = les chapitres produit. */
-const CHAPTERS: { num: string; label: Record<Locale, string> }[] = [
+const CHAPTERS: { num: string; label: Bilingue }[] = [
   { num: '01', label: { fr: 'L’ouverture', en: 'The pour' } },
   { num: '02', label: { fr: 'Le sommelier', en: 'The sommelier' } },
   { num: '03', label: { fr: 'L’apogée', en: 'The peak' } },
@@ -21,7 +22,7 @@ const CHAPTERS: { num: string; label: Record<Locale, string> }[] = [
 
 export default function LeFilmContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <main className="relative overflow-hidden">
@@ -75,7 +76,7 @@ export default function LeFilmContent() {
               className="inline-flex items-baseline gap-2 font-body text-[12px] tracking-[0.04em] text-foreground-dim"
             >
               <span className="tabular-nums text-or/70">{c.num}</span>
-              {c.label[locale]}
+              {localiser(c.label, locale)}
             </span>
           ))}
         </div>

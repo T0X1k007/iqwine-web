@@ -1,5 +1,7 @@
 "use client";
 
+import { choisir, type Bilingue, localiser, formater } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import LocaleLink from "@/components/ui/LocaleLink";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
@@ -63,8 +65,8 @@ interface PlanCopy {
    * sortie de « Passionné », les trois noms sont identiques dans les deux
    * langues.
    */
-  tagline: Record<Locale, string>;
-  features: Array<Record<Locale, string>>;
+  tagline: Bilingue;
+  features: Array<Bilingue>;
 }
 
 /**
@@ -179,7 +181,7 @@ export default function Pricing({
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">(
     "yearly",
   );
-  const t = (fr: string, en: string) => (locale === "fr" ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const selectPeriod = (period: "monthly" | "yearly") => {
     setBillingPeriod(period);
@@ -205,9 +207,7 @@ export default function Pricing({
           <p
             className={`mx-auto max-w-2xl font-[family-name:var(--font-display)] text-[17px] italic leading-relaxed sm:text-lg ${jour ? "text-or-jour" : "text-or"}`}
           >
-            {locale === "fr"
-              ? "« Pour le prix d’une belle bouteille, un sommelier qui vous accompagne, soir après soir. »"
-              : '"For the price of a fine bottle, a sommelier by your side, night after night."'}
+            {choisir(locale, "« Pour le prix d’une belle bouteille, un sommelier qui vous accompagne, soir après soir. »", '"For the price of a fine bottle, a sommelier by your side, night after night."')}
           </p>
         </div>
       </FadeInOnScroll>
@@ -422,16 +422,21 @@ export default function Pricing({
         <p
           className={`mx-auto mt-12 max-w-xl text-center text-[13.5px] ${jour ? "text-encre-2" : "iq-small text-foreground-dim"}`}
         >
-          {t("Plus de quatre membres ? ", "More than four members? ")}
-          <LocaleLink
-            href="/contact"
-            className={`underline underline-offset-4 ${jour ? "text-bordeaux-jour hover:text-or-jour" : "text-or hover:text-or/80"}`}
-          >
-            {t("Écrivez-nous", "Write to us")}
-          </LocaleLink>
-          {t(
-            ", on compose l’accès qu’il vous faut.",
-            ", we’ll tailor the right access.",
+          {riche(
+            t(
+              "Plus de quatre membres ? <lien>Écrivez-nous</lien>, on compose l’accès qu’il vous faut.",
+              "More than four members? <lien>Write to us</lien>, we’ll tailor the right access.",
+            ),
+            {
+              lien: (c) => (
+                <LocaleLink
+                  href="/contact"
+                  className={`underline underline-offset-4 ${jour ? "text-bordeaux-jour hover:text-or-jour" : "text-or hover:text-or/80"}`}
+                >
+                  {c}
+                </LocaleLink>
+              ),
+            },
           )}
         </p>
       </FadeInOnScroll>
@@ -451,9 +456,7 @@ export default function Pricing({
           <p
             className={`font-body text-[10px] uppercase leading-relaxed tracking-[0.22em] ${jour ? "text-encre-3" : "text-foreground-faint"}`}
           >
-            {locale === "fr"
-              ? "Aucune carte requise · Résiliable en tout temps · TPS et TVQ en sus"
-              : "No credit card required · Cancel anytime · GST/QST extra"}
+            {choisir(locale, "Aucune carte requise · Résiliable en tout temps · TPS et TVQ en sus", "No credit card required · Cancel anytime · GST/QST extra")}
           </p>
         </div>
       </FadeInOnScroll>
@@ -477,7 +480,7 @@ function PlanCard({
   const copy = COPY[plan.id];
   const highlight = plan.highlight ?? false;
   const isYearly = billingPeriod === "yearly";
-  const t = (fr: string, en: string) => (locale === "fr" ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   /**
    * ── LE CAS PRIX ZÉRO, OBLIGATOIRE DEPUIS QUE LE GRATUIT EST UNE CARTE ────
@@ -566,7 +569,7 @@ function PlanCard({
         <p
           className={`text-[14px] leading-snug sm:min-h-[2.75rem] ${jour ? "text-encre-2" : "iq-small text-foreground-dim"}`}
         >
-          {copy.tagline[locale]}
+          {localiser(copy.tagline, locale)}
         </p>
       </div>
 
@@ -625,9 +628,9 @@ function PlanCard({
               className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${jour ? "text-encre-2" : "text-foreground-dim"}`}
             >
               <span>
-                {t(
-                  `Facturé ${formatPriceCadShort(plan.priceYearlyCents, locale)} $ annuellement.`,
-                  `Billed $${formatPriceCadShort(plan.priceYearlyCents, locale)} yearly.`,
+                {formater(
+                  t('Facturé {montant} $ annuellement.', 'Billed ${montant} yearly.'),
+                  { montant: formatPriceCadShort(plan.priceYearlyCents, locale) },
                 )}
               </span>
               <span
@@ -689,29 +692,47 @@ function PlanCard({
         <p
           className={`text-[14px] leading-snug ${jour ? "text-encre-2" : "text-foreground"}`}
         >
-          <span
-            className={`tabular-nums font-medium ${jour ? "text-encre" : ""}`}
-          >
-            {plan.monthlyRecommendations}
-          </span>{" "}
           {/* « advice » est indénombrable en anglais : « pieces of », sans quoi
               le nombre qui précède rendrait « 50 personalized advice ». */}
-          {t(
-            "conseils personnalisés d’Octave / mois",
-            "pieces of personalized advice / month",
+          {riche(
+            formater(
+              t(
+                "<n>{n}</n> conseils personnalisés d’Octave / mois",
+                "<n>{n}</n> pieces of personalized advice / month",
+              ),
+              { n: plan.monthlyRecommendations },
+            ),
+            {
+              n: (c) => (
+                <span
+                  className={`tabular-nums font-medium ${jour ? "text-encre" : ""}`}
+                >
+                  {c}
+                </span>
+              ),
+            },
           )}
         </p>
         <p
           className={`text-[14px] leading-snug ${jour ? "text-encre-2" : "text-foreground-dim"}`}
         >
-          <span
-            className={`tabular-nums font-medium ${jour ? "text-encre" : ""}`}
-          >
-            {plan.includedUsers}
-          </span>{" "}
-          {plan.includedUsers > 1
-            ? t("utilisateurs inclus", "users included")
-            : t("utilisateur", "user")}
+          {riche(
+            formater(
+              plan.includedUsers > 1
+                ? t("<n>{n}</n> utilisateurs inclus", "<n>{n}</n> users included")
+                : t("<n>{n}</n> utilisateur", "<n>{n}</n> user"),
+              { n: plan.includedUsers },
+            ),
+            {
+              n: (c) => (
+                <span
+                  className={`tabular-nums font-medium ${jour ? "text-encre" : ""}`}
+                >
+                  {c}
+                </span>
+              ),
+            },
+          )}
         </p>
       </div>
 
@@ -737,7 +758,7 @@ function PlanCard({
 
       <ul className="flex flex-col gap-3.5 mb-9 flex-1">
         {copy.features.map((feature) => (
-          <li key={feature[locale]} className="flex items-start gap-3">
+          <li key={localiser(feature, locale)} className="flex items-start gap-3">
             <Check
               size={16}
               strokeWidth={2}
@@ -746,7 +767,7 @@ function PlanCard({
             <span
               className={`text-[14px] leading-snug ${jour ? "text-encre-2" : "iq-small text-foreground-dim"}`}
             >
-              {feature[locale]}
+              {localiser(feature, locale)}
             </span>
           </li>
         ))}
@@ -815,10 +836,9 @@ function PlanCard({
           >
             {gratuit
               ? t(SIGNUP_CTA.fr, SIGNUP_CTA.en)
-              : t(
-                  `Choisir ${planLabel(plan.id, "fr")}`,
-                  `Choose ${planLabel(plan.id, "en")}`,
-                )}
+              : formater(t("Choisir {forfait}", "Choose {forfait}"), {
+                  forfait: planLabel(plan.id, locale),
+                })}
             <ArrowRight size={16} strokeWidth={1.75} />
           </Button>
         </a>

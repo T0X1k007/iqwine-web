@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir, localiser } from '@/lib/traduction';
 import { ArrowRight, Wine, Heart, MapPin, ScanLine, Check } from 'lucide-react';
 import OctaveAnneau from '@/components/octave/OctaveAnneau';
 import Button from '@/components/ui/Button';
@@ -168,7 +169,7 @@ const ROTATOR_TESTIMONIALS = TESTIMONIALS.map((item) => ({
 
 export default function OctaveContent() {
   const { locale } = useLocale();
-  const t: T = (fr, en) => (locale === 'fr' ? fr : en);
+  const t: T = (fr, en) => choisir(locale, fr, en);
 
   // « Voir Octave en action » : 3 scènes, 3 vins distincts (bulles / rouge /
   // blanc hors-cave), mises en scène variées pour ne pas dupliquer le bloc de la home.
@@ -309,7 +310,7 @@ export default function OctaveContent() {
           </FadeInOnScroll>
           <div className="space-y-10">
             {MOMENTS.map((m, i) => {
-              const [title, body] = locale === 'fr' ? m.fr : m.en;
+              const [title, body] = localiser(m, locale);
               return (
                 <FadeInOnScroll key={i} delay={Math.min(i * 0.04, 0.2)}>
                   <div>
@@ -380,8 +381,8 @@ export default function OctaveContent() {
           </FadeInOnScroll>
           <div className="grid gap-6 md:grid-cols-3">
             {PILLARS.map((p, i) => {
-              const [title, body] = locale === 'fr' ? p.fr : p.en;
-              const points = locale === 'fr' ? p.points.fr : p.points.en;
+              const [title, body] = localiser(p, locale);
+              const points = localiser(p.points, locale);
               const Icon = p.icon;
               return (
                 <FadeInOnScroll key={i} delay={Math.min(i * 0.08, 0.24)}>
@@ -422,7 +423,7 @@ export default function OctaveContent() {
           </FadeInOnScroll>
           <FadeInOnScroll delay={0.1}>
             <p className="text-center font-[family-name:var(--font-display)] italic text-foreground/90 text-xl sm:text-2xl max-w-2xl mx-auto mb-10">
-              {COMPARISON.question[locale]}
+              {localiser(COMPARISON.question, locale)}
             </p>
           </FadeInOnScroll>
           <div className="grid gap-6 md:grid-cols-2 items-stretch">
@@ -431,7 +432,7 @@ export default function OctaveContent() {
                 <p className="font-body text-[11px] tracking-[0.18em] uppercase text-foreground-faint mb-4">
                   {t('Un assistant générique', 'A generic assistant')}
                 </p>
-                <p className="text-muted-foreground text-[16px] leading-relaxed">{COMPARISON.generic[locale]}</p>
+                <p className="text-muted-foreground text-[16px] leading-relaxed">{localiser(COMPARISON.generic, locale)}</p>
                 <p className="mt-5 text-[13px] text-foreground-faint italic">
                   {t('Vrai, mais ne connaît ni votre cave, ni vos goûts, ni ce qui est disponible près de vous.', 'True, but it knows neither your cellar, your taste, nor what’s available near you.')}
                 </p>
@@ -443,7 +444,7 @@ export default function OctaveContent() {
                   <OctaveAnneau size={18} className="text-or-soft shrink-0" ariaLabel="" />
                   Octave
                 </p>
-                <p className="font-[family-name:var(--font-display)] text-foreground text-[17px] leading-relaxed">{COMPARISON.octave[locale]}</p>
+                <p className="font-[family-name:var(--font-display)] text-foreground text-[17px] leading-relaxed">{localiser(COMPARISON.octave, locale)}</p>
                 <p className="mt-5 text-[13px] text-or/90 italic">
                   {t('Votre bouteille, à son apogée, ou la bonne, disponible près de vous.', 'Your bottle, at its peak, or the right one, available near you.')}
                 </p>
@@ -472,10 +473,10 @@ export default function OctaveContent() {
               <FadeInOnScroll key={i} delay={Math.min(i * 0.06, 0.24)}>
                 <figure className="h-full rounded-2xl border border-white/5 bg-white/[0.015] p-7">
                   <figcaption className="iq-eyebrow mb-4">
-                    {locale === 'fr' ? ex.label.fr : ex.label.en}
+                    {t(ex.label.fr, ex.label.en)}
                   </figcaption>
                   <blockquote className="font-[family-name:var(--font-display)] text-foreground/90 text-[17px] leading-relaxed">
-                    {locale === 'fr' ? ex.fr : ex.en}
+                    {t(ex.fr, ex.en)}
                   </blockquote>
                 </figure>
               </FadeInOnScroll>

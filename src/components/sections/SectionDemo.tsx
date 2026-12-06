@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -23,7 +24,7 @@ import { SIGNUP_REASSURANCE } from '@/lib/trial';
 export default function SectionDemo() {
   const { locale } = useLocale();
   const reduced = useReducedMotion();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const [meal, setMeal] = useState<DemoMeal>('lasagne');
   const [source, setSource] = useState<DemoSource>('both');

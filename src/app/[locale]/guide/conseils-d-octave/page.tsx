@@ -6,6 +6,7 @@ import { breadcrumbLd, faqPageDepuis } from '@/lib/structured-data';
 import { GUIDE_CONSEILS, questionsDe } from '@/lib/guide';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/locale';
 import { TEXTES_GUIDE_CONSEILS as TEXTES } from '@/lib/guide-meta';
+import { choisir, localiser } from '@/lib/traduction';
 
 /**
  * Page thématique du Guide d'Octave (lot P7, audit du 2026-11-06). Toutes les
@@ -25,9 +26,9 @@ export default async function Page({ params }: ParamsLocale) {
       <JsonLd
         data={[
           breadcrumbLd(l, [
-            { nom: l === 'fr' ? 'Accueil' : 'Home', chemin: '/' },
-            { nom: l === 'fr' ? 'Le Guide d’Octave' : 'Octave’s Guide', chemin: '/guide' },
-            { nom: GUIDE_CONSEILS.titre[l], chemin: GUIDE_CONSEILS.path },
+            { nom: choisir(l, 'Accueil', 'Home'), chemin: '/' },
+            { nom: choisir(l, 'Le Guide d’Octave', 'Octave’s Guide'), chemin: '/guide' },
+            { nom: localiser(GUIDE_CONSEILS.titre, l), chemin: GUIDE_CONSEILS.path },
           ]),
           faqPageDepuis(l, GUIDE_CONSEILS.path, questionsDe(GUIDE_CONSEILS)),
         ]}

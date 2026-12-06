@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { pageMetadata, type ParamsLocale } from '@/lib/page-metadata';
 import CarteContent from '@/components/fonctions/CarteContent';
 import { TRIAL_SHORT } from '@/lib/trial';
-import { BCP47, type Locale } from '@/lib/locale';
+import { BCP47, DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/locale';
+import { localiser, type Bilingue } from '@/lib/traduction';
 
 /**
  * /carte-des-vins — page Fonction n°4 (conception LOCK avec amendements,
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: ParamsLocale): Promise<Metada
  * balisage décrivait la page dans une autre langue que la sienne. Ils suivent
  * désormais la langue servie, et `inLanguage` la déclare.
  */
-const DEMO_TEXTES = {
+const DEMO_TEXTES: Bilingue<{ name: string; description: string }> = {
   fr: {
     name: 'Octave met en évidence les vins faits pour votre palais',
     description:
@@ -49,13 +50,13 @@ const DEMO_TEXTES = {
     description:
       'A real demonstration: the wines Octave picks, each with its reason in one sentence.',
   },
-} as const;
+};
 
 function demoJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    ...DEMO_TEXTES[locale],
+    ...localiser(DEMO_TEXTES, locale),
     inLanguage: BCP47[locale],
     thumbnailUrl: 'https://iqwine.ai/video/octave-demo-poster.jpg',
     contentUrl: 'https://iqwine.ai/video/octave-demo.mp4',
@@ -68,7 +69,7 @@ function demoJsonLd(locale: Locale) {
 
 export default async function CartePage({ params }: ParamsLocale) {
   const { locale: brut } = await params;
-  const locale: Locale = brut === 'en' ? 'en' : 'fr';
+  const locale: Locale = isLocale(brut) ? brut : DEFAULT_LOCALE;
   return (
     <>
       <script

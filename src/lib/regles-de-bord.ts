@@ -26,13 +26,21 @@ function environnement(): Record<string, string | undefined> {
 }
 
 /**
- * Les pages dont le slug anglais DIFFÈRE du nom de dossier. Ce sont les seules
- * qui demandent une réécriture et une redirection ; `contact` et `beta`, dont
- * le mot est le même dans les deux langues, n'ont besoin de rien.
+ * Le même principe pour TOUTES les langues dont le slug diffère du dossier
+ * (2026-12-06) : anglais, espagnol, portugais, italien, allemand. Le français
+ * n'y figure jamais, ses slugs SONT les noms de dossier.
+ *
+ * Trié du chemin le plus profond au moins profond : l'export Cloudflare
+ * déplace `guide/votre-cave` avant `guide`, sinon le dossier parent
+ * emporterait l'enfant sous son ancien nom.
  */
-export const SLUGS_ANGLAIS = Object.entries(SEGMENTS)
-  .filter(([dossier, slugs]) => slugs.en !== dossier)
-  .map(([dossier, slugs]) => ({ dossier, en: slugs.en }));
+export const SLUGS_TRADUITS = Object.entries(SEGMENTS)
+  .flatMap(([dossier, slugs]) =>
+    (Object.entries(slugs) as [string, string][])
+      .filter(([langue, slug]) => langue !== 'fr' && slug !== dossier)
+      .map(([langue, slug]) => ({ langue, dossier, slug })),
+  )
+  .sort((a, b) => b.dossier.split('/').length - a.dossier.split('/').length);
 
 /**
  * Content Security Policy, stricte mais compatible avec Next.js, framer-motion,
@@ -106,7 +114,11 @@ export function redirectionsPermanentes(origine = ''): { source: string; destina
   const o = origine.replace(/\/$/, '');
   return [
     // Les anciens slugs anglais (nom de dossier) vers le slug public.
-    ...SLUGS_ANGLAIS.map(({ dossier, en }) => ({ source: `/en/${dossier}`, destination: `${o}/en/${en}` })),
+    // Idem pour toutes les langues traduites : `/es/tarifs` serait un doublon de `/es/precios`.
+    ...SLUGS_TRADUITS.map(({ langue, dossier, slug }) => ({
+      source: `/${langue}/${dossier}`,
+      destination: `${o}/${langue}/${slug}`,
+    })),
     // /recevoir absorbée par /accord-mets-vins (Eric, 2026-08-13).
     { source: '/fr/recevoir', destination: `${o}/fr/accord-mets-vins` },
     { source: '/en/recevoir', destination: `${o}/en/wine-pairing` },

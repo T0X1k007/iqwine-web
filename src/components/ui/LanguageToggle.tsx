@@ -1,6 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
+import { ChevronDown, Globe } from 'lucide-react';
+import { choisir } from '@/lib/traduction';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/lib/i18n';
 import {
@@ -9,6 +12,8 @@ import {
   LOCALE_COOKIE_MAX_AGE,
   alternatePath,
   BCP47,
+  HREFLANG,
+  LOCALE_NAME,
   type Locale,
 } from '@/lib/locale';
 
@@ -36,11 +41,43 @@ import {
  * bout, et c'est précisément ce qu'on cherche à lui apprendre.
  */
 
-const LIBELLE: Record<Locale, string> = { fr: 'FR', en: 'EN' };
-
+/**
+ * SIX LANGUES : un menu, plus une rangée de boutons (2026-12-06).
+ *
+ * Six codes côte à côte ne tiennent pas dans la barre d'un téléphone. Le
+ * sélecteur devient un menu compact : le globe et le code de la langue
+ * servie, puis la liste, chaque langue écrite DANS SA PROPRE LANGUE
+ * (« Deutsch », jamais « Allemand ») : c'est le seul mot que le visiteur
+ * perdu dans une langue qu'il ne lit pas saura reconnaître.
+ *
+ * `<details>` plutôt qu'un état React : le menu s'ouvre et ses liens
+ * fonctionnent sans JavaScript, comme le voulait déjà la version à liens.
+ * Le script n'ajoute que la fermeture au clic extérieur et à Échap.
+ */
 export default function LanguageToggle() {
   const { locale } = useLocale();
   const pathname = usePathname() ?? '/';
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function fermer(e: Event) {
+      const d = menu.current;
+      if (!d?.open) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Escape') return;
+        d.open = false;
+        d.querySelector('summary')?.focus();
+        return;
+      }
+      if (!d.contains(e.target as Node)) d.open = false;
+    }
+    document.addEventListener('pointerdown', fermer);
+    document.addEventListener('keydown', fermer);
+    return () => {
+      document.removeEventListener('pointerdown', fermer);
+      document.removeEventListener('keydown', fermer);
+    };
+  }, []);
 
   /**
    * Mémorise le choix MANUEL, il prévaut ensuite sur `Accept-Language` lors
@@ -48,40 +85,56 @@ export default function LanguageToggle() {
    * lui-même, le cookie n'est qu'un souvenir.
    */
   function memoriser(cible: Locale) {
+    if (menu.current) menu.current.open = false;
     if (typeof document === 'undefined') return;
     document.cookie = `${LOCALE_COOKIE}=${cible}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax; Secure`;
   }
 
   return (
-    <div
-      role="group"
-      aria-label={locale === 'fr' ? 'Langue' : 'Language'}
-      className="flex items-center rounded-md border border-border overflow-hidden font-body text-[11px] font-medium tracking-[0.16em]"
-    >
-      {LOCALES.map((l) => {
-        const actif = l === locale;
-        return (
-          <Link
-            key={l}
-            href={alternatePath(pathname, l)}
-            hrefLang={BCP47[l]}
-            onClick={() => memoriser(l)}
-            aria-current={actif ? 'true' : undefined}
-            lang={BCP47[l]}
-            className={`px-2.5 py-1.5 transition-colors duration-[140ms] ease-[cubic-bezier(.2,.8,.2,1)] ${
-              actif
-                ? // Même défaut que les boutons dorés : l'ivoire sur l'or ne
-                  // donnait que 1,68 de contraste, pour 4,5 exigés, et ici sur
-                  // du 11 px, la taille la plus fragile de la page. `on-gold`
-                  // porte le ratio à 9,8.
-                  'bg-or text-on-gold'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {LIBELLE[l]}
-          </Link>
-        );
-      })}
-    </div>
+    <details ref={menu} className="relative group">
+      <summary
+        aria-label={`${choisir(locale, 'Langue', 'Language')} : ${LOCALE_NAME[locale]}`}
+        className="flex cursor-pointer list-none items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 font-body text-[11px] font-medium tracking-[0.16em] text-muted-foreground transition-colors duration-[140ms] hover:text-foreground [&::-webkit-details-marker]:hidden"
+      >
+        <Globe aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.6} />
+        <span>{locale.toUpperCase()}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className="h-3 w-3 transition-transform duration-[140ms] group-open:rotate-180"
+          strokeWidth={1.6}
+        />
+      </summary>
+      <ul
+        className="absolute right-0 z-50 mt-2 min-w-[11rem] overflow-hidden rounded-lg border border-border bg-papier py-1 shadow-xl"
+      >
+        {LOCALES.map((l) => {
+          const actif = l === locale;
+          return (
+            <li key={l}>
+              <Link
+                href={alternatePath(pathname, l)}
+                hrefLang={HREFLANG[l]}
+                lang={BCP47[l]}
+                onClick={() => memoriser(l)}
+                aria-current={actif ? 'true' : undefined}
+                className={`flex items-center justify-between gap-4 px-4 py-2.5 font-body text-[13px] transition-colors duration-[140ms] ${
+                  actif
+                    ? 'text-encre font-semibold'
+                    : 'text-encre-2 hover:bg-or/10 hover:text-encre'
+                }`}
+              >
+                <span>{LOCALE_NAME[l]}</span>
+                <span
+                  aria-hidden="true"
+                  className={`text-[10px] tracking-[0.16em] ${actif ? 'text-bordeaux-jour' : 'text-encre-2/60'}`}
+                >
+                  {actif ? '✓' : l.toUpperCase()}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }

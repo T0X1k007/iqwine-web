@@ -1,6 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import { ArrowRight } from 'lucide-react';
 import OctaveAnneau from '@/components/octave/OctaveAnneau';
 import SectionWrapper from '@/components/ui/SectionWrapper';
@@ -21,7 +22,7 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 
 export default function SectionSaq() {
   const { locale } = useLocale();
-  const t = <T extends ReactNode>(fr: T, en: T) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <SectionWrapper id="saq" tone="light" withDivider rhythm="standard">
@@ -51,8 +52,8 @@ export default function SectionSaq() {
           </p>
           <p className="mt-4 font-body text-[10px] tracking-[0.22em] uppercase text-foreground-faint">
             {t(
-              <>Un réseau de magasins, partout au Québec</>,
-              <>A network of stores, across Québec</>,
+              'Un réseau de magasins, partout au Québec',
+              'A network of stores, across Québec',
             )}
           </p>
         </FadeInOnScroll>
@@ -98,8 +99,8 @@ export default function SectionSaq() {
               </span>
               <span>
                 {t(
-                  <>En magasin · Outremont · Disponible en tablette</>,
-                  <>Store · Outremont · In stock in-store</>,
+                  'En magasin · Outremont · Disponible en tablette',
+                  'Store · Outremont · In stock in-store',
                 )}
               </span>
             </div>
@@ -115,17 +116,12 @@ export default function SectionSaq() {
               {t('Octave répond', 'Octave answers')}
             </figcaption>
             <blockquote className="font-[family-name:var(--font-display)] italic text-or text-lg sm:text-xl leading-relaxed">
-              {t(
-                <>
-                  « Près de vous, le Guigal Côtes-du-Rhône à{' '}
-                  <span className="tabular-nums not-italic">24,50 $</span> est en
-                  tablette, charnu, épicé, parfait ce soir. »
-                </>,
-                <>
-                  “Near you, the Guigal Côtes-du-Rhône at{' '}
-                  <span className="tabular-nums not-italic">$24.50</span> is on the
-                  shelf, fleshy, spiced, perfect tonight.”
-                </>,
+              {riche(
+                t(
+                  '« Près de vous, le Guigal Côtes-du-Rhône à <prix>24,50 $</prix> est en tablette, charnu, épicé, parfait ce soir. »',
+                  '“Near you, the Guigal Côtes-du-Rhône at <prix>$24.50</prix> is on the shelf, fleshy, spiced, perfect tonight.”',
+                ),
+                { prix: (c) => <span className="tabular-nums not-italic">{c}</span> },
               )}
             </blockquote>
           </figure>

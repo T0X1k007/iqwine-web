@@ -52,3 +52,6 @@ src_backup_*/
 # développement ; les dérivés, eux, sont versionnés dans public/.
 /sources-photos/
 /sources-videos/
+
+# Fichiers de travail de la traduction (collecte, lots), régénérables
+/traductions/

@@ -1,5 +1,5 @@
 import { FREE_PLAN, PREMIUM_PLAN } from '@/lib/plans';
-import type { Locale } from '@/lib/locale';
+import type { Bilingue } from '@/lib/traduction';
 
 /**
  * LE GUIDE D'OCTAVE, VERSION PUBLIQUE (audit du 2026-11-06, lot P7).
@@ -27,7 +27,7 @@ import type { Locale } from '@/lib/locale';
  * Google lit est mot pour mot ce que la page affiche.
  */
 
-export type Texte = Record<Locale, string>;
+export type Texte = Bilingue;
 
 export interface QuestionGuide {
   /** L'intention d'origine dans l'app (traçabilité), sert aussi d'ancre. */

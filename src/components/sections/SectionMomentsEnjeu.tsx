@@ -1,11 +1,11 @@
 'use client';
 
+import { choisir, type Bilingue, localiser } from '@/lib/traduction';
 import { ArrowRight } from 'lucide-react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import Button from '@/components/ui/Button';
 import { useLocale } from '@/lib/i18n';
-import type { Locale } from '@/lib/i18n';
 import { buildSignupUrl } from '@/lib/constants';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 
@@ -21,14 +21,14 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
  */
 
 type Moment = {
-  eyebrow: Record<Locale, string>;
-  body: Record<Locale, string>;
+  eyebrow: Bilingue;
+  body: Bilingue;
 };
 
 /** Frise apogée, 3 états, le langage EST l'argument (ni graphique, ni %). */
 type ApogeeState = {
-  label: Record<Locale, string>;
-  body: Record<Locale, string>;
+  label: Bilingue;
+  body: Bilingue;
 };
 
 const APOGEE_STATES: ApogeeState[] = [
@@ -88,7 +88,7 @@ const MOMENTS: Moment[] = [
 
 export default function SectionMomentsEnjeu() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <SectionWrapper id="moments-enjeu" tone="light" withDivider rhythm="standard">
@@ -122,11 +122,11 @@ export default function SectionMomentsEnjeu() {
                 </span>
                 <span className="h-px w-6 bg-or/40 shrink-0" aria-hidden />
                 <span className="font-body text-[10px] tracking-[0.28em] uppercase text-or/85">
-                  {m.eyebrow[locale]}
+                  {localiser(m.eyebrow, locale)}
                 </span>
               </div>
               <p className="iq-body text-foreground-dim leading-relaxed flex-1">
-                {m.body[locale]}
+                {localiser(m.body, locale)}
               </p>
             </article>
           </FadeInOnScroll>
@@ -162,11 +162,11 @@ export default function SectionMomentsEnjeu() {
                   </span>
                   <span className="h-px w-6 bg-or/40 shrink-0" aria-hidden />
                   <span className="font-body text-[10px] tracking-[0.28em] uppercase text-or/85">
-                    {s.label[locale]}
+                    {localiser(s.label, locale)}
                   </span>
                 </div>
                 <p className="iq-body text-foreground-dim leading-relaxed flex-1">
-                  {s.body[locale]}
+                  {localiser(s.body, locale)}
                 </p>
               </article>
             </FadeInOnScroll>

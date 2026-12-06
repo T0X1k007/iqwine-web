@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion, useInView } from 'framer-motion';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -57,7 +59,7 @@ function TypeVoix({ texte, actif }: { texte: string; actif: boolean }) {
 export default function SommelierContent() {
   const { locale } = useLocale();
   const reduced = useReducedMotion();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   // Déclenchement de la voix : montée + entrée au viewport + motion permise.
   const [monte, setMonte] = useState(false);
@@ -91,9 +93,13 @@ export default function SommelierContent() {
                 className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em] text-encre"
                 style={{ fontSize: 'clamp(34px, 5vw, 60px)' }}
               >
-                {t('Le sommelier qui apprend', 'The sommelier who learns')}
-                <br />
-                <span className="text-bordeaux-jour">{t('votre goût.', 'your taste.')}</span>
+                {riche(
+                  t(
+                    'Le sommelier qui apprend<br/><s>votre goût.</s>',
+                    'The sommelier who learns<br/><s>your taste.</s>',
+                  ),
+                  { br: () => <br />, s: (c) => <span className="text-bordeaux-jour">{c}</span> },
+                )}
               </h1>
               <p className="mt-5 max-w-[52ch] text-[16.5px] leading-relaxed text-encre-2 md:text-[17.5px]">
                 {t(
@@ -214,8 +220,9 @@ export default function SommelierContent() {
                 className="max-w-[26ch] font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
                 style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
               >
-                {t('Chaque dégustation ', 'Every tasting ')}
-                <span className="text-bordeaux-jour">{t('lui apprend quelque chose.', 'teaches him something.')}</span>
+                {riche(t('Chaque dégustation <s>lui apprend quelque chose.</s>', 'Every tasting <s>teaches him something.</s>'), {
+                  s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+                })}
               </h2>
               <p className="mt-4 max-w-[58ch] text-[15.5px] leading-relaxed text-encre-2">
                 {t(
@@ -406,8 +413,9 @@ export default function SommelierContent() {
                 className="max-w-[30ch] font-[family-name:var(--font-display)] font-medium leading-[1.14] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(26px, 3.8vw, 42px)' }}
               >
-                {t('La confiance vient aussi de ', 'Trust also comes from ')}
-                <span className="text-or">{t('ce qu’il ne fait pas.', 'what he doesn’t do.')}</span>
+                {riche(t('La confiance vient aussi de <s>ce qu’il ne fait pas.</s>', 'Trust also comes from <s>what he doesn’t do.</s>'), {
+                  s: (morceau) => <span className="text-or">{morceau}</span>,
+                })}
               </h2>
             </FadeInOnScroll>
 
@@ -481,8 +489,9 @@ export default function SommelierContent() {
                 className="mt-3 max-w-[30ch] font-[family-name:var(--font-display)] font-medium leading-[1.14] tracking-[-0.02em]"
                 style={{ fontSize: 'clamp(26px, 3.8vw, 42px)' }}
               >
-                {t('Ce qu’Octave ne fait jamais : ', 'What Octave never does: ')}
-                <span className="text-or">{t('vous inventer un vin.', 'make up a wine.')}</span>
+                {riche(t('Ce qu’Octave ne fait jamais : <s>vous inventer un vin.</s>', 'What Octave never does: <s>make up a wine.</s>'), {
+                  s: (morceau) => <span className="text-or">{morceau}</span>,
+                })}
               </h2>
               <p className="mt-4 max-w-[60ch] text-[15.5px] leading-relaxed text-muted-foreground">
                 {t(

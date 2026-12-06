@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -36,7 +38,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 export default function AccordsContent() {
   const { locale } = useLocale();
   const reduced = useReducedMotion();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const [meal, setMeal] = useState<DemoMeal>('lasagne');
   const [source, setSource] = useState<DemoSource>('both');
@@ -363,8 +365,9 @@ export default function AccordsContent() {
                   className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {t('Chaque repas, ', 'Every meal, ')}
-                  <span className="text-or">{t('son fil de vins.', 'its thread of wines.')}</span>
+                  {riche(t('Chaque repas, <s>son fil de vins.</s>', 'Every meal, <s>its thread of wines.</s>'), {
+                    s: (morceau) => <span className="text-or">{morceau}</span>,
+                  })}
                 </h2>
                 <p className="mt-4 max-w-[50ch] text-[15.5px] leading-relaxed text-muted-foreground">
                   {t(

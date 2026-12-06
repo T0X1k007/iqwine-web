@@ -45,7 +45,7 @@ export default function HeroTrustBar() {
             >
               {title}
             </span>
-            {lines.map((line) => (
+            {lines.map((line: string) => (
               <span
                 key={line}
                 className="text-[13px] text-muted-foreground leading-snug"

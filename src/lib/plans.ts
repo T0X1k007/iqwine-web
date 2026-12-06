@@ -1,3 +1,6 @@
+import { BCP47, type Locale } from "@/lib/locale";
+import { choisir, formater, localiser, type Bilingue } from "@/lib/traduction";
+
 /**
  * SOURCE DE VÉRITÉ UNIQUE, forfaits commerciaux iQWine (site marketing).
  * Aucune duplication de valeurs ailleurs dans le repo marketing : la grille,
@@ -261,16 +264,16 @@ export const GRILLE: MarketingPlan[] = [FREE_PLAN, ...PLANS];
  */
 export function maxBottlesLabel(
   plan: MarketingPlan,
-  locale: "fr" | "en",
+  locale: Locale,
 ): string {
   if (plan.maxBottles < 0)
-    return locale === "en" ? "Unlimited bottles" : "Bouteilles illimitées";
-  const n = plan.maxBottles.toLocaleString(locale === "en" ? "en-CA" : "fr-CA");
-  return locale === "en" ? `Up to ${n} bottles` : `Jusqu'à ${n} bouteilles`;
+    return choisir(locale, "Bouteilles illimitées", "Unlimited bottles");
+  const n = plan.maxBottles.toLocaleString(BCP47[locale]);
+  return formater(choisir(locale, "Jusqu'à {n} bouteilles", "Up to {n} bottles"), { n });
 }
 
 /** « 14,95 » (fr) / « 14.95 » (en) depuis des cents. */
-export function formatPriceCad(cents: number, locale: "fr" | "en"): string {
+export function formatPriceCad(cents: number, locale: Locale): string {
   const v = (cents / 100).toFixed(2);
   return locale === "fr" ? v.replace(".", ",") : v;
 }
@@ -287,7 +290,7 @@ export function formatPriceCad(cents: number, locale: "fr" | "en"): string {
  */
 export function formatPriceCadShort(
   cents: number,
-  locale: "fr" | "en",
+  locale: Locale,
 ): string {
   if (cents % 100 === 0) return String(Math.round(cents / 100));
   return formatPriceCad(cents, locale);
@@ -391,12 +394,17 @@ export const COMMON_BASE_NOTE = {
  */
 export function annualSavingsSentence(
   plan: MarketingPlan,
-  locale: "fr" | "en",
+  locale: Locale,
 ): string {
   const montant = formatPriceCad(annualSavingsCents(plan), locale);
-  return locale === "fr"
-    ? `Économisez ${montant} $ comparativement à 12 mois au tarif mensuel.`
-    : `Save $${montant} compared with 12 months at the monthly rate.`;
+  return formater(
+    choisir(
+      locale,
+      "Économisez {montant} $ comparativement à 12 mois au tarif mensuel.",
+      "Save ${montant} compared with 12 months at the monthly rate.",
+    ),
+    { montant },
+  );
 }
 
 /**
@@ -421,7 +429,7 @@ export function annualSavingsSentence(
  * revenus et deux jeux de price IDs, pour un mot. Voir
  * `docs/libelle-forfait-localise.md`.
  */
-const PLAN_LABELS: Record<PlanId, Record<"fr" | "en", string>> = {
+const PLAN_LABELS: Record<PlanId, Bilingue> = {
   gratuit: { fr: "Gratuit", en: "Free" },
   // « Passionné » / « Enthusiast » depuis le 2026-09-15, sous l'identifiant
   // `standard` (voir `PlanId`), qui NE BOUGE PAS : ni le type, ni `?plan=standard`,
@@ -439,6 +447,6 @@ const PLAN_LABELS: Record<PlanId, Record<"fr" | "en", string>> = {
   pro: { fr: "Premium", en: "Premium" },
 };
 
-export function planLabel(id: PlanId, locale: "fr" | "en"): string {
-  return PLAN_LABELS[id][locale];
+export function planLabel(id: PlanId, locale: Locale): string {
+  return localiser(PLAN_LABELS[id], locale);
 }

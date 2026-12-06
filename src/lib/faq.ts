@@ -13,6 +13,7 @@ import {
   formatPriceCad,
   planLabel,
 } from "@/lib/plans";
+import type { Bilingue } from "@/lib/traduction";
 
 /**
  * Les chiffres de la réponse « Pourquoi choisir l'annuel ? » sont DÉRIVÉS.
@@ -49,8 +50,8 @@ function annuel(locale: "fr" | "en"): string {
  * plus propre, elle est la condition d'éligibilité.
  */
 export const FAQ: {
-  q: Record<"fr" | "en", string>;
-  a: Record<"fr" | "en", string>;
+  q: Bilingue;
+  a: Bilingue;
 }[] = [
   {
     /**

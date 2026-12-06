@@ -3,6 +3,7 @@ import { FAQ } from '@/lib/faq';
 import { TRIAL_DAYS, TRIAL_FULL } from '@/lib/trial';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/constants';
 import { BCP47, SITE_ORIGIN, absoluteUrl, type Locale } from '@/lib/locale';
+import { choisir, formater, localiser, type Bilingue } from '@/lib/traduction';
 
 /**
  * DONNÉES STRUCTURÉES — dérivées des sources typées, jamais écrites à la main.
@@ -79,16 +80,17 @@ export function organizationLd(locale: Locale) {
     name: 'iQWine',
     url: SITE,
     logo: `${SITE}/icon.png`,
-    description:
-      locale === 'en'
-        ? 'The AI sommelier that knows what to open, what to buy and what to order.'
-        : 'Le sommelier IA qui sait quoi ouvrir, quoi acheter et quoi commander.',
+    description: choisir(
+      locale,
+      'Le sommelier IA qui sait quoi ouvrir, quoi acheter et quoi commander.',
+      'The AI sommelier that knows what to open, what to buy and what to order.',
+    ),
     areaServed: { '@type': 'AdministrativeArea', name: 'Québec, Canada' },
     knowsLanguage: ['fr-CA', 'en-CA'],
     founder: {
       '@type': 'Person',
       name: 'Mégane Bigras',
-      jobTitle: locale === 'en' ? 'Founder of iQWine' : 'Fondatrice d’iQWine',
+      jobTitle: choisir(locale, 'Fondatrice d’iQWine', 'Founder of iQWine'),
       url: absoluteUrl('/notre-maison', locale),
     },
     sameAs: [...PROFILS_OFFICIELS],
@@ -137,10 +139,18 @@ export function softwareApplicationLd(locale: Locale) {
     // fonctionnalités est commun aux trois forfaits : rien à déclarer par
     // offre, sans quoi le balisage inventerait des différences que la page
     // n'affiche pas.
-    description:
-      locale === 'en'
-        ? `${maxBottlesLabel(p, 'en')} · ${p.monthlyRecommendations} pieces of personalized advice from Octave per month · ${p.includedUsers} user(s)`
-        : `${maxBottlesLabel(p, 'fr')} · ${p.monthlyRecommendations} conseils personnalisés d'Octave par mois · ${p.includedUsers} utilisateur(s)`,
+    description: formater(
+      choisir(
+        locale,
+        "{bouteilles} · {conseils} conseils personnalisés d'Octave par mois · {personnes} utilisateur(s)",
+        '{bouteilles} · {conseils} pieces of personalized advice from Octave per month · {personnes} user(s)',
+      ),
+      {
+        bouteilles: maxBottlesLabel(p, locale),
+        conseils: p.monthlyRecommendations,
+        personnes: p.includedUsers,
+      },
+    ),
   }));
 
   return {
@@ -167,10 +177,9 @@ export function softwareApplicationLd(locale: Locale) {
     // reproduit pas ici.
     potentialAction: {
       '@type': 'RegisterAction',
-      name:
-        locale === 'en'
-          ? `Free trial: ${TRIAL_FULL.en}`
-          : `Essai gratuit : ${TRIAL_FULL.fr}`,
+      name: formater(choisir(locale, 'Essai gratuit : {essai}', 'Free trial: {essai}'), {
+        essai: localiser(TRIAL_FULL, locale),
+      }),
       target: absoluteUrl('/tarifs', locale),
     },
   };
@@ -189,8 +198,8 @@ export function faqLd(locale: Locale) {
     '@id': `${SITE}/#faq`,
     mainEntity: FAQ.map((item) => ({
       '@type': 'Question',
-      name: item.q[locale],
-      acceptedAnswer: { '@type': 'Answer', text: item.a[locale] },
+      name: localiser(item.q, locale),
+      acceptedAnswer: { '@type': 'Answer', text: localiser(item.a, locale) },
     })),
   };
 }
@@ -271,7 +280,7 @@ export function breadcrumbLd(
 export function faqPageDepuis(
   locale: Locale,
   chemin: string,
-  items: { q: Record<Locale, string>; a: Record<Locale, string> }[],
+  items: { q: Bilingue; a: Bilingue }[],
 ) {
   return {
     '@context': 'https://schema.org',
@@ -280,8 +289,8 @@ export function faqPageDepuis(
     inLanguage: BCP47[locale],
     mainEntity: items.map((item) => ({
       '@type': 'Question',
-      name: item.q[locale],
-      acceptedAnswer: { '@type': 'Answer', text: item.a[locale] },
+      name: localiser(item.q, locale),
+      acceptedAnswer: { '@type': 'Answer', text: localiser(item.a, locale) },
     })),
   };
 }

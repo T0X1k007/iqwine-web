@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 // La table des slugs et les règles de bord sont IMPORTÉES, jamais recopiées :
 // l'export Cloudflare (`scripts/construire-cloudflare.mjs`) lit les mêmes.
-import { SLUGS_ANGLAIS, enTetesDeSecurite, redirectionsPermanentes } from './src/lib/regles-de-bord';
+import { SLUGS_TRADUITS, enTetesDeSecurite, redirectionsPermanentes } from './src/lib/regles-de-bord';
 
 /**
  * ── DEUX CIBLES DE CONSTRUCTION ────────────────────────────────────────────
@@ -107,9 +107,9 @@ const nextConfig: NextConfig = {
        * rendrait le site injoignable —, donc il est VÉRIFIÉ par le contrôle 10
        * de `scripts/verifier-routage.mjs` et non supposé.
        */
-      ...SLUGS_ANGLAIS.map(({ dossier, en }) => ({
-        source: `/en/${en}`,
-        destination: `/en/${dossier}`,
+      ...SLUGS_TRADUITS.map(({ langue, dossier, slug }) => ({
+        source: `/${langue}/${slug}`,
+        destination: `/${langue}/${dossier}`,
       })),
     ];
   },

@@ -5,6 +5,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbLd, faqPageDepuis } from '@/lib/structured-data';
 import { GUIDE_PREMIERS_PAS } from '@/lib/guide';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/locale';
+import { choisir } from '@/lib/traduction';
 
 /**
  * /guide ↔ /en/guide — l'accueil du Guide d'Octave sur iqwine.ai (lot P7 de
@@ -38,8 +39,8 @@ export default async function GuidePage({ params }: ParamsLocale) {
       <JsonLd
         data={[
           breadcrumbLd(l, [
-            { nom: l === 'fr' ? 'Accueil' : 'Home', chemin: '/' },
-            { nom: l === 'fr' ? 'Le Guide d’Octave' : 'Octave’s Guide', chemin: '/guide' },
+            { nom: choisir(l, 'Accueil', 'Home'), chemin: '/' },
+            { nom: choisir(l, 'Le Guide d’Octave', 'Octave’s Guide'), chemin: '/guide' },
           ]),
           faqPageDepuis(l, '/guide', GUIDE_PREMIERS_PAS),
         ]}

@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { LifeBuoy } from 'lucide-react';
 import { useLocale } from '@/lib/i18n';
 import ContactForm from '@/components/sections/ContactForm';
@@ -33,7 +34,7 @@ export default function SupportContent({
   turnstileSiteKey?: string;
 }) {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   // Le titre passait SOUS la barre fixe sur les pages ivoire (fermeture v3,
   // 2026-08-14) : on part de la hauteur RÉELLE de la barre, comme /contact.

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMetadata, type ParamsLocale } from '@/lib/page-metadata';
 import LeFilmContent from '@/components/film/LeFilmContent';
-import { BCP47, type Locale } from '@/lib/locale';
+import { BCP47, DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/locale';
+import { localiser, type Bilingue } from '@/lib/traduction';
 
 const TEXTES = {
   fr: {
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: ParamsLocale): Promise<Metada
  * Le nom et la description suivent la langue servie (audit du 2026-11-06,
  * lot G) : ils étaient en français sur /en/the-film aussi.
  */
-const FILM_TEXTES = {
+const FILM_TEXTES: Bilingue<{ name: string; description: string }> = {
   fr: {
     name: 'iQWine, le film',
     description:
@@ -64,13 +65,13 @@ const FILM_TEXTES = {
     description:
       'Seven chapters, one sommelier, from the glass opened at the right moment to the wine list deciphered at the restaurant.',
   },
-} as const;
+};
 
 function filmJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    ...FILM_TEXTES[locale],
+    ...localiser(FILM_TEXTES, locale),
     inLanguage: BCP47[locale],
     // ── Le domaine COMPTE ici, plus qu'ailleurs ───────────────────────────
     // Ces deux adresses ne sont pas lues par un navigateur mais par l'indexeur
@@ -88,7 +89,7 @@ function filmJsonLd(locale: Locale) {
 
 export default async function Page({ params }: ParamsLocale) {
   const { locale: brut } = await params;
-  const locale: Locale = brut === 'en' ? 'en' : 'fr';
+  const locale: Locale = isLocale(brut) ? brut : DEFAULT_LOCALE;
   return (
     <>
       <script

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { DEFAULT_LOCALE, LOCALES, absoluteUrl, SITE_ORIGIN } from '@/lib/locale';
+import { LOCALES, absoluteUrl, alternatesFor } from '@/lib/locale';
 
 /**
  * SITEMAP BILINGUE, chaque page, dans chaque langue, avec ses alternatives.
@@ -67,16 +67,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: page.freq,
       priority: page.priority,
-      alternates: {
-        languages: {
-          'fr-CA': absoluteUrl(page.path, 'fr'),
-          'en-CA': absoluteUrl(page.path, 'en'),
-          // Mêmes règles que `alternatesFor` : la racine neutre pour l'accueil,
-          // la version française pour une page intérieure.
-          'x-default':
-            page.path === '/' ? `${SITE_ORIGIN}/` : absoluteUrl(page.path, DEFAULT_LOCALE),
-        },
-      },
+      // Mêmes règles que les pages : `alternatesFor`, une seule source.
+      alternates: { languages: alternatesFor(page.path, locale).languages },
     })),
   );
 }

@@ -1,6 +1,7 @@
 import { DEMO_MEALS, getDemoCards, mealLabel, type DemoCard } from '@/lib/demoData';
 import { formatPriceCad } from '@/lib/plans';
 import type { Locale } from '@/lib/i18n';
+import { localiser, type Bilingue } from '@/lib/traduction';
 
 /**
  * LA DÉMO D'ACCORDS, EN TEXTE : les quatre plats et toutes les réponses
@@ -26,12 +27,12 @@ import type { Locale } from '@/lib/i18n';
  * ne dépend d'aucun clic, est donc dans le HTML initial par construction.
  */
 
-const LIBELLES = {
+const LIBELLES: Record<'titre' | 'cave' | 'pres' | 'dispo', Bilingue> = {
   titre: { fr: 'Les réponses d’Octave, plat par plat', en: 'Octave’s answers, dish by dish' },
   cave: { fr: 'Votre cave', en: 'Your cellar' },
   pres: { fr: 'Près de vous', en: 'Near you' },
   dispo: { fr: 'disponible', en: 'in stock' },
-} as const;
+};
 
 /** Le prix tel que la démo l'affiche, avec le symbole placé selon la langue. */
 function prix(card: DemoCard, locale: Locale): string | null {
@@ -46,7 +47,7 @@ function identite(card: DemoCard, locale: Locale): string {
   const morceaux = [`${card.producer}, ${vin} (${card.region})`];
   const p = prix(card, locale);
   if (p) morceaux.push(p);
-  if (card.available) morceaux.push(LIBELLES.dispo[locale]);
+  if (card.available) morceaux.push(localiser(LIBELLES.dispo, locale));
   return morceaux.join(', ');
 }
 
@@ -54,7 +55,7 @@ export default function DemoTranscription({ locale }: { locale: Locale }) {
   const idTitre = `demo-transcription-${locale}`;
   return (
     <section className="sr-only" aria-labelledby={idTitre}>
-      <h3 id={idTitre}>{LIBELLES.titre[locale]}</h3>
+      <h3 id={idTitre}>{localiser(LIBELLES.titre, locale)}</h3>
       {DEMO_MEALS.map((meal) => (
         <div key={meal}>
           <h4>{mealLabel(meal, locale)}</h4>
@@ -62,10 +63,10 @@ export default function DemoTranscription({ locale }: { locale: Locale }) {
             {/* « Les deux » : la cave d'abord, puis le hors-cave, l'ordre de la démo. */}
             {getDemoCards(meal, 'both').map((card) => (
               <li key={`${meal}-${card.source}-${card.producer}`}>
-                {card.source === 'cave' ? LIBELLES.cave[locale] : LIBELLES.pres[locale]}
+                {card.source === 'cave' ? localiser(LIBELLES.cave, locale) : localiser(LIBELLES.pres, locale)}
                 {/* Espace avant le deux-points en français, jamais en anglais. */}
                 {locale === 'fr' ? ' : ' : ': '}
-                {identite(card, locale)}. {card.why[locale]}
+                {identite(card, locale)}. {localiser(card.why, locale)}
               </li>
             ))}
           </ul>

@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import FilAriane from '@/components/ui/FilAriane';
 import LigneAccord from '@/components/ui/LigneAccord';
@@ -296,7 +298,7 @@ function Identite({ personne, t }: { personne: Personne; t: T }) {
 
 export default function AProposContent() {
   const { locale } = useLocale();
-  const t: T = (fr, en) => (locale === 'fr' ? fr : en);
+  const t: T = (fr, en) => choisir(locale, fr, en);
 
   return (
     <main>
@@ -323,8 +325,9 @@ export default function AProposContent() {
                 className="mt-5 max-w-[13ch] text-balance pb-1 font-[family-name:var(--font-display)] font-medium leading-[1.05] tracking-[-0.025em] text-encre"
                 style={{ fontSize: 'clamp(34px, 4.8vw, 64px)' }}
               >
-                {t('Octave est né d’une ', 'Octave was born from a ')}
-                <span className="text-bordeaux-jour">{t('question toute simple', 'simple question')}</span>
+                {riche(t('Octave est né d’une <s>question toute simple</s>', 'Octave was born from a <s>simple question</s>'), {
+                  s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+                })}
               </h1>
 
               <div style={{ marginTop: 'clamp(32px, 4vw, 52px)' }}>
@@ -413,8 +416,9 @@ export default function AProposContent() {
                 className="mt-5 max-w-[15ch] text-balance font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em] text-encre"
                 style={{ fontSize: 'clamp(28px, 3.4vw, 44px)' }}
               >
-                {t('Une aventure qui se construit ', 'An adventure we are building ')}
-                <span className="text-bordeaux-jour">{t('à deux', 'together')}</span>
+                {riche(t('Une aventure qui se construit <s>à deux</s>', 'An adventure we are building <s>together</s>'), {
+                  s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+                })}
               </h2>
               <p
                 className="mt-6 max-w-[24ch] font-[family-name:var(--font-display)] italic leading-[1.35] text-encre-2"

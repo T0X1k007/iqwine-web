@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import LigneAccord from '@/components/ui/LigneAccord';
 import OctaveAnneau from '@/components/octave/OctaveAnneau';
@@ -34,7 +36,7 @@ const CARTE: { region: string; nom: string; prix: string; palais?: boolean }[] =
 
 export default function SectionChoixPartout() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <section
@@ -56,8 +58,13 @@ export default function SectionChoixPartout() {
               className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em]"
               style={{ fontSize: 'clamp(30px, 4.4vw, 52px)' }}
             >
-              {t('Où que le choix arrive, ', 'Wherever the choice arrives, ')}
-              <span className="text-or">{t('Octave est là.', 'Octave is there.')}</span>
+              {riche(
+                t(
+                  'Où que le choix arrive, <c>Octave est là.</c>',
+                  'Wherever the choice arrives, <c>Octave is there.</c>',
+                ),
+                { c: (c) => <span className="text-or">{c}</span> },
+              )}
             </h2>
             <p className="mx-auto mt-4 max-w-[56ch] text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
               {t(

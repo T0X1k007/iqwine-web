@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir, localiser, type Bilingue } from '@/lib/traduction';
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -43,7 +44,7 @@ import { PAGE_FORMULAIRE_DEFAUT, type PageFormulaire } from '@/lib/formulaires';
  */
 export type Category = 'CONTACT' | 'INFO' | 'BILLING' | 'SUPPORT' | 'DEMO' | 'PARTNERSHIP';
 
-const CATEGORY_LABELS: Record<Category, Record<'fr' | 'en', string>> = {
+const CATEGORY_LABELS: Record<Category, Bilingue> = {
   CONTACT: { fr: 'Contactez-nous', en: 'Contact us' },
   INFO: { fr: 'Demande d’information', en: 'Information request' },
   BILLING: { fr: 'Facturation', en: 'Billing' },
@@ -107,7 +108,7 @@ export default function ContactForm({
 }: ContactFormProps) {
   const { locale } = useLocale();
   const t = useCallback(
-    (fr: string, en: string) => (locale === 'fr' ? fr : en),
+    (fr: string, en: string) => choisir(locale, fr, en),
     [locale],
   );
 
@@ -230,7 +231,7 @@ export default function ContactForm({
         >
           {categories.map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_LABELS[c][locale === 'fr' ? 'fr' : 'en']}
+              {localiser(CATEGORY_LABELS[c], locale)}
             </option>
           ))}
         </select>

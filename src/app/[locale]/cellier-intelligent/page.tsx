@@ -6,6 +6,7 @@ import { breadcrumbLd, faqPageDepuis } from '@/lib/structured-data';
 import { FAQ_CELLIER } from '@/lib/faq-fonctions';
 import { FREE_PLAN } from '@/lib/plans';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/locale';
+import { choisir } from '@/lib/traduction';
 
 /**
  * /cellier-intelligent — première page Fonction (conception validée par Eric,
@@ -40,9 +41,9 @@ export default async function CellierPage({ params }: ParamsLocale) {
       <JsonLd
         data={[
           breadcrumbLd(l, [
-            { nom: l === 'fr' ? 'Accueil' : 'Home', chemin: '/' },
-            { nom: l === 'fr' ? 'Fonctions' : 'Features', chemin: '/fonctions' },
-            { nom: l === 'fr' ? 'Le cellier' : 'The cellar', chemin: '/cellier-intelligent' },
+            { nom: choisir(l, 'Accueil', 'Home'), chemin: '/' },
+            { nom: choisir(l, 'Fonctions', 'Features'), chemin: '/fonctions' },
+            { nom: choisir(l, 'Le cellier', 'The cellar'), chemin: '/cellier-intelligent' },
           ]),
           faqPageDepuis(l, '/cellier-intelligent', FAQ_CELLIER),
         ]}

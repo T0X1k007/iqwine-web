@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useLocale } from '@/lib/i18n';
 import { DEMO_MEALS, mealLabel, type DemoMeal, type DemoSource } from '@/lib/demoData';
@@ -37,7 +38,7 @@ export default function DemoControlPanel({
 }) {
   const { locale } = useLocale();
   const reduced = useReducedMotion();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const spring = reduced ? { duration: 0 } : { type: 'spring' as const, stiffness: 420, damping: 34 };
   const jour = ton === 'jour';
   const peau = {

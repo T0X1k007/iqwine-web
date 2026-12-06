@@ -4,6 +4,7 @@ import ComparatifContent from '@/components/fonctions/ComparatifContent';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbLd } from '@/lib/structured-data';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/locale';
+import { choisir } from '@/lib/traduction';
 
 /**
  * /comparatif-applications-vin ↔ /en/wine-app-comparison (lot P6 de l'audit
@@ -36,8 +37,8 @@ export default async function ComparatifPage({ params }: ParamsLocale) {
     <>
       <JsonLd
         data={breadcrumbLd(l, [
-          { nom: l === 'fr' ? 'Accueil' : 'Home', chemin: '/' },
-          { nom: l === 'fr' ? 'Comparer les applications' : 'Compare wine apps', chemin: '/comparatif-applications-vin' },
+          { nom: choisir(l, 'Accueil', 'Home'), chemin: '/' },
+          { nom: choisir(l, 'Comparer les applications', 'Compare wine apps'), chemin: '/comparatif-applications-vin' },
         ])}
       />
       <ComparatifContent />

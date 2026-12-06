@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import Link from 'next/link';
 import { BookOpen, LifeBuoy, FlaskConical, ArrowUpRight } from 'lucide-react';
 import { useLocale } from '@/lib/i18n';
@@ -32,7 +33,7 @@ interface ContactContentProps {
 
 export default function ContactContent({ turnstileSiteKey = '' }: ContactContentProps) {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const cards: OptionCard[] = [
     {

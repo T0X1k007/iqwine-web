@@ -1,7 +1,9 @@
+import { localiser } from '@/lib/traduction';
+import { isLocale } from '@/lib/locale';
 import LocaleLink from '@/components/ui/LocaleLink';
 import type { Metadata } from 'next';
 import { pageMetadata, type ParamsLocale } from '@/lib/page-metadata';
-import { NOTICE_EN, textePolitique, type LangueLegale } from '@/lib/legal-terms';
+import { avisDeTraduction, textePolitique, type LangueLegale } from '@/lib/legal-terms';
 import { LegalPage, LegalSection, LegalList } from '@/components/legal/legal-ui';
 
 const TEXTES = {
@@ -73,23 +75,23 @@ const AJOUTS_SITE = {
  */
 export default async function ConfidentialitePage({ params }: ParamsLocale) {
   const { locale } = await params;
-  const langue: LangueLegale = locale === 'en' ? 'en' : 'fr';
+  const langue: LangueLegale = isLocale(locale) ? locale : 'fr';
   const t = (cle: string) => textePolitique(langue, cle);
 
   return (
     <LegalPage title={t('h1')} meta={t('effectiveOn')} langue={langue}>
-      {langue === 'en' && (
+      {avisDeTraduction(langue) && (
         <p className="mb-10 rounded-lg border border-border px-4 py-3 text-[13px] leading-relaxed text-muted-foreground">
-          {NOTICE_EN}
+          {avisDeTraduction(langue)}
         </p>
       )}
 
       <LegalSection title={t('p1Title')}>
         <p>{t('p1Body')}</p>
         <p>
-          {AJOUTS_SITE.p1[langue]}
+          {localiser(AJOUTS_SITE.p1, langue)}
           <LocaleLink href="/contact" className="text-or underline underline-offset-2 hover:text-foreground">
-            {AJOUTS_SITE.p1Lien[langue]}
+            {localiser(AJOUTS_SITE.p1Lien, langue)}
           </LocaleLink>
           .
         </p>
@@ -97,12 +99,12 @@ export default async function ConfidentialitePage({ params }: ParamsLocale) {
 
       <LegalSection title={t('p2Title')}>
         <p>{t('p2Body')}</p>
-        <p>{AJOUTS_SITE.p2[langue]}</p>
+        <p>{localiser(AJOUTS_SITE.p2, langue)}</p>
       </LegalSection>
 
       <LegalSection title={t('p3Title')}>
         <p>{t('p3Body')}</p>
-        <p>{AJOUTS_SITE.p3[langue]}</p>
+        <p>{localiser(AJOUTS_SITE.p3, langue)}</p>
       </LegalSection>
 
       <LegalSection title={t('p4Title')}>{t('p4Body')}</LegalSection>

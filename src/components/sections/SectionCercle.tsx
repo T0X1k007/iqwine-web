@@ -1,10 +1,10 @@
 'use client';
 
+import { choisir, type Bilingue, localiser } from '@/lib/traduction';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import ShareButton from '@/components/ui/ShareButton';
 import { useLocale } from '@/lib/i18n';
-import type { Locale } from '@/lib/i18n';
 
 /**
  * SectionCercle (#cercle), V2.5, la couche APPARTENANCE.
@@ -18,9 +18,9 @@ import type { Locale } from '@/lib/i18n';
  */
 
 type Pilier = {
-  eyebrow: Record<Locale, string>;
-  title: Record<Locale, string>;
-  body: Record<Locale, string>;
+  eyebrow: Bilingue;
+  title: Bilingue;
+  body: Bilingue;
 };
 
 const PILIERS: Pilier[] = [
@@ -52,7 +52,7 @@ const PILIERS: Pilier[] = [
 
 export default function SectionCercle() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <SectionWrapper id="cercle" withDivider rhythm="editorial" className="section-breathe">
@@ -83,14 +83,14 @@ export default function SectionCercle() {
               <div className="flex items-center gap-3 mb-5">
                 <span className="h-px w-6 bg-or/40 shrink-0" aria-hidden />
                 <span className="font-body text-[10px] tracking-[0.28em] uppercase text-or/85">
-                  {p.eyebrow[locale]}
+                  {localiser(p.eyebrow, locale)}
                 </span>
               </div>
               <h3 className="font-[family-name:var(--font-display)] italic text-2xl text-foreground leading-snug mb-4 tracking-[-0.01em]">
-                {p.title[locale]}
+                {localiser(p.title, locale)}
               </h3>
               <p className="iq-body text-foreground-dim leading-relaxed flex-1">
-                {p.body[locale]}
+                {localiser(p.body, locale)}
               </p>
             </article>
           </FadeInOnScroll>

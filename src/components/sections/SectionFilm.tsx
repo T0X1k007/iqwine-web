@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import { Play } from 'lucide-react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
@@ -14,7 +15,7 @@ import { useLocale } from '@/lib/i18n';
  */
 export default function SectionFilm() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   // Rythme `standard` depuis la micro-passe hub (Eric, 2026-08-13) : le film
   // est une preuve, pas le climax de la page — sa respiration se resserre
@@ -63,7 +64,7 @@ export default function SectionFilm() {
           {/* affordances, bouton centré sur mobile, éditorial (label + bouton) en bas sur desktop */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 py-5 sm:items-end sm:justify-between sm:px-8 sm:py-7">
             <span className="hidden font-[family-name:var(--font-display)] text-lg italic text-foreground sm:inline-block sm:text-2xl">
-              iQWine, {t('le film', 'the film')}
+              {t('iQWine, le film', 'iQWine, the film')}
             </span>
             <span className="inline-flex items-center gap-2 rounded-pill bg-or px-5 py-2.5 text-[13px] font-medium tracking-[0.02em] text-on-gold shadow-lg transition-transform duration-300 group-hover:scale-[1.04]">
               <Play size={13} strokeWidth={2} fill="currentColor" aria-hidden />

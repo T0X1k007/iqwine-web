@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /**
- * VÉRIFICATION DU ROUTAGE BILINGUE — à rejouer avant chaque déploiement.
+ * VÉRIFICATION DU ROUTAGE MULTILINGUE — à rejouer avant chaque déploiement.
+ *
+ * Six langues depuis le 2026-12-06 (en, fr, es, pt, it, de). Chaque contrôle
+ * qui parcourait « fr puis en » parcourt désormais `LOCALES`, importé de la
+ * source unique : une septième langue s'y ajoutera sans toucher ce fichier.
  *
  * ── Pourquoi un script et non une suite Playwright ────────────────────────
  * Ce dépôt n'a AUCUNE infrastructure de test : ni vitest, ni playwright, ni
@@ -22,14 +26,22 @@
  *   npm run build && npx next start -p 3100 &
  *   node scripts/verifier-routage.mjs http://localhost:3100
  *
- * Sortie : une ligne par contrôle, et un code de sortie non nul au premier
+ * Sortie : une ligne par contrôle, et un code de sortie non nul s'il y a eu un
  * échec — pour qu'un enchaînement s'arrête au lieu de continuer sur une base
  * fausse.
  */
 
-// La table des slugs, IMPORTÉE de la source unique. La recopier ici ferait
-// deux vérités : le jour où l'une change, le contrôle valide l'autre.
-import { SEGMENTS as SEGMENTS_ROUTAGE } from '../src/lib/locale.ts';
+// La table des slugs et les règles de langue, IMPORTÉES de la source unique.
+// Les recopier ici ferait deux vérités : le jour où l'une change, le contrôle
+// valide l'autre.
+import {
+  SEGMENTS as SEGMENTS_ROUTAGE,
+  LOCALES,
+  BCP47,
+  HREFLANG,
+  DEFAULT_LOCALE,
+  LANGUE_DES_CHEMINS_NUS,
+} from '../src/lib/locale.ts';
 
 const BASE = (process.argv[2] || 'http://localhost:3100').replace(/\/$/, '');
 
@@ -52,6 +64,48 @@ async function sansSuivre(chemin, entetes = {}) {
 async function html(chemin) {
   const r = await fetch(`${BASE}${chemin}`);
   return { status: r.status, corps: await r.text() };
+}
+
+/** Le chemin PUBLIC d'une page dans une langue : `/tarifs` + `es` → `/es/precios`. */
+function cheminLocalise(p, l) {
+  const segment = p.slice(1);
+  if (!segment) return `/${l}`;
+  return `/${l}/${SEGMENTS_ROUTAGE[segment]?.[l] ?? segment}`;
+}
+
+/** Les langues traduites : toutes sauf celle dont les slugs SONT les dossiers. */
+const TRADUITES = LOCALES.filter((l) => l !== 'fr');
+
+/** Un `Accept-Language` réaliste par langue. */
+const ACCEPT = {
+  en: 'en-US,en;q=0.9',
+  fr: 'fr-CA,fr;q=0.9',
+  es: 'es-ES,es;q=0.9',
+  pt: 'pt-BR,pt;q=0.9',
+  it: 'it-IT,it;q=0.9',
+  de: 'de-DE,de;q=0.9',
+};
+
+/** Les attributs d'une balise, en minuscules (`hrefLang` ≡ `hreflang`). */
+function attributs(balise) {
+  const out = {};
+  for (const m of balise.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)) out[m[1].toLowerCase()] = m[2];
+  return out;
+}
+
+/** Les `<link rel="alternate" hreflang>` du `<head>` : code → URL. */
+function alternatesDuHead(corps) {
+  const out = {};
+  for (const [balise] of corps.matchAll(/<link\b[^>]*>/gi)) {
+    const a = attributs(balise);
+    if (a.rel === 'alternate' && a.hreflang) out[a.hreflang] = a.href;
+  }
+  return out;
+}
+
+/** Les liens `<a>` de la page, avec leurs attributs. */
+function ancres(corps) {
+  return [...corps.matchAll(/<a\b[^>]*>/gi)].map(([balise]) => attributs(balise));
 }
 
 /** Les pages indexables, en chemins NUS. `/recevoir` (2026-08-13) puis
@@ -81,18 +135,35 @@ const PAGES = [
   '/confidentialite',
 ];
 
-console.log(`\nVérification du routage bilingue — ${BASE}\n`);
+/** Les corps HTML servis au contrôle 3, relus par le contrôle 13 sans refaire la requête. */
+const CORPS_SERVIS = new Map();
 
+console.log(`\nVérification du routage multilingue (${LOCALES.length} langues) — ${BASE}\n`);
+
+// ── 1. LA RACINE NÉGOCIE ──────────────────────────────────────────────────
+// Repli ANGLAIS depuis le 2026-12-06 (DEFAULT_LOCALE, décision d'Eric) : sans
+// cookie ni `Accept-Language`, ou dans une langue que le site ne parle pas,
+// la racine mène à `/en`. Un navigateur français mène toujours à `/fr`.
 console.log('1. La racine négocie, sans jamais consulter l’IP');
 {
   const sans = await sansSuivre('/');
-  verifier('sans en-tête → français', sans.status === 307 && sans.location.endsWith('/fr'), sans.location);
-  const en = await sansSuivre('/', { 'Accept-Language': 'en-US,en;q=0.9' });
-  verifier('Accept-Language en → /en', en.status === 307 && en.location.endsWith('/en'), en.location);
-  const fr = await sansSuivre('/', { 'Accept-Language': 'fr-CA,fr;q=0.9' });
-  verifier('Accept-Language fr → /fr', fr.status === 307 && fr.location.endsWith('/fr'), fr.location);
+  verifier(
+    `sans en-tête → /${DEFAULT_LOCALE} (repli)`,
+    DEFAULT_LOCALE === 'en' && sans.status === 307 && sans.location.endsWith('/en'),
+    `${sans.status} ${sans.location}`,
+  );
+  for (const l of LOCALES) {
+    const r = await sansSuivre('/', { 'Accept-Language': ACCEPT[l] });
+    verifier(`Accept-Language ${ACCEPT[l].split(',')[0]} → /${l}`, r.status === 307 && r.location.endsWith(`/${l}`), `${r.status} ${r.location}`);
+  }
+  const qc = await sansSuivre('/', { 'Accept-Language': 'fr-CA' });
+  verifier('Accept-Language fr-CA seul → /fr', qc.status === 307 && qc.location.endsWith('/fr'), `${qc.status} ${qc.location}`);
+  const inconnue = await sansSuivre('/', { 'Accept-Language': 'ja-JP,ja;q=0.9' });
+  verifier('langue inconnue (ja) → /en', inconnue.status === 307 && inconnue.location.endsWith('/en'), `${inconnue.status} ${inconnue.location}`);
   const cookie = await sansSuivre('/', { 'Accept-Language': 'fr-CA', Cookie: 'iqwine-locale=en' });
-  verifier('le choix manuel PRÉVAUT', cookie.location.endsWith('/en'), cookie.location);
+  verifier('le choix manuel PRÉVAUT (cookie en, navigateur fr)', cookie.location.endsWith('/en'), cookie.location);
+  const cookieDe = await sansSuivre('/', { 'Accept-Language': 'fr-CA', Cookie: 'iqwine-locale=de' });
+  verifier('le choix manuel PRÉVAUT (cookie de, navigateur fr)', cookieDe.location.endsWith('/de'), cookieDe.location);
   const params = await sansSuivre('/?utm_source=x&ref=y', { 'Accept-Language': 'en' });
   verifier('les paramètres de campagne survivent', params.location.includes('utm_source=x&ref=y'));
 }
@@ -102,30 +173,24 @@ console.log('1. La racine négocie, sans jamais consulter l’IP');
 // Historique : 308 vers `/fr/…` (2026-07), puis 307 négocié (2026-08-03),
 // parce que le `x-default` désignait ces chemins. Search Console (2026-11-06)
 // a montré que Google retenait alors les chemins nus comme canoniques et
-// sortait les pages françaises de l'index. Le `x-default` d'une page
-// intérieure désigne maintenant sa version française, et le chemin nu y
-// redirige en 308, identique pour tous : une redirection permanente ne varie
-// jamais selon un cookie ou une langue (ni `Vary`, ni cookie posé). Seule la
-// racine négocie (contrôle 1).
+// sortait les pages françaises de l'index. Le chemin nu (un slug FRANÇAIS)
+// redirige en 308 vers sa version française, identique pour tous : une
+// redirection permanente ne varie jamais selon un cookie ou une langue (ni
+// `Vary`, ni cookie posé). Décision LOCKED du 2026-11-06, inchangée par le
+// passage à six langues (LANGUE_DES_CHEMINS_NUS). Seule la racine négocie.
 console.log('\n2. Les chemins nus intérieurs : 308 vers le français, sans variation');
+verifier('LANGUE_DES_CHEMINS_NUS est toujours le français', LANGUE_DES_CHEMINS_NUS === 'fr', LANGUE_DES_CHEMINS_NUS);
 for (const p of PAGES.filter((p) => p !== '/')) {
-  const segment = p.slice(1);
-  for (const [langue, entete] of [
-    ['fr', 'fr-CA,fr;q=0.9'],
-    ['en', 'en-CA,en;q=0.9'],
-  ]) {
+  // Toujours le français, quelle que soit la langue demandée.
+  const attendu = cheminLocalise(p, 'fr');
+  for (const l of LOCALES) {
     const r = await fetch(`${BASE}${p}`, {
       redirect: 'manual',
-      headers: { 'accept-language': entete },
+      headers: { 'accept-language': ACCEPT[l] },
     });
     const loc = r.headers.get('location') ?? '';
-    // Toujours le français, quelle que soit la langue demandée : une
-    // redirection permanente ne varie jamais selon la requête.
-    const attendu = `/fr/${SEGMENTS_ROUTAGE[segment]?.fr ?? segment}`;
     verifier(
-      `${p} (${langue}) → ${attendu} en UN saut`,
-      // Français (le repli) : 308, l'adresse que le x-default désigne.
-      // Anglais négocié : 307, la réponse dépend de la personne.
+      `${p} (${l}) → ${attendu} en UN saut`,
       r.status === 308 && loc.endsWith(attendu) && !r.headers.get('vary')?.match(/cookie|accept-language/i) && !r.headers.get('set-cookie'),
       `${r.status} ${loc || '(rien)'}`,
     );
@@ -134,8 +199,6 @@ for (const p of PAGES.filter((p) => p !== '/')) {
 {
   const r = await sansSuivre('/octave');
   verifier(
-    // Sans `Accept-Language`, le repli est le français, donc 308. La
-    // variante anglaise (307) est vérifiée au contrôle 11.
     '/octave → /fr/sommelier-ia en UN saut',
     r.status === 308 && r.location.endsWith('/fr/sommelier-ia'),
     `${r.status} ${r.location}`,
@@ -143,7 +206,7 @@ for (const p of PAGES.filter((p) => p !== '/')) {
 }
 {
   // `/recevoir` : absorbée par la page Accords (2026-08-13). Même mécanique
-  // d'alias que `/octave` : négociation, un seul saut.
+  // d'alias que `/octave` : un seul saut, vers le français.
   const r = await sansSuivre('/recevoir');
   verifier(
     '/recevoir → /fr/accord-mets-vins en UN saut',
@@ -153,7 +216,7 @@ for (const p of PAGES.filter((p) => p !== '/')) {
 }
 {
   // `/recherche` : absorbée par /choisir-un-vin (2026-08-14). Le chemin nu
-  // négocie (alias) ; les trois adresses localisées de l'ancien pilier
+  // est un alias ; les trois adresses localisées de l'ancien pilier
   // reçoivent leur redirection PERMANENTE, en un saut chacune — dont
   // `/en/recherche`, qui aurait sinon enchaîné deux sauts via `/en/search`.
   const nu = await sansSuivre('/recherche');
@@ -176,103 +239,151 @@ for (const p of PAGES.filter((p) => p !== '/')) {
   }
 }
 
-console.log('\n3. Chaque page existe dans les DEUX langues, sans JavaScript');
+console.log(`\n3. Chaque page existe dans les ${LOCALES.length} langues, à son slug localisé, sans JavaScript`);
 for (const p of PAGES) {
-  for (const l of ['fr', 'en']) {
-    const chemin = p === '/' ? `/${l}` : `/${l}${p}`;
+  for (const l of LOCALES) {
+    const chemin = cheminLocalise(p, l);
     const { status, corps } = await html(chemin);
+    CORPS_SERVIS.set(chemin, corps);
     const lang = corps.match(/<html lang="([^"]+)"/)?.[1];
-    verifier(`${chemin} · lang=${lang}`, status === 200 && lang === `${l}-CA`, `HTTP ${status}`);
+    verifier(`${chemin} · lang=${lang}`, status === 200 && lang === BCP47[l], `HTTP ${status}, attendu lang=${BCP47[l]}`);
   }
 }
 
 console.log('\n4. Canonical et hreflang pointent vers la BONNE URL');
 // Le chemin visité porte le slug LOCALISÉ — c'est tout l'objet de la migration.
-// Le construire en collant `/${langue}` devant le nom de dossier reviendrait à
-// vérifier une adresse qui n'existe plus qu'en redirection.
-for (const p of ['/', '/tarifs', '/apogee']) {
-  for (const l of ['fr', 'en']) {
-    const segment = p.slice(1);
-    const slug = segment ? (SEGMENTS_ROUTAGE[segment]?.[l] ?? segment) : '';
-    const chemin = slug ? `/${l}/${slug}` : `/${l}`;
-    const { corps } = await html(chemin);
+// Six alternates aux codes de LANGUE seule (`fr`, et non plus `fr-CA` : le site vise
+// tous les lecteurs d'une langue), plus `x-default`.
+for (const p of ['/', '/tarifs', '/apogee', '/guide/votre-cave']) {
+  for (const l of LOCALES) {
+    const chemin = cheminLocalise(p, l);
+    const corps = CORPS_SERVIS.get(chemin) ?? (await html(chemin)).corps;
     const canonical = corps.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || '';
-    const aFr = /hrefLang="fr-CA"/i.test(corps);
-    const aEn = /hrefLang="en-CA"/i.test(corps);
+    verifier(`${chemin} canonical`, canonical.endsWith(chemin), canonical || '(absent)');
+
+    const alt = alternatesDuHead(corps);
+    const codesAttendus = [...LOCALES.map((x) => HREFLANG[x]), 'x-default'].sort();
+    const codesTrouves = Object.keys(alt).sort();
+    const fautes = LOCALES.filter((x) => {
+      const u = alt[HREFLANG[x]];
+      return !u || new URL(u).pathname !== cheminLocalise(p, x);
+    });
     verifier(
-      `${chemin} canonical + hreflang fr/en`,
-      canonical.endsWith(chemin) && aFr && aEn,
-      canonical,
+      `${chemin} hreflang : ${LOCALES.length} langues aux codes simples + x-default, chacune au bon slug`,
+      JSON.stringify(codesTrouves) === JSON.stringify(codesAttendus) && fautes.length === 0,
+      `codes ${codesTrouves.join(',')}${fautes.length ? ` ; mauvais : ${fautes.join(',')}` : ''}`,
     );
 
     /**
-     * `x-default` : la racine neutre pour l'accueil, la version FRANÇAISE pour
-     * une page intérieure (jamais un chemin nu qui redirige : Google retenait
-     * ces chemins comme canoniques, Search Console, 2026-11-06). Jamais
-     * l'anglais.
+     * `x-default` : la racine neutre pour l'accueil, la version ANGLAISE pour
+     * une page intérieure depuis le 2026-12-06 (langue produit, décision
+     * d'Eric). Jamais un chemin nu qui redirige : Google retenait ces chemins
+     * comme canoniques (Search Console, 2026-11-06).
      */
-    const xd = corps.match(/hrefLang="x-default" href="([^"]+)"/i)?.[1] || '';
+    const xd = alt['x-default'] || '';
     const xdChemin = xd ? new URL(xd).pathname : '';
-    const accueil = /^\/(fr|en)$/.test(chemin);
-    const xdAttendu = accueil ? xdChemin === '/' : /^\/fr\//.test(xdChemin);
-    verifier(`${chemin} x-default ${accueil ? 'racine neutre' : 'français'}`, xdAttendu, xd);
+    const accueil = p === '/';
+    const xdAttendu = accueil ? '/' : cheminLocalise(p, DEFAULT_LOCALE);
+    verifier(`${chemin} x-default ${accueil ? 'racine neutre' : 'anglais'}`, xdChemin === xdAttendu, xd || '(absent)');
   }
 }
 
 console.log('\n5. Titres et données structurées DIFFÈRENT selon la langue');
 for (const p of ['/', '/tarifs', '/apogee']) {
-  const fr = await html(p === '/' ? '/fr' : `/fr${p}`);
-  const en = await html(p === '/' ? '/en' : `/en${p}`);
-  const tFr = fr.corps.match(/<title>([^<]*)<\/title>/)?.[1] || '';
-  const tEn = en.corps.match(/<title>([^<]*)<\/title>/)?.[1] || '';
-  verifier(`${p} · titres distincts`, tFr !== '' && tEn !== '' && tFr !== tEn, `${tFr} ≠ ${tEn}`);
-
-  const ldFr = fr.corps.match(/"inLanguage":"([^"]+)"/)?.[1];
-  const ldEn = en.corps.match(/"inLanguage":"([^"]+)"/)?.[1];
+  const titres = {};
+  const balisages = {};
+  for (const l of LOCALES) {
+    const chemin = cheminLocalise(p, l);
+    const corps = CORPS_SERVIS.get(chemin) ?? (await html(chemin)).corps;
+    titres[l] = corps.match(/<title>([^<]*)<\/title>/)?.[1] || '';
+    balisages[l] = corps.match(/"inLanguage":"([^"]+)"/)?.[1];
+  }
+  const valeurs = Object.values(titres);
+  verifier(
+    `${p} · ${LOCALES.length} titres non vides et tous distincts`,
+    valeurs.every((t) => t !== '') && new Set(valeurs).size === LOCALES.length,
+    LOCALES.map((l) => `${l}: ${titres[l]}`).join(' | '),
+  );
   if (p === '/') {
-    verifier('balisage en fr-CA / en-CA', ldFr === 'fr-CA' && ldEn === 'en-CA', `${ldFr} / ${ldEn}`);
+    verifier(
+      'balisage inLanguage = BCP47 de chaque langue',
+      LOCALES.every((l) => balisages[l] === BCP47[l]),
+      LOCALES.map((l) => `${l}: ${balisages[l]}`).join(' | '),
+    );
   }
 }
 
-console.log('\n6. Le sélecteur de langue est un LIEN vers l’équivalent exact');
+console.log('\n6. Le sélecteur de langue est un LIEN vers l’équivalent exact, dans chaque autre langue');
 // Un anglophone qui clique « Français » depuis `/en/drinking-window` doit
 // arriver sur `/fr/apogee` — pas sur `/fr/drinking-window`, qui n'existe pas.
 // C'est le comportement que `splitLocalePath` rend possible en retraduisant
-// vers le segment canonique avant de relocaliser.
-for (const [depuis, attendu] of [
-  [`/fr/${SEGMENTS_ROUTAGE.apogee.fr}`, `/en/${SEGMENTS_ROUTAGE.apogee.en}`],
-  [`/en/${SEGMENTS_ROUTAGE.apogee.en}`, `/fr/${SEGMENTS_ROUTAGE.apogee.fr}`],
-]) {
-  const { corps } = await html(depuis);
-  verifier(`${depuis} → ${attendu}`, corps.includes(`href="${attendu}"`));
+// vers le segment canonique avant de relocaliser. Chaque lien porte son
+// `hreflang` (code simple ou BCP-47 : le sélecteur et la bulle
+// internationale n'emploient pas la même forme, les deux sont valides).
+for (const p of ['/apogee', '/tarifs']) {
+  for (const l of LOCALES) {
+    const depuis = cheminLocalise(p, l);
+    const corps = CORPS_SERVIS.get(depuis) ?? (await html(depuis)).corps;
+    const liens = ancres(corps);
+    const manquants = LOCALES.filter((x) => x !== l).filter((x) => {
+      const cible = cheminLocalise(p, x);
+      return !liens.some(
+        (a) => a.href === cible && (a.hreflang === HREFLANG[x] || a.hreflang === BCP47[x]),
+      );
+    });
+    verifier(
+      `${depuis} lie les ${LOCALES.length - 1} autres langues, avec hreflang`,
+      manquants.length === 0,
+      manquants.length ? `manquants : ${manquants.map((x) => cheminLocalise(p, x)).join(', ')}` : '',
+    );
+  }
 }
 
-console.log('\n7. Sitemap bilingue, découvrable');
+console.log('\n7. Sitemap multilingue, découvrable');
 {
   const { corps } = await html('/sitemap.xml');
   const urls = (corps.match(/<loc>/g) || []).length;
-  // 12 pages depuis l'ajout du hub /fonctions (architecture 2026-08-13) —
-  // ce compte est le CONTRAT : toute nouvelle page Fonction doit l'incrémenter
-  // ici en même temps qu'elle entre dans PAGES du sitemap.
-  // 19 pages depuis le lot de contenus du 2026-11-06 (Guide ×3, comparatif).
-  verifier('38 URL (19 pages × 2 langues)', urls === 38, `${urls} trouvées`);
-  verifier('chaque entrée porte ses alternates', (corps.match(/x-default/g) || []).length === 38);
-  // Dans le sitemap aussi : la racine pour l'accueil, le français ailleurs,
-  // jamais l'anglais ni un chemin nu intérieur.
+  // 19 pages depuis le lot de contenus du 2026-11-06 (Guide ×3, comparatif),
+  // × 6 langues depuis le 2026-12-06. Ce compte est le CONTRAT : toute
+  // nouvelle page doit entrer ici en même temps que dans PAGES du sitemap.
+  const attendu = PAGES.length * LOCALES.length;
+  verifier(`${attendu} URL (${PAGES.length} pages × ${LOCALES.length} langues)`, urls === attendu, `${urls} trouvées`);
+  verifier('chaque entrée porte son x-default', (corps.match(/x-default/g) || []).length === attendu);
+  const manquantes = PAGES.flatMap((p) => LOCALES.map((l) => cheminLocalise(p, l))).filter(
+    (chemin) => !corps.includes(`${chemin}</loc>`),
+  );
+  verifier(
+    'chaque page y figure dans chaque langue, à son slug localisé',
+    manquantes.length === 0,
+    manquantes.slice(0, 8).join(', '),
+  );
+  const codes = new Set([...corps.matchAll(/hreflang="([^"]+)"/g)].map((m) => m[1]));
+  const codesAttendus = new Set([...LOCALES.map((l) => HREFLANG[l]), 'x-default']);
+  verifier(
+    'hreflang du sitemap : codes de langue simples, aucun fr-CA / en-CA',
+    codes.size === codesAttendus.size && [...codes].every((c) => codesAttendus.has(c)),
+    [...codes].join(','),
+  );
+  // Dans le sitemap aussi : la racine pour l'accueil, l'anglais ailleurs,
+  // jamais un chemin nu intérieur.
   const xdefaults = [...corps.matchAll(/hreflang="x-default" href="([^"]+)"/g)].map((m) => m[1]);
   verifier(
-    'x-default du sitemap : racine ou page française, jamais l\'anglais',
-    xdefaults.every((u) => {
-      const chemin = new URL(u).pathname;
-      return chemin === '/' || /^\/fr\//.test(chemin);
-    }),
+    'x-default du sitemap : racine ou page anglaise, jamais un chemin nu',
+    xdefaults.length > 0 &&
+      xdefaults.every((u) => {
+        const chemin = new URL(u).pathname;
+        return chemin === '/' || chemin.startsWith(`/${DEFAULT_LOCALE}/`);
+      }),
   );
   const robots = await html('/robots.txt');
   verifier('robots.txt annonce le sitemap', robots.corps.includes('/sitemap.xml'));
 }
 
 console.log('\n8. Aucune boucle, l’inconnu finit en 404');
-for (const p of ['/de/tarifs', '/nimporte-quoi']) {
+// `/de/tarifs` servait ici d'exemple de langue inconnue : l'allemand existe
+// depuis le 2026-12-06 (il redirige vers `/de/preise`, contrôle 10). `xx`
+// n'est la langue de personne.
+for (const p of ['/xx/tarifs', '/nimporte-quoi']) {
   const r = await fetch(`${BASE}${p}`, { redirect: 'follow' });
   verifier(`${p} → 404 sans boucle`, r.status === 404, `HTTP ${r.status}`);
 }
@@ -328,28 +439,32 @@ console.log('\n9. Aucune adresse de l’ancien domaine dans le code');
   );
 }
 
-// ── 10. LA MIGRATION DES SLUGS ANGLAIS ─────────────────────────────────────
+// ── 10. LA MIGRATION DES SLUGS TRADUITS ────────────────────────────────────
 //
 // C'est le contrôle le plus important de ce fichier, parce que la migration
 // repose sur une combinaison qui BOUCLE si elle est mal ordonnée : une
-// réécriture `/en/pricing → /en/tarifs` et une redirection
-// `/en/tarifs → /en/pricing` vivent côte à côte. Next applique les redirections
-// avant les réécritures et ne re-soumet pas la destination d'une réécriture aux
+// réécriture `/es/precios → /es/tarifs` et une redirection
+// `/es/tarifs → /es/precios` vivent côte à côte, pour chaque langue traduite
+// (`SLUGS_TRADUITS`, 2026-12-06). Next applique les redirections avant les
+// réécritures et ne re-soumet pas la destination d'une réécriture aux
 // redirections — mais « la documentation le dit » n'est pas une vérification.
 // Une boucle ici rendrait le site injoignable.
-console.log('\n10. Slugs anglais — service, redirections, aucune boucle');
+console.log(`\n10. Slugs traduits (${TRADUITES.join(', ')}) — service, redirections, aucune boucle`);
 {
   const SEGMENTS = SEGMENTS_ROUTAGE;
-  {
-    const traduits = Object.entries(SEGMENTS).filter(([dossier, s]) => s.en !== dossier);
+  const sm = await html('/sitemap.xml');
+
+  for (const l of TRADUITES) {
+    // Les pages dont le slug, dans cette langue, diffère du nom de dossier.
+    const traduits = Object.entries(SEGMENTS).filter(([dossier, s]) => s[l] !== dossier);
 
     for (const [dossier, slugs] of traduits) {
-      // a) le slug anglais SERT la page, sans redirection
-      const neuf = await fetch(`${BASE}/en/${slugs.en}`, { redirect: 'manual' });
-      verifier(`/en/${slugs.en} sert la page`, neuf.status === 200, `HTTP ${neuf.status}`);
+      // a) le slug traduit SERT la page, sans redirection
+      const neuf = await fetch(`${BASE}/${l}/${slugs[l]}`, { redirect: 'manual' });
+      verifier(`/${l}/${slugs[l]} sert la page`, neuf.status === 200, `HTTP ${neuf.status}`);
 
-      // b) l'ancienne adresse anglaise redirige en 301, en UN saut
-      const vieux = await fetch(`${BASE}/en/${dossier}`, { redirect: 'manual' });
+      // b) l'ancienne adresse (nom de dossier) redirige en permanent, en UN saut
+      const vieux = await fetch(`${BASE}/${l}/${dossier}`, { redirect: 'manual' });
       const cible = vieux.headers.get('location') ?? '';
       // ── 301 OU 308 : les deux sont PERMANENTES ────────────────────────
       //
@@ -358,126 +473,168 @@ console.log('\n10. Slugs anglais — service, redirections, aucune boucle');
       // canonicalisation et le transfert d'autorité, et 308 préserve la
       // méthode HTTP là où 301 autorise historiquement un POST à devenir GET.
       //
-      // Le reste du site — redirections de domaine, chemins nus d'avant la
-      // migration — émet déjà des 308. Forcer un 301 sur ces neuf-là seulement
-      // introduirait une incohérence sans rien gagner.
-      //
       // Ce qui compte, et qui est vérifié : la redirection est PERMANENTE, elle
       // vise la bonne adresse, et elle ne fait qu'un saut.
       const permanente = vieux.status === 301 || vieux.status === 308;
       verifier(
-        `/en/${dossier} → ${vieux.status} permanent → /en/${slugs.en}`,
-        permanente && cible.endsWith(`/en/${slugs.en}`),
+        `/${l}/${dossier} → ${vieux.status} permanent → /${l}/${slugs[l]}`,
+        permanente && cible.endsWith(`/${l}/${slugs[l]}`),
         `HTTP ${vieux.status} → ${cible || '(rien)'}`,
       );
 
       // c) aucune boucle : en suivant les sauts, on ARRIVE quelque part
-      const suivi = await fetch(`${BASE}/en/${dossier}`, { redirect: 'follow' });
-      verifier(`/en/${dossier} aboutit sans boucle`, suivi.status === 200, `HTTP ${suivi.status}`);
+      const suivi = await fetch(`${BASE}/${l}/${dossier}`, { redirect: 'follow' });
+      verifier(`/${l}/${dossier} aboutit sans boucle`, suivi.status === 200, `HTTP ${suivi.status}`);
 
-      // d) le français n'a pas bougé — c'est la moitié qu'une migration casse
-      //    sans qu'on la regarde
-      const fr = await fetch(`${BASE}/fr/${dossier}`, { redirect: 'manual' });
-      verifier(`/fr/${dossier} intact`, fr.status === 200, `HTTP ${fr.status}`);
+      // d) le sitemap annonce la nouvelle adresse et PLUS l'ancienne
+      verifier(`sitemap annonce /${l}/${slugs[l]}`, sm.corps.includes(`/${l}/${slugs[l]}<`));
+      verifier(
+        `sitemap n’annonce plus /${l}/${dossier}`,
+        !sm.corps.includes(`/${l}/${dossier}<`) && !sm.corps.includes(`/${l}/${dossier}"`),
+        'une ancienne adresse traîne encore dans le sitemap',
+      );
     }
+  }
 
-    // e) canonical, hreflang et og:url portent le slug ANGLAIS
-    //
-    // Les attentes sont DÉRIVÉES de la table, jamais réécrites : un contrôle qui
-    // recopie ce qu'il vérifie ne vérifie plus rien le jour où la table change.
-    const { en: slugEn, fr: slugFr } = SEGMENTS.tarifs;
-    const page = await html(`/en/${slugEn}`);
+  // e) le français n'a pas bougé — c'est la moitié qu'une migration casse
+  //    sans qu'on la regarde
+  for (const dossier of Object.keys(SEGMENTS)) {
+    const fr = await fetch(`${BASE}/fr/${dossier}`, { redirect: 'manual' });
+    verifier(`/fr/${dossier} intact`, fr.status === 200, `HTTP ${fr.status}`);
+  }
+
+  // f) canonical, hreflang et og:url portent le slug TRADUIT, dans chaque langue
+  //
+  // Les attentes sont DÉRIVÉES de la table, jamais réécrites : un contrôle qui
+  // recopie ce qu'il vérifie ne vérifie plus rien le jour où la table change.
+  const slugFr = SEGMENTS.tarifs.fr;
+  for (const l of TRADUITES) {
+    const slug = SEGMENTS.tarifs[l];
+    const page = await html(`/${l}/${slug}`);
     verifier(
-      `canonical anglais → /en/${slugEn}`,
-      new RegExp(`<link rel="canonical" href="[^"]*/en/${slugEn}"`).test(page.corps),
+      `canonical ${l} → /${l}/${slug}`,
+      new RegExp(`<link rel="canonical" href="[^"]*/${l}/${slug}"`).test(page.corps),
       'canonical absent ou encore sur le nom de dossier',
     );
+    const alt = alternatesDuHead(page.corps);
     verifier(
-      `hreflang fr-CA → /fr/${slugFr}`,
-      new RegExp(`hrefLang="fr-CA" href="[^"]*/fr/${slugFr}"`, 'i').test(page.corps),
-    );
-    verifier(
-      `hreflang en-CA → /en/${slugEn}`,
-      new RegExp(`hrefLang="en-CA" href="[^"]*/en/${slugEn}"`, 'i').test(page.corps),
+      `hreflang ${HREFLANG.fr} → /fr/${slugFr} et ${HREFLANG[l]} → /${l}/${slug}`,
+      (alt[HREFLANG.fr] ?? '').endsWith(`/fr/${slugFr}`) && (alt[HREFLANG[l]] ?? '').endsWith(`/${l}/${slug}`),
+      `${alt[HREFLANG.fr] ?? '(absent)'} · ${alt[HREFLANG[l]] ?? '(absent)'}`,
     );
     // `og:url` manquait sur TOUTES les pages avant le 2026-08-03 : Next ne le
     // déduit pas du canonical. Il doit exister ET porter le slug traduit.
     verifier(
-      `og:url → /en/${slugEn}`,
-      new RegExp(`property="og:url" content="[^"]*/en/${slugEn}"`).test(page.corps),
+      `og:url → /${l}/${slug}`,
+      new RegExp(`property="og:url" content="[^"]*/${l}/${slug}"`).test(page.corps),
       'og:url absent ou sur le mauvais slug',
     );
-
-    // e-bis) LE SÉLECTEUR DE LANGUE mène au slug traduit
-    //
-    // C'est le seul comportement de cette migration qui ressemble à un parcours
-    // plutôt qu'à un contrat HTTP — et c'est celui qui casserait le plus
-    // visiblement : un anglophone qui clique « Français » depuis `/en/pricing`
-    // doit arriver sur `/fr/tarifs`, pas sur une page inexistante.
-    //
-    // Il n'a pas besoin d'un navigateur pour être vérifié : `LanguageToggle`
-    // rend un `<a href>` calculé au rendu serveur. Le lien EST dans le HTML.
+    // LE SÉLECTEUR DE LANGUE ramène au français : `LanguageToggle` rend un
+    // `<a href>` calculé au rendu serveur. Le lien EST dans le HTML.
     verifier(
-      `le sélecteur de langue de /en/${slugEn} pointe vers /fr/${slugFr}`,
+      `le sélecteur de langue de /${l}/${slug} pointe vers /fr/${slugFr}`,
       new RegExp(`href="/fr/${slugFr}"`).test(page.corps),
       'le lien de bascule est absent ou pointe vers le nom de dossier',
     );
-
-    // f) le sitemap annonce les nouvelles adresses et PLUS les anciennes
-    const sm = await html('/sitemap.xml');
-    for (const [dossier, slugs] of traduits) {
-      verifier(`sitemap annonce /en/${slugs.en}`, sm.corps.includes(`/en/${slugs.en}`));
-      verifier(
-        `sitemap n’annonce plus /en/${dossier}`,
-        !sm.corps.includes(`/en/${dossier}<`) && !sm.corps.includes(`/en/${dossier}"`),
-        'une ancienne adresse traîne encore dans le sitemap',
-      );
-    }
   }
 }
 
 // ── 11. UN CHEMIN NU INTÉRIEUR NE NÉGOCIE PAS ─────────────────────────────
 //
-// Même avec un navigateur anglais, `/tarifs` et l'alias `/octave` rendent la
-// même 308 vers le français : le `x-default` de ces pages désigne leur
-// version française, plus le chemin nu (voir contrôle 2).
+// Quelle que soit la langue du navigateur, `/tarifs` et l'alias `/octave`
+// rendent la même 308 vers le français (décision LOCKED du 2026-11-06,
+// voir contrôle 2).
 console.log('\n11. Un chemin nu intérieur ne négocie pas (308 invariant)');
 {
-  for (const [entete, attendu] of [
-    ['fr-CA,fr;q=0.9', '/fr/tarifs'],
-    ['en-CA,en;q=0.9', '/fr/tarifs'],
-  ]) {
+  for (const l of LOCALES) {
     const r = await fetch(`${BASE}/tarifs`, {
       redirect: 'manual',
-      headers: { 'accept-language': entete },
+      headers: { 'accept-language': ACCEPT[l] },
     });
     const loc = r.headers.get('location') ?? '';
     verifier(
-      `/tarifs (${entete.slice(0, 5)}) → ${attendu}`,
-      loc.endsWith(attendu) && r.status === 308,
+      `/tarifs (${ACCEPT[l].slice(0, 5)}) → /fr/tarifs`,
+      loc.endsWith('/fr/tarifs') && r.status === 308,
       `HTTP ${r.status} → ${loc || '(rien)'}`,
     );
   }
 
-  // `/octave` : un alias hérité, qui doit lui aussi négocier EN UN SAUT.
-  const oct = await fetch(`${BASE}/octave`, {
-    redirect: 'manual',
-    headers: { 'accept-language': 'en-CA,en;q=0.9' },
-  });
-  const locOct = oct.headers.get('location') ?? '';
-  verifier(
-    '/octave (en) → /fr/sommelier-ia en un saut, en 308 (jamais négocié)',
-    locOct.endsWith('/fr/sommelier-ia') && oct.status === 308,
-    `HTTP ${oct.status} → ${locOct || '(rien)'}`,
-  );
+  // `/octave` : un alias hérité, résolu lui aussi EN UN SAUT, sans négocier.
+  for (const l of ['en', 'de']) {
+    const oct = await fetch(`${BASE}/octave`, {
+      redirect: 'manual',
+      headers: { 'accept-language': ACCEPT[l] },
+    });
+    const locOct = oct.headers.get('location') ?? '';
+    verifier(
+      `/octave (${l}) → /fr/sommelier-ia en un saut, en 308 (jamais négocié)`,
+      locOct.endsWith('/fr/sommelier-ia') && oct.status === 308,
+      `HTTP ${oct.status} → ${locOct || '(rien)'}`,
+    );
+  }
 }
 
-// ── 12. UN SLUG ANGLAIS SANS PRÉFIXE VA À L'ANGLAIS ───────────────────────
-// `/pricing` menait à `/fr/pricing`, un 404 (audit du 2026-11-06).
-console.log('\n12. Un slug anglais sans préfixe va vers /en, en 308');
-for (const [depuis, vers] of [['/pricing', '/en/pricing'], ['/wine-pairing', '/en/wine-pairing']]) {
-  const r = await sansSuivre(depuis, { 'Accept-Language': 'fr-CA' });
-  verifier(`${depuis} → ${vers} en 308`, r.status === 308 && r.location.endsWith(vers), `${r.status} ${r.location}`);
+// ── 12. UN SLUG TRADUIT SANS PRÉFIXE VA À SA LANGUE ───────────────────────
+// `/pricing` menait à `/fr/pricing`, un 404 (audit du 2026-11-06). Depuis le
+// 2026-12-06, tout slug traduit sans préfixe désigne SA langue : `/precios`
+// → `/es/precios`, `/preise` → `/de/preise`. Un slug partagé par deux langues
+// va à la première de l'ordre en, es, pt, it, de : `/privacy` est anglais
+// ET italien, l'anglais gagne ; `/guia` est espagnol ET portugais, l'espagnol
+// gagne. Un slug qui est aussi un nom de dossier (`/guide`, `/sommelier-ia`)
+// reste un chemin français (contrôle 2).
+//
+// La liste est DÉRIVÉE de la table : chaque slug traduit est vérifié, dont
+// les slugs à barre oblique (`/guia/tu-cava-de-vinos`).
+console.log('\n12. Un slug traduit sans préfixe va vers sa langue, en 308');
+{
+  const ORDRE = ['en', 'es', 'pt', 'it', 'de'];
+  const dossiers = new Set(Object.keys(SEGMENTS_ROUTAGE));
+  const slugsNus = new Map();
+  for (const l of ORDRE) {
+    for (const slugs of Object.values(SEGMENTS_ROUTAGE)) {
+      const s = slugs[l];
+      if (dossiers.has(s) || slugsNus.has(s)) continue;
+      slugsNus.set(s, `/${l}/${s}`);
+    }
+  }
+  // Les exemples nommés par la règle, garantis présents dans la liste.
+  for (const [depuis, vers] of [
+    ['pricing', '/en/pricing'],
+    ['precios', '/es/precios'],
+    ['preise', '/de/preise'],
+    ['guia/tu-cava-de-vinos', '/es/guia/tu-cava-de-vinos'],
+    ['privacy', '/en/privacy'],
+  ]) {
+    verifier(`la table désigne /${depuis} → ${vers}`, slugsNus.get(depuis) === vers, slugsNus.get(depuis) ?? '(absent)');
+  }
+  for (const [s, vers] of slugsNus) {
+    const r = await sansSuivre(`/${s}`, { 'Accept-Language': 'fr-CA' });
+    verifier(`/${s} → ${vers} en 308`, r.status === 308 && r.location.endsWith(vers), `${r.status} ${r.location}`);
+  }
+}
+
+// ── 13. AUCUN MARQUEUR DE TRADUCTION DANS LE HTML SERVI ───────────────────
+// Le script du dictionnaire de traduction (`lib/traduction.ts`) n'émet des
+// marqueurs `⟦T:…⟧` qu'en mode collecte. Un seul dans une page servie veut
+// dire qu'un build de collecte est parti en ligne : le visiteur lirait du
+// base64 à la place du texte. Relu sur les corps du contrôle 3, sans refaire
+// la requête, pour TOUTES les langues (l'espagnol d'abord, c'est par lui que
+// la collecte commence).
+console.log('\n13. Aucun marqueur de traduction ⟦T: dans les pages servies');
+{
+  const es = [...CORPS_SERVIS.entries()].filter(([chemin]) => chemin === '/es' || chemin.startsWith('/es/'));
+  const fautifsEs = es.filter(([, corps]) => corps.includes('⟦T:')).map(([chemin]) => chemin);
+  verifier(
+    `${es.length} pages /es lues, aucune ne porte de marqueur ⟦T:`,
+    es.length === PAGES.length && fautifsEs.length === 0,
+    fautifsEs.slice(0, 8).join(', '),
+  );
+  const fautifs = [...CORPS_SERVIS.entries()].filter(([, corps]) => corps.includes('⟦T:')).map(([chemin]) => chemin);
+  verifier(
+    `${CORPS_SERVIS.size} pages lues dans les ${LOCALES.length} langues, aucune ne porte de marqueur ⟦T:`,
+    fautifs.length === 0,
+    fautifs.slice(0, 8).join(', '),
+  );
 }
 
 // ── LE RÉSUMÉ EST LA DERNIÈRE CHOSE DU FICHIER ────────────────────────────

@@ -1,12 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import {
-  DEFAULT_LOCALE,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
   isLocale,
   localePath,
-  resoudreAlias,
-  segmentCanonique,
+  cheminNuVersLocalise,
   negotiateLocale,
   splitLocalePath,
 } from '@/lib/locale';
@@ -77,13 +75,7 @@ export function middleware(req: NextRequest): NextResponse {
     // Un slug ANGLAIS sans préfixe (`/pricing`, `/wine-pairing`) désigne la
     // version anglaise : il y va, toujours. Sinon `/fr/pricing` serait un 404.
     // La cible ne dépend que du chemin : la 308 reste identique pour tous.
-    const [premier, ...suite] = rest.replace(/^\//, '').split('/');
-    const canoniqueEn = segmentCanonique(premier ?? '', 'en');
-    if (premier && canoniqueEn !== premier) {
-      url.pathname = localePath(['', canoniqueEn, ...suite].join('/'), 'en');
-    } else {
-      url.pathname = localePath(resoudreAlias(rest), DEFAULT_LOCALE);
-    }
+    url.pathname = cheminNuVersLocalise(rest);
     return NextResponse.redirect(url, 308);
   }
 

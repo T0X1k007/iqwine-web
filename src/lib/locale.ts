@@ -22,34 +22,75 @@
  * négociation ailleurs, donc à la voir diverger.
  */
 
-export const LOCALES = ['fr', 'en'] as const;
+/**
+ * Six langues depuis le 2026-12-06 (décision d'Eric) : l'anglais est la
+ * langue PRODUIT, le français la langue d'origine, et quatre traductions
+ * (`lib/traduction.ts`). L'ordre est celui du sélecteur.
+ */
+export const LOCALES = ['en', 'fr', 'es', 'pt', 'it', 'de'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /**
- * Le REPLI final de la négociation — pas la langue « par défaut du site ».
+ * Le REPLI final de la négociation : l'ANGLAIS (décision d'Eric, 2026-12-06).
  *
- * La nuance est celle qu'Eric a tranchée. Le français est le repli
- * OPÉRATIONNEL du lancement au Québec : c'est ce qu'on sert quand ni le
- * souvenir, ni le profil, ni le navigateur ne disent rien. Ce n'est pas une
- * propriété du site : le `x-default` de l'accueil désigne la racine neutre,
- * qui négocie. Celui des pages intérieures suit ce repli (voir
- * `alternatesFor`), et le suivra s'il change.
- *
- * Le jour où l'anglais pèse davantage, changer cette ligne change le repli
- * sans rien dire de faux aux moteurs entre-temps.
+ * C'est ce qu'on sert quand ni le souvenir, ni le profil, ni le navigateur ne
+ * disent rien d'une langue que le site parle. Un visiteur dont le navigateur
+ * dit français reçoit toujours le français : seul le cas muet a changé.
+ * Remplace le repli français du lancement au Québec.
  */
-export const DEFAULT_LOCALE: Locale = 'fr';
+export const DEFAULT_LOCALE: Locale = 'en';
+
+/**
+ * Où va une ANCIENNE adresse sans langue qui n'est pas un slug traduit
+ * (`/tarifs`, `/octave`) : vers le français, parce que ce sont des slugs
+ * français, et toujours la même cible (308 invariante, décision LOCKED du
+ * 2026-11-06, point 1). Distinct du repli de la négociation, qui ne
+ * s'applique qu'à la racine.
+ */
+export const LANGUE_DES_CHEMINS_NUS: Locale = 'fr';
 
 /** Étiquette BCP-47, pour `<html lang>`, `hreflang` et `Intl`. */
 export const BCP47: Record<Locale, string> = {
+  en: 'en',
   fr: 'fr-CA',
-  en: 'en-CA',
+  es: 'es',
+  pt: 'pt-BR',
+  it: 'it',
+  de: 'de',
+};
+
+/**
+ * Les codes `hreflang` : la LANGUE seule, sans pays. Le site vise désormais
+ * tous les lecteurs d'une langue (« en-CA » restreignait l'anglais au Canada
+ * aux yeux de Google). Le portugais est écrit au Brésil mais s'adresse à tous.
+ */
+export const HREFLANG: Record<Locale, string> = {
+  en: 'en',
+  fr: 'fr',
+  es: 'es',
+  pt: 'pt',
+  it: 'it',
+  de: 'de',
+};
+
+/** `og:locale` exige la forme langue_PAYS. */
+export const OG_LOCALE: Record<Locale, string> = {
+  en: 'en_US',
+  fr: 'fr_CA',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  it: 'it_IT',
+  de: 'de_DE',
 };
 
 /** Nom de la langue dans SA propre langue — jamais traduit. */
 export const LOCALE_NAME: Record<Locale, string> = {
-  fr: 'Français',
   en: 'English',
+  fr: 'Français',
+  es: 'Español',
+  pt: 'Português',
+  it: 'Italiano',
+  de: 'Deutsch',
 };
 
 /**
@@ -86,48 +127,48 @@ export const LOCALE_NAME: Record<Locale, string> = {
  * deux fonctions. Aucun d'eux n'a été modifié.
  */
 export const SEGMENTS: Record<string, Record<Locale, string>> = {
-  'sommelier-ia': { fr: 'sommelier-ia', en: 'ai-sommelier' },
-  'le-film': { fr: 'le-film', en: 'the-film' },
+  'sommelier-ia': { fr: 'sommelier-ia', en: 'ai-sommelier', es: 'sumiller-ia', pt: 'sommelier-ia', it: 'sommelier-ia', de: 'ki-sommelier' },
+  'le-film': { fr: 'le-film', en: 'the-film', es: 'la-pelicula', pt: 'o-filme', it: 'il-film', de: 'der-film' },
   // « Apogée » n'a pas d'équivalent d'un mot en anglais œnologique courant.
   // Le titre anglais de la page dit déjà « Drinking window » — le slug le suit,
   // parce qu'un slug qui contredit son titre est un slug qu'on retraduira.
-  apogee: { fr: 'apogee', en: 'drinking-window' },
+  apogee: { fr: 'apogee', en: 'drinking-window', es: 'momento-optimo-del-vino', pt: 'janela-de-consumo', it: 'finestra-di-beva', de: 'trinkreife' },
   // « recevoir » (2026-08-13) puis « recherche » (2026-08-14) ont été
   // ABSORBÉES — par /accord-mets-vins et /choisir-un-vin respectivement :
   // leurs entrées sont retirées, les alias ci-dessous et les redirections de
   // next.config prennent le relais pour toutes leurs anciennes adresses.
-  tarifs: { fr: 'tarifs', en: 'pricing' },
+  tarifs: { fr: 'tarifs', en: 'pricing', es: 'precios', pt: 'precos', it: 'prezzi', de: 'preise' },
   // ── Architecture Fonctions (validée par Eric le 2026-08-13) ─────────────
   // Cette table ne déclare que ce qui EXISTE — le vérificateur de routage en
   // dérive ses contrôles. Chaque future page Fonction ajoutera son entrée À SA
   // NAISSANCE (ordre L). Tous les slugs EN réservés le 2026-08-13 sont nés.
-  fonctions: { fr: 'fonctions', en: 'features' },
-  'choisir-un-vin': { fr: 'choisir-un-vin', en: 'how-to-choose-wine' },
-  'cellier-intelligent': { fr: 'cellier-intelligent', en: 'wine-cellar-app' },
-  'accord-mets-vins': { fr: 'accord-mets-vins', en: 'wine-pairing' },
-  'carte-des-vins': { fr: 'carte-des-vins', en: 'wine-list' },
-  'notre-maison': { fr: 'notre-maison', en: 'our-story' },
+  fonctions: { fr: 'fonctions', en: 'features', es: 'funciones', pt: 'recursos', it: 'funzionalita', de: 'funktionen' },
+  'choisir-un-vin': { fr: 'choisir-un-vin', en: 'how-to-choose-wine', es: 'como-elegir-un-vino', pt: 'como-escolher-vinho', it: 'come-scegliere-il-vino', de: 'wein-auswaehlen' },
+  'cellier-intelligent': { fr: 'cellier-intelligent', en: 'wine-cellar-app', es: 'app-cava-de-vinos', pt: 'app-adega-de-vinhos', it: 'app-cantina-vini', de: 'weinkeller-app' },
+  'accord-mets-vins': { fr: 'accord-mets-vins', en: 'wine-pairing', es: 'maridaje-de-vinos', pt: 'harmonizacao-de-vinhos', it: 'abbinamento-cibo-vino', de: 'wein-zum-essen' },
+  'carte-des-vins': { fr: 'carte-des-vins', en: 'wine-list', es: 'carta-de-vinos', pt: 'carta-de-vinhos', it: 'carta-dei-vini', de: 'weinkarte' },
+  'notre-maison': { fr: 'notre-maison', en: 'our-story', es: 'nuestra-historia', pt: 'nossa-historia', it: 'la-nostra-storia', de: 'ueber-uns' },
   // ── Lot de contenus de l'audit du 2026-11-06 ─────────────────────────────
   // Le Guide d'Octave, rapatrié de l'application (noindex) : un accueil et
   // deux pages thématiques. Les clés à barre oblique sont des chemins
   // complets : `localePath` et `splitLocalePath` traduisent le chemin entier,
   // et les réécritures de `next.config` en dérivent comme pour les autres.
-  guide: { fr: 'guide', en: 'guide' },
-  'guide/conseils-d-octave': { fr: 'guide/conseils-d-octave', en: 'guide/octave-advice' },
-  'guide/votre-cave': { fr: 'guide/votre-cave', en: 'guide/your-cellar' },
+  guide: { fr: 'guide', en: 'guide', es: 'guia', pt: 'guia', it: 'guida', de: 'ratgeber' },
+  'guide/conseils-d-octave': { fr: 'guide/conseils-d-octave', en: 'guide/octave-advice', es: 'guia/consejos-de-octave', pt: 'guia/dicas-do-octave', it: 'guida/consigli-di-octave', de: 'ratgeber/octaves-tipps' },
+  'guide/votre-cave': { fr: 'guide/votre-cave', en: 'guide/your-cellar', es: 'guia/tu-cava-de-vinos', pt: 'guia/sua-adega', it: 'guida/la-tua-cantina', de: 'ratgeber/ihr-weinkeller' },
   // Une seule page comparative, honnête, datée et sourcée.
-  'comparatif-applications-vin': { fr: 'comparatif-applications-vin', en: 'wine-app-comparison' },
+  'comparatif-applications-vin': { fr: 'comparatif-applications-vin', en: 'wine-app-comparison', es: 'comparativa-apps-de-vino', pt: 'comparativo-apps-de-vinho', it: 'confronto-app-vino', de: 'wein-apps-vergleich' },
   // Identiques dans les deux langues : on les déclare quand même, pour que la
   // table soit la liste EXHAUSTIVE des pages et non un cas particulier.
-  contact: { fr: 'contact', en: 'contact' },
+  contact: { fr: 'contact', en: 'contact', es: 'contacto', pt: 'contato', it: 'contatti', de: 'kontakt' },
   // L'assistance publique (2026-09-16). Même mot dans les deux langues, comme
   // « contact » : c'est l'adresse qu'on déclare aux boutiques d'applications,
   // et une adresse de support qui change de mot selon la langue est une
   // adresse qu'on recopie de travers dans une console de publication.
-  support: { fr: 'support', en: 'support' },
-  conditions: { fr: 'conditions', en: 'terms' },
-  confidentialite: { fr: 'confidentialite', en: 'privacy' },
-  beta: { fr: 'beta', en: 'beta' },
+  support: { fr: 'support', en: 'support', es: 'support', pt: 'support', it: 'support', de: 'support' },
+  conditions: { fr: 'conditions', en: 'terms', es: 'condiciones', pt: 'termos', it: 'termini', de: 'nutzungsbedingungen' },
+  confidentialite: { fr: 'confidentialite', en: 'privacy', es: 'privacidad', pt: 'privacidade', it: 'privacy', de: 'datenschutz' },
+  beta: { fr: 'beta', en: 'beta', es: 'beta', pt: 'beta', it: 'beta', de: 'beta' },
 };
 
 /** Slug localisé → segment canonique. Construit une seule fois. */
@@ -345,11 +386,40 @@ export function alternatesFor(rest: string, locale: Locale) {
   return {
     canonical: absoluteUrl(rest, locale),
     languages: {
-      'fr-CA': absoluteUrl(rest, 'fr'),
-      'en-CA': absoluteUrl(rest, 'en'),
+      ...Object.fromEntries(LOCALES.map((l) => [HREFLANG[l], absoluteUrl(rest, l)])),
       // L'accueil : la racine neutre, qui négocie. Une page intérieure : sa
-      // version française, jamais un chemin nu qui redirige (voir plus haut).
+      // version ANGLAISE depuis le 2026-12-06 (langue produit, décision
+      // d'Eric), jamais un chemin nu qui redirige (voir plus haut).
       'x-default': rest === '/' ? `${SITE_ORIGIN}/` : absoluteUrl(rest, DEFAULT_LOCALE),
     },
   };
+}
+
+/**
+ * Résout un chemin SANS langue vers son adresse localisée, en un saut.
+ *
+ * Un slug traduit désigne sa langue (`/pricing` → `/en/pricing`,
+ * `/precios` → `/es/precios`) ; tout autre chemin, slug français ou alias,
+ * part vers le français (`LANGUE_DES_CHEMINS_NUS`). L'anglais est essayé en
+ * premier : c'était déjà le cas, et `privacy` est aussi le slug italien.
+ * Partagé par `middleware.ts` et le Worker Cloudflare.
+ */
+export function cheminNuVersLocalise(rest: string): string {
+  const [premier, ...suite] = rest.replace(/^\//, '').split('/');
+  if (premier) {
+    // Un slug à barre oblique (`guia/tu-bodega`) se reconnaît en entier.
+    const entier = rest.replace(/^\//, '');
+    const ordre = ['en', 'es', 'pt', 'it', 'de'] as const;
+    // Le chemin ENTIER d'abord, dans toutes les langues : `guia/sua-adega`
+    // est portugais, même si `guia` seul est aussi le slug espagnol.
+    for (const l of ordre) {
+      const canEntier = segmentCanonique(entier, l);
+      if (canEntier !== entier) return localePath(`/${canEntier}`, l);
+    }
+    for (const l of ordre) {
+      const can = segmentCanonique(premier, l);
+      if (can !== premier) return localePath(['', can, ...suite].join('/'), l);
+    }
+  }
+  return localePath(resoudreAlias(rest), LANGUE_DES_CHEMINS_NUS);
 }

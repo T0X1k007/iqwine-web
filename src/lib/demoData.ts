@@ -1,4 +1,5 @@
 import type { Locale } from './i18n';
+import { localiser, type Bilingue } from '@/lib/traduction';
 
 /**
  * Données de démonstration — FACTICES mais crédibles, alignées sur ce que le
@@ -35,26 +36,26 @@ export interface DemoCard {
   /** Badge « À son meilleur » (apogée) — cave uniquement. */
   atPeak?: boolean;
   /** Caractère du vin en quelques mots. */
-  personality: Record<Locale, string>;
+  personality: Bilingue;
   /** L'accord : pourquoi ce vin va avec CE plat ET ce palais (voix sommelier). */
-  why: Record<Locale, string>;
+  why: Bilingue;
   /** Notes de bouche : arômes + palais. */
-  tasting: Record<Locale, string>;
+  tasting: Bilingue;
   /** Fenêtre de dégustation / évolution (texte). */
-  window: Record<Locale, string>;
+  window: Bilingue;
   /** Fenêtre de dégustation en années (comme l'app) : début, apogée, fin. */
   windowFrom: number;
   windowPeak: number;
   windowTo: number;
   /** Conseil de service (température, carafage). */
-  serving: Record<Locale, string>;
+  serving: Bilingue;
   /** Autres accords possibles. */
-  alsoPairs: Record<Locale, string>;
+  alsoPairs: Bilingue;
   axes: DemoAxes;
 }
 
 interface MealData {
-  label: Record<Locale, string>;
+  label: Bilingue;
   cave: DemoCard;
   saq: DemoCard[];
 }
@@ -304,7 +305,7 @@ const DATA: Record<DemoMeal, MealData> = {
 export const DEMO_MEALS: DemoMeal[] = ['lasagne', 'sushi', 'huitres', 'boeuf'];
 
 export function mealLabel(meal: DemoMeal, locale: Locale): string {
-  return DATA[meal].label[locale];
+  return localiser(DATA[meal].label, locale);
 }
 
 /** Cartes pour un plat + une source. Ordre : cave d'abord, puis hors-cave ('saq'). */

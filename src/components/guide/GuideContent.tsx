@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import FilAriane from '@/components/ui/FilAriane';
 import LocaleLink from '@/components/ui/LocaleLink';
@@ -49,7 +50,7 @@ function Reponse({ item, t }: { item: QuestionGuide; t: (fr: string, en: string)
 
 function Cta({ source }: { source: string }) {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   return (
     <div className="mt-7">
       <a
@@ -95,7 +96,7 @@ function AllerPlusLoin({ t }: { t: (fr: string, en: string) => string }) {
 
 export function GuideAccueilContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <main>
@@ -201,7 +202,7 @@ export function GuideAccueilContent() {
 
 export function GuidePageContent({ page }: { page: PageGuide }) {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const autres = PAGES_GUIDE.filter((p) => p.path !== page.path);
 
   return (

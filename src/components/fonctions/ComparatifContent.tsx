@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir, formater } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import FilAriane from '@/components/ui/FilAriane';
 import LocaleLink from '@/components/ui/LocaleLink';
@@ -50,8 +52,9 @@ const LIGNES: Ligne[] = [
       en: 'A sommelier, Octave, who learns your palate and advises from your cellar, at the restaurant and in store in Québec',
     },
     modele: {
-      fr: `Gratuite jusqu’à ${FREE_PLAN.maxBottles} bouteilles, sans date de fin ; forfaits Passionné et Premium`,
-      en: `Free up to ${FREE_PLAN.maxBottles} bottles, no end date; Enthusiast and Premium plans`,
+      // `{gratuit}` : rempli au rendu (`c`), la clé de traduction reste fixe.
+      fr: 'Gratuite jusqu’à {gratuit} bouteilles, sans date de fin ; forfaits Passionné et Premium',
+      en: 'Free up to {gratuit} bottles, no end date; Enthusiast and Premium plans',
     },
     plateformes: { fr: 'iPhone, Android (au Canada), web', en: 'iPhone, Android (in Canada), web' },
     francais: { fr: 'Oui, et en anglais', en: 'Yes, and English' },
@@ -219,8 +222,8 @@ const SOURCES: { nom: string; liens: { libelle: string; url: string }[] }[] = [
 
 export default function ComparatifContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
-  const c = (x: Cellule) => t(x.fr, x.en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
+  const c = (x: Cellule) => formater(t(x.fr, x.en), { gratuit: FREE_PLAN.maxBottles });
 
   return (
     <main>
@@ -241,8 +244,9 @@ export default function ComparatifContent() {
               className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em] text-encre"
               style={{ fontSize: 'clamp(32px, 4.8vw, 56px)' }}
             >
-              {t('Chaque application de vin ', 'Every wine app ')}
-              <span className="text-bordeaux-jour">{t('répond à une autre question.', 'answers a different question.')}</span>
+              {riche(t('Chaque application de vin <s>répond à une autre question.</s>', 'Every wine app <s>answers a different question.</s>'), {
+                s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+              })}
             </h1>
             <p className="mt-5 max-w-[62ch] text-[16.5px] leading-relaxed text-encre-2 md:text-[17.5px]">
               {t(
@@ -273,9 +277,12 @@ export default function ComparatifContent() {
             <div className="mx-auto mt-10 max-w-[1160px] overflow-x-auto rounded-[16px] border border-encre/10 bg-[#fdfaf3]">
               <table className="w-full min-w-[860px] border-collapse text-left text-[13.5px] leading-snug">
                 <caption className="px-5 pt-4 text-left text-[12.5px] text-encre-3">
-                  {t(
-                    `Ce que chaque éditeur publie sur sa fiche d’application et son site, ${RELEVE.fr}. Sources en bas de page.`,
-                    `What each publisher states on its app listing and website, ${RELEVE.en}. Sources at the bottom of the page.`,
+                  {formater(
+                    t(
+                      'Ce que chaque éditeur publie sur sa fiche d’application et son site, {releve}. Sources en bas de page.',
+                      'What each publisher states on its app listing and website, {releve}. Sources at the bottom of the page.',
+                    ),
+                    { releve: c(RELEVE) },
                   )}
                 </caption>
                 <thead>
@@ -315,8 +322,9 @@ export default function ComparatifContent() {
             className="font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
             style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}
           >
-            {t('Quand choisir ', 'When to choose ')}
-            <span className="text-bordeaux-jour">{t('une autre application', 'another app')}</span>
+            {riche(t('Quand choisir <s>une autre application</s>', 'When to choose <s>another app</s>'), {
+              s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+            })}
           </h2>
           <p className="mt-4 max-w-[62ch] text-[15.5px] leading-relaxed text-encre-2">
             {t(
@@ -347,8 +355,9 @@ export default function ComparatifContent() {
             className="font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em]"
             style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}
           >
-            {t('Ce qu’iQWine fait ', 'What iQWine does ')}
-            <span className="text-or">{t('autrement', 'differently')}</span>
+            {riche(t('Ce qu’iQWine fait <s>autrement</s>', 'What iQWine does <s>differently</s>'), {
+              s: (morceau) => <span className="text-or">{morceau}</span>,
+            })}
           </h2>
           <ul className="mt-6 space-y-4">
             {AUTREMENT.map((a) => (
@@ -371,14 +380,15 @@ export default function ComparatifContent() {
             className="font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
             style={{ fontSize: 'clamp(28px, 4vw, 44px)' }}
           >
-            {t('Changer ', 'Switching ')}
-            <span className="text-bordeaux-jour">{t('sans tout ressaisir', 'without retyping everything')}</span>
+            {riche(t('Changer <s>sans tout ressaisir</s>', 'Switching <s>without retyping everything</s>'), {
+              s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+            })}
           </h2>
           <p className="mt-4 max-w-[62ch] text-[15.5px] leading-relaxed text-encre-2">
-            {t(
-              `Exportez votre cave en fichier depuis votre application actuelle, si elle le permet : CellarTracker, par exemple, propose un export en CSV. Importez-le ensuite dans iQWine, en CSV, Excel ou JSON. Octave reconnaît vos colonnes, vous montre ce qu’il a compris, et rien n’entre sans votre accord. Le forfait Gratuit accueille jusqu’à ${FREE_PLAN.maxBottles} bouteilles ; le Passionné, ${STANDARD_PLAN.maxBottles} ; le Premium, sans limite.`,
-              `Export your cellar to a file from your current app, if it allows it: CellarTracker, for example, offers a CSV export. Then import it into iQWine, as CSV, Excel or JSON. Octave recognizes your columns, shows you what he understood, and nothing goes in without your say. The Free plan holds up to ${FREE_PLAN.maxBottles} bottles; Enthusiast, ${STANDARD_PLAN.maxBottles}; Premium, no limit.`,
-            )}
+            {formater(t(
+              'Exportez votre cave en fichier depuis votre application actuelle, si elle le permet : CellarTracker, par exemple, propose un export en CSV. Importez-le ensuite dans iQWine, en CSV, Excel ou JSON. Octave reconnaît vos colonnes, vous montre ce qu’il a compris, et rien n’entre sans votre accord. Le forfait Gratuit accueille jusqu’à {gratuit} bouteilles ; le Passionné, {passionne} ; le Premium, sans limite.',
+              'Export your cellar to a file from your current app, if it allows it: CellarTracker, for example, offers a CSV export. Then import it into iQWine, as CSV, Excel or JSON. Octave recognizes your columns, shows you what he understood, and nothing goes in without your say. The Free plan holds up to {gratuit} bottles; Enthusiast, {passionne}; Premium, no limit.',
+            ), { gratuit: FREE_PLAN.maxBottles, passionne: STANDARD_PLAN.maxBottles })}
           </p>
           <LocaleLink
             href="/guide/votre-cave#importer-collection"
@@ -407,7 +417,7 @@ export default function ComparatifContent() {
       <section className="mouvement-jour relative" id="sources">
         <div className="mx-auto max-w-[860px] px-6 pb-14 lg:px-8">
           <h2 className="text-[11.5px] font-medium uppercase tracking-[0.2em] text-encre-3">
-            {t(`Sources, ${RELEVE.fr}`, `Sources, ${RELEVE.en}`)}
+            {formater(t('Sources, {releve}', 'Sources, {releve}'), { releve: c(RELEVE) })}
           </h2>
           <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-encre-3">
             {SOURCES.map((s) => (

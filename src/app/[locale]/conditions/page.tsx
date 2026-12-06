@@ -1,8 +1,9 @@
+import { isLocale } from '@/lib/locale';
 import type { Metadata } from 'next';
 import { pageMetadata, type ParamsLocale } from '@/lib/page-metadata';
 import { LegalPage, LegalSection, LegalList } from '@/components/legal/legal-ui';
 import { TexteRiche } from '@/components/legal/TexteRiche';
-import { NOTICE_EN, texteLegal, type LangueLegale } from '@/lib/legal-terms';
+import { avisDeTraduction, texteLegal, type LangueLegale } from '@/lib/legal-terms';
 import type { ReactNode } from 'react';
 
 const TEXTES = {
@@ -33,16 +34,16 @@ export async function generateMetadata({ params }: ParamsLocale): Promise<Metada
  */
 export default async function ConditionsPage({ params }: ParamsLocale) {
   const { locale } = await params;
-  const langue: LangueLegale = locale === 'en' ? 'en' : 'fr';
+  const langue: LangueLegale = isLocale(locale) ? locale : 'fr';
   const t = (cle: string) => texteLegal(langue, cle);
 
   const appleItems = Array.from({ length: 9 }, (_, i) => t(`s13AppleItem${i + 1}`));
 
   return (
     <LegalPage title={t('h1')} meta={t('effectiveOn')} langue={langue}>
-      {langue === 'en' && (
+      {avisDeTraduction(langue) && (
         <p className="mb-10 rounded-lg border border-border px-4 py-3 text-[13px] leading-relaxed text-muted-foreground">
-          {NOTICE_EN}
+          {avisDeTraduction(langue)}
         </p>
       )}
 

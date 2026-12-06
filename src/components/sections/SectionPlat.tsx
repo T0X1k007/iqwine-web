@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import LigneAccord from '@/components/ui/LigneAccord';
 import OctaveAnneau from '@/components/octave/OctaveAnneau';
@@ -27,7 +28,7 @@ import { MapPin } from 'lucide-react';
 
 export default function SectionPlat() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <section id="plat" className="mouvement-jour relative">
@@ -46,7 +47,7 @@ export default function SectionPlat() {
               className="mt-4 font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em] text-encre"
               style={{ fontSize: 'clamp(30px, 4.4vw, 54px)' }}
             >
-              {t('Le repas est prêt. ', 'The meal is ready. ')}
+              {t('Le repas est prêt.', 'The meal is ready.')}{' '}
               <span className="text-bordeaux-jour">
                 {t('La bonne bouteille aussi.', 'So is the right bottle.')}
               </span>

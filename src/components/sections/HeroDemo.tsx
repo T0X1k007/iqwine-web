@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ImageStatique } from '@/components/ui/ImageStatique';
@@ -46,7 +47,7 @@ export default function HeroDemo() {
   }, [reduced]);
 
   const scene = SCENES[i] ?? SCENES[0];
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const caption = t(scene.fr, scene.en);
 
   return (

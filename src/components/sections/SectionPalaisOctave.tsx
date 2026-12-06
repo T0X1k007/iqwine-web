@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -50,7 +52,7 @@ const TRACE_ACCORDAGE =
 
 export default function SectionPalaisOctave() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const reduced = useReducedMotion();
 
   // Fail-visible : le serveur rend l'état FINAL ; l'animation ne s'arme
@@ -71,11 +73,16 @@ export default function SectionPalaisOctave() {
               className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.14] tracking-[-0.02em] text-encre"
               style={{ fontSize: 'clamp(30px, 4.4vw, 54px)' }}
             >
-              {t('Chaque bouteille lui apprend', 'Every bottle teaches him')}
-              <br />
-              <span className="text-bordeaux-jour">
-                {t('un peu plus qui vous êtes.', 'a little more about who you are.')}
-              </span>
+              {riche(
+                t(
+                  'Chaque bouteille lui apprend<br/><c>un peu plus qui vous êtes.</c>',
+                  'Every bottle teaches him<br/><c>a little more about who you are.</c>',
+                ),
+                {
+                  br: () => <br />,
+                  c: (c) => <span className="text-bordeaux-jour">{c}</span>,
+                },
+              )}
             </h2>
             <p className="mx-auto mt-5 max-w-[56ch] text-[16.5px] leading-relaxed text-encre-2 md:text-[17.5px]">
               {t(

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 import { I18nProvider } from '@/lib/i18n';
+import '@/lib/traductions/serveur';
+import manifesteTraductions from '@/lib/traductions/manifeste.json';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import AttributionArrivee from '@/components/analytics/AttributionArrivee';
@@ -11,6 +14,7 @@ import '../globals.css';
 import { TRIAL_SHORT } from '@/lib/trial';
 import { notFound } from 'next/navigation';
 import { siteGraphLd } from '@/lib/structured-data';
+import { choisir } from '@/lib/traduction';
 import { LOCALES, isLocale, BCP47, SITE_ORIGIN } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 
@@ -153,6 +157,16 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        {/* Le dictionnaire de la langue servie, et lui seul, chargé AVANT
+            l'hydratation (`beforeInteractive`) : sans lui, un composant client
+            hydraterait en anglais une page rendue en espagnol. Voir
+            `lib/traduction.ts`. Rien pour l'anglais et le français. */}
+        {locale in manifesteTraductions && (
+          <Script
+            src={manifesteTraductions[locale as keyof typeof manifesteTraductions]}
+            strategy="beforeInteractive"
+          />
+        )}
         {/*
           Le graphe est produit DANS la langue de la page. Servir un balisage
           français sous une URL anglaise ferait décrire la page par autre chose
@@ -174,7 +188,7 @@ export default async function RootLayout({
             href="#contenu"
             className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-papier focus:px-4 focus:py-2 focus:text-encre focus:shadow-lg"
           >
-            {locale === 'fr' ? 'Passer au contenu' : 'Skip to content'}
+            {choisir(locale, 'Passer au contenu', 'Skip to content')}
           </a>
           <Navbar />
           <div id="contenu">{children}</div>

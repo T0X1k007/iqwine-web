@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { useLocale } from '@/lib/i18n';
 import { PLAY_STORE_URL, lienBoutique } from '@/lib/constants';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
@@ -110,8 +111,11 @@ export default function BadgesPlateformes({
   className?: string;
 }) {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const s = TONS[ton];
+  // L'artwork officiel n'existe qu'en français et en anglais : les autres
+  // langues reçoivent le badge anglais.
+  const langueBadge = locale === 'fr' ? 'fr' : 'en';
 
   const androidPublie = PLAY_STORE_URL !== null;
 
@@ -163,7 +167,7 @@ export default function BadgesPlateformes({
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- artwork officiel Apple, SVG servi tel quel (aucune conversion AVIF/WebP à faire) */}
         <img
-          src={`/badges/app-store-${locale}-${s.fichier}.svg`}
+          src={`/badges/app-store-${langueBadge}-${s.fichier}.svg`}
           alt={t("Télécharger dans l'App Store", 'Download on the App Store')}
           width={139}
           height={44}
@@ -185,7 +189,7 @@ export default function BadgesPlateformes({
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- artwork officiel Google, SVG servi tel quel (aucune conversion AVIF/WebP à faire) */}
           <img
-            src={`/badges/google-play-${locale}-${s.fichier}.svg`}
+            src={`/badges/google-play-${langueBadge}-${s.fichier}.svg`}
             alt={googlePlayLabel}
             width={149}
             height={44}

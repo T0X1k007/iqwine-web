@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { useLocale } from '@/lib/i18n';
+import { choisir, formater } from '@/lib/traduction';
 
 interface Testimonial {
   fr: string;
@@ -44,7 +45,7 @@ export default function TestimonialRotator({ items }: { items: Testimonial[] }) 
           >
             <Quote size={28} strokeWidth={1.5} className="text-or/50 mx-auto mb-5" aria-hidden />
             <blockquote className="font-[family-name:var(--font-display)] italic text-foreground/90 text-xl sm:text-2xl leading-relaxed">
-              {locale === 'fr' ? tm.fr : tm.en}
+              {choisir(locale, tm.fr, tm.en)}
             </blockquote>
             <figcaption className="mt-6 font-body text-[11px] tracking-[0.16em] uppercase text-foreground-faint">
               {locale === 'fr' ? tm.who.fr : tm.who.en}
@@ -57,7 +58,7 @@ export default function TestimonialRotator({ items }: { items: Testimonial[] }) 
           <button
             key={d}
             type="button"
-            aria-label={`Témoignage ${d + 1}`}
+            aria-label={formater(choisir(locale, "Témoignage {n}", "Testimonial {n}"), { n: d + 1 })}
             onClick={() => setIdx(d)}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               d === idx ? 'w-5 bg-or' : 'w-1.5 bg-foreground-faint/40 hover:bg-foreground-faint/70'

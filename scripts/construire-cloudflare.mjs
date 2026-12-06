@@ -26,7 +26,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SLUGS_ANGLAIS, enTetesDeSecurite, redirectionsPermanentes } from '../src/lib/regles-de-bord.ts';
+import { LOCALES } from '../src/lib/locale.ts';
+import { SLUGS_TRADUITS, enTetesDeSecurite, redirectionsPermanentes } from '../src/lib/regles-de-bord.ts';
 
 const RACINE = new URL('..', import.meta.url).pathname;
 const OUT = join(RACINE, 'out');
@@ -61,6 +62,9 @@ let code = 1;
 try {
   for (const [de, vers] of deplaces) renameSync(de, vers);
   rmSync(OUT, { recursive: true, force: true });
+  // Les dictionnaires publiés d'abord : le layout lit leur manifeste.
+  const trad = spawnSync('node', ['scripts/generer-traductions.mjs'], { stdio: 'inherit' });
+  if (trad.status !== 0) process.exit(trad.status ?? 1);
   const build = spawnSync('npx', ['next', 'build'], {
     cwd: RACINE,
     stdio: 'inherit',
@@ -77,11 +81,11 @@ if (code !== 0) process.exit(code);
 // Le fichier HTML, son RSC (`.txt`, lu par la navigation côté client) et le
 // dossier des segments préchargés. Les anciennes adresses ne sont pas gardées :
 // `_redirects` les envoie en 308 vers le slug public, comme sur Vercel.
-for (const { dossier, en } of SLUGS_ANGLAIS) {
+for (const { langue, dossier, slug } of SLUGS_TRADUITS) {
   for (const suffixe of ['.html', '.txt', '']) {
-    const de = join(OUT, 'en', dossier + suffixe);
+    const de = join(OUT, langue, dossier + suffixe);
     if (!existsSync(de)) continue;
-    const vers = join(OUT, 'en', en + suffixe);
+    const vers = join(OUT, langue, slug + suffixe);
     cpSync(de, vers, { recursive: true });
     rmSync(de, { recursive: true, force: true });
   }
@@ -102,12 +106,17 @@ const enTetes = [
   '',
   // Polices du dépôt (`app/polices.css`) : un nom stable, un an de cache. Un
   // jour où un fichier change, il change aussi de nom.
+  // Les dictionnaires de traduction portent leur empreinte dans leur nom
+  // (`scripts/generer-traductions.mjs`) : un an, comme les polices.
+  '/trad/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
   '/polices/*',
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
   // Les images de partage n'ont pas d'extension : sans type déclaré, elles
   // seraient servies comme un fichier binaire quelconque.
-  ...['fr', 'en'].flatMap((l) => [
+  ...LOCALES.flatMap((l) => [
     `/${l}/opengraph-image`,
     '  Content-Type: image/png',
     `/${l}/twitter-image`,
@@ -125,4 +134,4 @@ const redirections = redirectionsPermanentes()
   .join('\n');
 writeFileSync(join(OUT, '_redirects'), redirections + '\n');
 
-console.log(`\n✓ Export Cloudflare prêt dans out/ (${SLUGS_ANGLAIS.length} slugs anglais placés).`);
+console.log(`\n✓ Export Cloudflare prêt dans out/ (${SLUGS_TRADUITS.length} slugs traduits placés).`);

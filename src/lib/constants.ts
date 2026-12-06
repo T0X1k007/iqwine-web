@@ -1,4 +1,5 @@
 import type { Locale } from './i18n';
+import { localiser, type Bilingue } from '@/lib/traduction';
 import { SIGNUP_CTA, SIGNUP_REASSURANCE, TRIAL_ON_SIGNUP } from '@/lib/trial';
 import {
   construireUrlInscription,
@@ -146,7 +147,8 @@ export function lienBoutique(boutique: 'apple' | 'google', emplacement: string):
 // page nouvelle : il pointe les URLs existantes (/notre-maison ↔
 // /en/our-story). Aucune redirection, aucun canonical ni hreflang touché,
 // aucun H1 modifié — l'identité SEO de la page ne bouge pas d'un octet.
-const NAV_LINKS_MAP = {
+type LienNav = { label: string; href: string };
+const NAV_LINKS_MAP: Bilingue<readonly LienNav[]> = {
   en: [
     { label: 'Octave', href: '/sommelier-ia' },
     { label: 'Our story', href: '/notre-maison' },
@@ -157,7 +159,7 @@ const NAV_LINKS_MAP = {
     { label: 'Notre histoire', href: '/notre-maison' },
     { label: 'Tarifs', href: '/tarifs' },
   ],
-} as const;
+};
 
 // ── Pages en pause (Eric, 2026-09-25) ─────────────────────────────────────
 // Un chemin listé ici reste EN LIGNE à son URL, mais tous les liens internes
@@ -173,7 +175,8 @@ export const PAGES_EN_PAUSE: readonly string[] = [];
 // ─── Menu « Fonctions » (dropdown), des MOMENTS, jamais des modules ───────
 // Tant qu'une page Fonction n'est pas née (ordre L), son entrée mène au
 // moment correspondant du hub ; on bascule vers la vraie route à sa naissance.
-const FONCTIONS_LINKS_MAP = {
+type LienFonction = { label: string; sous: string; href: string };
+const FONCTIONS_LINKS_MAP: Bilingue<readonly LienFonction[]> = {
   en: [
     { label: 'Choosing a wine', sous: 'In the store, for your palate', href: '/choisir-un-vin' },
     { label: 'At the restaurant', sous: 'The wine list, read for you', href: '/carte-des-vins' },
@@ -190,7 +193,7 @@ const FONCTIONS_LINKS_MAP = {
     { label: 'L’apogée', sous: 'Chaque bouteille a son moment', href: '/apogee' },
     { label: 'Toutes les fonctions →', sous: 'La journée complète avec Octave', href: '/fonctions' },
   ],
-} as const;
+};
 
 // ─── Hero ───
 // Positionnement OS d'entrée + anchor concret + signal exclusivité subtil.
@@ -241,12 +244,12 @@ const HERO_MAP = {
 
 // ─── Accessor functions ───
 export function getNavLinks(locale: Locale) {
-  return NAV_LINKS_MAP[locale];
+  return localiser(NAV_LINKS_MAP, locale);
 }
 
 export function getFonctionsLinks(locale: Locale) {
-  return FONCTIONS_LINKS_MAP[locale];
+  return localiser(FONCTIONS_LINKS_MAP, locale);
 }
 export function getHero(locale: Locale) {
-  return HERO_MAP[locale];
+  return localiser(HERO_MAP, locale);
 }

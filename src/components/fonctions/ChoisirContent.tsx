@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import FilAriane from '@/components/ui/FilAriane';
 import LigneAccord from '@/components/ui/LigneAccord';
@@ -53,7 +55,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function ChoisirContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <main>
@@ -76,14 +78,13 @@ export default function ChoisirContent() {
                 className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em] text-encre"
                 style={{ fontSize: 'clamp(32px, 4.8vw, 58px)' }}
               >
-                {t('Choisir un vin,', 'Choosing a wine,')}
-                <br />
-                <span className="text-bordeaux-jour">
-                  {t(
-                    'sans plus jamais hésiter devant le rayon.',
-                    'without ever hesitating in front of the shelf again.',
-                  )}
-                </span>
+                {riche(
+                  t(
+                    'Choisir un vin,<br/><s>sans plus jamais hésiter devant le rayon.</s>',
+                    'Choosing a wine,<br/><s>without ever hesitating in front of the shelf again.</s>',
+                  ),
+                  { br: () => <br />, s: (c) => <span className="text-bordeaux-jour">{c}</span> },
+                )}
               </h1>
               <p className="mt-5 max-w-[52ch] text-[16.5px] leading-relaxed text-encre-2 md:text-[17.5px]">
                 {t(
@@ -179,10 +180,9 @@ export default function ChoisirContent() {
                   className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {t('Votre compagnon d’achat, ', 'Your shopping companion, ')}
-                  <span className="text-bordeaux-jour">
-                    {t('dans l’allée des vins.', 'right in the wine aisle.')}
-                  </span>
+                  {riche(t('Votre compagnon d’achat, <s>dans l’allée des vins.</s>', 'Your shopping companion, <s>right in the wine aisle.</s>'), {
+                    s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+                  })}
                 </h2>
                 <p className="mt-4 max-w-[50ch] text-[16px] leading-relaxed text-encre-2 md:text-[17px]">
                   {t(
@@ -285,10 +285,9 @@ export default function ChoisirContent() {
                   className="mx-auto max-w-[24ch] font-[family-name:var(--font-display)] font-medium leading-[1.14] tracking-[-0.02em] lg:mx-0"
                   style={{ fontSize: 'clamp(28px, 4.2vw, 48px)' }}
                 >
-                  {t('La bonne bouteille est peut-être ', 'The right bottle may already be ')}
-                  <span className="text-or">
-                    {t('déjà plus près que vous pensez.', 'closer than you think.')}
-                  </span>
+                  {riche(t('La bonne bouteille est peut-être <s>déjà plus près que vous pensez.</s>', 'The right bottle may already be <s>closer than you think.</s>'), {
+                    s: (morceau) => <span className="text-or">{morceau}</span>,
+                  })}
                 </h2>
                 <p className="mx-auto mt-5 max-w-[50ch] text-[16px] leading-relaxed text-muted-foreground md:text-[17px] lg:mx-0">
                   {t(

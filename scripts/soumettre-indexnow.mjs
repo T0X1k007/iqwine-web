@@ -35,7 +35,7 @@
  *          `--migration` ajoute les anciennes adresses anglaises redirigées.
  */
 
-import { SEGMENTS } from '../src/lib/locale.ts';
+import { LOCALES, SEGMENTS } from '../src/lib/locale.ts';
 
 const ESSAI = process.argv.includes('--essai');
 const MIGRATION = process.argv.includes('--migration');
@@ -59,15 +59,14 @@ if (!CLE && !ESSAI) {
  * Écrire les URL à la main ici, c'est garantir qu'un jour on ajoutera une page
  * sans penser à ce fichier — et qu'elle ne sera jamais soumise.
  */
-const urls = [`${ORIGINE}/fr`, `${ORIGINE}/en`];
+const urls = LOCALES.map((l) => `${ORIGINE}/${l}`);
 for (const [dossier, slugs] of Object.entries(SEGMENTS)) {
   // `/beta` est HORS sitemap par décision — « page d'atterrissage à diffusion
   // contrôlée, pas une destination d'acquisition ». La pousser à IndexNow
   // reviendrait à la faire indexer par une autre porte, et à contredire cette
   // décision sans que personne ne s'en aperçoive.
   if (dossier === 'beta') continue;
-  urls.push(`${ORIGINE}/fr/${slugs.fr}`);
-  urls.push(`${ORIGINE}/en/${slugs.en}`);
+  for (const l of LOCALES) urls.push(`${ORIGINE}/${l}/${slugs[l]}`);
   // L'ANCIENNE adresse anglaise, quand elle a changé : c'est elle qui doit être
   // revisitée pour que son 301 soit constaté et l'index remplacé. Seulement
   // lors d'une migration (voir l'en-tête).

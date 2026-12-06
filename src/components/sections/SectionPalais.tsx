@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import ScreenshotFrame from '@/components/screenshot/ScreenshotFrame';
@@ -16,7 +17,7 @@ import { useLocale } from '@/lib/i18n';
 
 export default function SectionPalais() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <SectionWrapper id="palais" withDivider rhythm="standard" className="section-breathe">

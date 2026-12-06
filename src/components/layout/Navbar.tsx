@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir, traduire } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
@@ -30,7 +31,7 @@ export default function Navbar() {
   const navLinks = getNavLinks(locale);
   const fonctionsLinks = getFonctionsLinks(locale);
   const hero = getHero(locale);
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   // REFONTE V3, navbar CONTEXTUELLE (Eric, 2026-08-13). La barre lit la
   // section qu'elle SURVOLE : ivoire au-dessus des sections `mouvement-jour`,
@@ -304,7 +305,7 @@ export default function Navbar() {
           <button
             className={`p-2 ${jour ? 'text-encre' : 'text-foreground'}`}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label={traduire(locale, 'Toggle menu')}
           >
             {mobileOpen ? (
               <X size={22} strokeWidth={1.5} />

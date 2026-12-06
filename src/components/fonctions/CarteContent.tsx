@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import FilAriane from '@/components/ui/FilAriane';
 import LigneAccord from '@/components/ui/LigneAccord';
@@ -34,7 +36,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function CarteContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <main>
@@ -214,8 +216,9 @@ export default function CarteContent() {
                   className="font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {t('Commandez ', 'Order ')}
-                  <span className="text-or">{t('avec aplomb.', 'with confidence.')}</span>
+                  {riche(t('Commandez <s>avec aplomb.</s>', 'Order <s>with confidence.</s>'), {
+                    s: (morceau) => <span className="text-or">{morceau}</span>,
+                  })}
                 </h2>
                 <p className="mt-4 max-w-[48ch] text-[15.5px] leading-relaxed text-muted-foreground">
                   {t(

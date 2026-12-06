@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -68,7 +69,7 @@ interface BetaFormProps {
 
 export default function BetaForm({ turnstileSiteKey = '' }: BetaFormProps) {
   const { locale } = useLocale();
-  const t = useCallback((fr: string, en: string) => (locale === 'fr' ? fr : en), [locale]);
+  const t = useCallback((fr: string, en: string) => choisir(locale, fr, en), [locale]);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -208,7 +209,7 @@ export default function BetaForm({ turnstileSiteKey = '' }: BetaFormProps) {
         </option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
-            {locale === 'fr' ? o.fr : o.en}
+            {t(o.fr, o.en)}
           </option>
         ))}
       </select>

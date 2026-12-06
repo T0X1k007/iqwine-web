@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import { ArrowRight } from 'lucide-react';
 import Pricing from '@/components/sections/Pricing';
@@ -16,7 +17,7 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
  */
 export default function SectionTarifs() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   return (
     <section id="tarifs" className="scroll-mt-28">

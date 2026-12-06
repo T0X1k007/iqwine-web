@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --webpack -p 3020",
     "dev:turbo": "next dev -p 3020",
-    "build": "next build",
+    "build": "node scripts/generer-traductions.mjs && next build",
     "build:cloudflare": "node scripts/construire-cloudflare.mjs",
     "deploy:cloudflare": "npx wrangler@4 deploy && node scripts/soumettre-indexnow.mjs",
     "build:webpack": "next build --webpack",
@@ -22,7 +22,10 @@
     "vocabulaire:sonder": "node scripts/sonder-vocabulaire.mjs",
     "images:generer": "node scripts/generer-images.mjs",
     "images:verifier": "node scripts/generer-images.mjs --verifier",
-    "polices:generer": "node scripts/generer-polices-og.mjs"
+    "polices:generer": "node scripts/generer-polices-og.mjs",
+    "traductions:generer": "node scripts/generer-traductions.mjs",
+    "traductions:verifier": "node scripts/generer-traductions.mjs --verifier",
+    "traductions:collecter": "node scripts/collecter-traductions.mjs"
   },
   "keywords": [],
   "author": "",

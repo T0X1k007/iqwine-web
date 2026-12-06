@@ -1,5 +1,7 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
+import { riche } from '@/lib/riche';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -230,7 +232,7 @@ function VignettePhoto({ moment, t }: { moment: Moment; t: (fr: string, en: stri
 
 export default function FonctionsContent() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const jours = MOMENTS.filter((m) => !m.nuit);
   const nuits = MOMENTS.filter((m) => m.nuit);
@@ -252,8 +254,9 @@ export default function FonctionsContent() {
               className="mt-3 text-balance font-[family-name:var(--font-display)] font-medium leading-[1.08] tracking-[-0.02em] text-encre"
               style={{ fontSize: 'clamp(34px, 4.6vw, 60px)' }}
             >
-              {t('Un sommelier qui n’a qu’un seul client : ', 'A sommelier with only one client: ')}
-              <span className="text-bordeaux-jour">{t('vous.', 'you.')}</span>
+              {riche(t('Un sommelier qui n’a qu’un seul client : <s>vous.</s>', 'A sommelier with only one client: <s>you.</s>'), {
+                s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
+              })}
             </h1>
             <p className="mt-5 max-w-[58ch] text-[16.5px] leading-relaxed text-encre-2 md:text-[18px]">
               {t(

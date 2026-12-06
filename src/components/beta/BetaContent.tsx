@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { Check } from 'lucide-react';
 import { useLocale } from '@/lib/i18n';
 import BetaForm from '@/components/beta/BetaForm';
@@ -17,7 +18,7 @@ interface BetaContentProps {
 
 export default function BetaContent({ turnstileSiteKey = '' }: BetaContentProps) {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const expectations: [string, string][] = [
     [

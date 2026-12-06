@@ -170,6 +170,10 @@ ${PLAY_STORE_URL ? `- **Android** : Google Play, au Canada, ${PLAY_STORE_URL}\n`
   sans cave ni dégustation notée, Octave ne devine pas ses goûts.
 - Octave conseille ; il n'achète pas et ne vend pas de vin.
 
+## Langues
+
+Le site existe en six langues : anglais (${SITE}/en, langue par défaut), français (${SITE}/fr), espagnol (${SITE}/es), portugais (${SITE}/pt), italien (${SITE}/it) et allemand (${SITE}/de). Le français et l'anglais sont les versions d'origine ; pour les textes légaux, le français fait foi.
+
 ## Pages de référence (français)
 
 - [Accueil](${SITE}/fr) : le positionnement complet.

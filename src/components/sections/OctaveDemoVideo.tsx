@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import type { Locale } from '@/lib/i18n';
@@ -25,7 +26,7 @@ import type { Locale } from '@/lib/i18n';
 export default function OctaveDemoVideo({ locale }: { locale: Locale }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   /**
    * ── LE TÉLÉCHARGEMENT ATTEND QUE LA VIDÉO SOIT EN VUE (QA v3, 2026-08-14)

@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/locale';
+import { choisir } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import type { ReactNode } from 'react';
 
@@ -21,7 +23,7 @@ export function LegalPage({
    * l'accueil » jusque sur /en/privacy et /en/terms, seul mot français d'une
    * page désormais entièrement anglaise.
    */
-  langue?: 'fr' | 'en';
+  langue?: Locale;
   children: ReactNode;
 }) {
   // Le titre passait SOUS la barre fixe (QA v3, 2026-08-14) : `py-24` valait
@@ -43,7 +45,7 @@ export function LegalPage({
       {children}
         <p className="mt-16">
           <LocaleLink href="/" className="text-bordeaux-jour underline underline-offset-4 hover:text-or-jour">
-            {langue === 'en' ? '← Back to home' : '← Retour à l’accueil'}
+            {choisir(langue, '← Retour à l’accueil', '← Back to home')}
           </LocaleLink>
         </p>
       </div>

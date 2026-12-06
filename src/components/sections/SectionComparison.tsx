@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir, localiser } from '@/lib/traduction';
 import { useEffect, useRef } from 'react';
 import { Check, Minus } from 'lucide-react';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -47,7 +48,7 @@ const ROWS: Row[] = [
 ];
 
 function CellIcon({ state, locale }: { state: Cell; locale: Locale }) {
-  const label = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const label = (fr: string, en: string) => choisir(locale, fr, en);
   if (state === 'yes')
     return (
       <Check
@@ -78,7 +79,7 @@ function CellIcon({ state, locale }: { state: Cell; locale: Locale }) {
 
 export default function SectionComparison() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
   const ref = useRef<HTMLElement>(null);
   const seen = useRef(false);
 
@@ -141,7 +142,7 @@ export default function SectionComparison() {
                             : 'text-foreground-dim'
                         }`}
                       >
-                        {tool[locale]}
+                        {localiser(tool, locale)}
                       </th>
                     );
                   })}
@@ -168,7 +169,7 @@ export default function SectionComparison() {
                           {t('Exclusif', 'Only here')}
                         </span>
                       )}
-                      {row.feature[locale]}
+                      {localiser(row.feature, locale)}
                     </th>
                     {row.cells.map((cell, ci) => {
                       const isUs = ci === 0;

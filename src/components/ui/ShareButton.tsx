@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Share2 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { useLocale } from '@/lib/i18n';
-import type { Locale } from '@/lib/i18n';
+import { choisir, localiser, type Bilingue } from '@/lib/traduction';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 
 /**
@@ -24,7 +24,7 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 // qu'on lui a donné. Partager l'ancien, c'est continuer à le faire vivre.
 const SHARE_URL = 'https://iqwine.ai/?src=share';
 
-type LabelPair = Record<Locale, string>;
+type LabelPair = Bilingue;
 
 interface ShareButtonProps {
   source?: string;
@@ -50,13 +50,14 @@ export default function ShareButton({
     en: 'Share iQWine',
   };
   const resolved = label ?? defaultLabel;
-  const buttonLabel = resolved[locale];
-  const copiedLabel = locale === 'fr' ? 'Lien copié' : 'Link copied';
+  const buttonLabel = localiser(resolved, locale);
+  const copiedLabel = choisir(locale, 'Lien copié', 'Link copied');
 
-  const shareText =
-    locale === 'fr'
-      ? 'iQWine, la cave qui se souvient de ce que vous aimez.'
-      : 'iQWine, the cellar that remembers what you love.';
+  const shareText = choisir(
+    locale,
+    'iQWine, la cave qui se souvient de ce que vous aimez.',
+    'iQWine, the cellar that remembers what you love.',
+  );
 
   const flagCopied = () => {
     setCopied(true);

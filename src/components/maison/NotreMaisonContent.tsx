@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { ArrowRight } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import SectionWrapper from '@/components/ui/SectionWrapper';
@@ -20,7 +21,7 @@ type T = (fr: string, en: string) => string;
 
 export default function NotreMaisonContent() {
   const { locale } = useLocale();
-  const t: T = (fr, en) => (locale === 'fr' ? fr : en);
+  const t: T = (fr, en) => choisir(locale, fr, en);
 
   return (
     <main className="overflow-hidden">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { BCP47, absoluteUrl, alternatesFor, isLocale, type Locale } from '@/lib/locale';
+import { OG_LOCALE, absoluteUrl, alternatesFor, isLocale } from '@/lib/locale';
+import { localiser, type Bilingue } from '@/lib/traduction';
 
 /**
  * MÉTADONNÉES DE PAGE — une par langue, canonical et hreflang compris.
@@ -40,13 +41,13 @@ export interface TexteLocalise {
 export function pageMetadata(
   rest: string,
   locale: string,
-  textes: Record<Locale, TexteLocalise>,
+  textes: Bilingue<TexteLocalise>,
 ): Metadata {
   // Une langue inconnue ne rend rien : le layout répond déjà 404, et fabriquer
   // des métadonnées pour une page qui n'existera pas serait décrire un fantôme.
   if (!isLocale(locale)) return {};
 
-  const t = textes[locale];
+  const t = localiser(textes, locale);
   return {
     title: t.title,
     description: t.description,
@@ -71,7 +72,8 @@ export function pageMetadata(
        * partage d'une page anglaise annonce `/en/pricing`, pas `/en/tarifs`.
        */
       url: absoluteUrl(rest, locale),
-      locale: BCP47[locale],
+      locale: OG_LOCALE[locale],
+      alternateLocale: Object.values(OG_LOCALE).filter((l) => l !== OG_LOCALE[locale]),
       type: 'website',
       siteName: 'iQWine',
       /**

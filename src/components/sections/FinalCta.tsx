@@ -1,5 +1,6 @@
 'use client';
 
+import { choisir } from '@/lib/traduction';
 import { ArrowRight } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
@@ -14,7 +15,7 @@ import { SIGNUP_CTA, SIGNUP_REASSURANCE } from '@/lib/trial';
  */
 export default function FinalCta() {
   const { locale } = useLocale();
-  const t = (fr: string, en: string) => (locale === 'fr' ? fr : en);
+  const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   // Phase 6 (discipline de l'or), halo or décoratif retiré ; la clôture
   // repose sur la typographie et le CTA, pas sur un glow.

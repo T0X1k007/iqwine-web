@@ -5,6 +5,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbLd, faqPageDepuis } from '@/lib/structured-data';
 import { FAQ_APOGEE } from '@/lib/faq-fonctions';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/locale';
+import { choisir } from '@/lib/traduction';
 
 /**
  * /apogee — dernier pilier hérité refondu (GO d'Eric, 2026-08-14). Les URLs
@@ -49,9 +50,9 @@ export default async function ApogeePage({ params }: ParamsLocale) {
       <JsonLd
         data={[
           breadcrumbLd(l, [
-            { nom: l === 'fr' ? 'Accueil' : 'Home', chemin: '/' },
-            { nom: l === 'fr' ? 'Fonctions' : 'Features', chemin: '/fonctions' },
-            { nom: l === 'fr' ? 'L’apogée' : 'The drinking window', chemin: '/apogee' },
+            { nom: choisir(l, 'Accueil', 'Home'), chemin: '/' },
+            { nom: choisir(l, 'Fonctions', 'Features'), chemin: '/fonctions' },
+            { nom: choisir(l, 'L’apogée', 'The drinking window'), chemin: '/apogee' },
           ]),
           faqPageDepuis(l, '/apogee', FAQ_APOGEE),
         ]}
