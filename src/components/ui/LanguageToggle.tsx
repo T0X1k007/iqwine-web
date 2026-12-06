@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { ChevronDown, Globe } from 'lucide-react';
 import { choisir } from '@/lib/traduction';
@@ -33,7 +32,7 @@ import {
  *     onglet, pas de copie de l'adresse, pas d'annonce « lien » au lecteur
  *     d'écran.
  *
- * Ce sont désormais des `<Link>` vers l'ÉQUIVALENT EXACT de la page courante.
+ * Ce sont désormais des liens `<a>` à rechargement complet vers l'ÉQUIVALENT EXACT de la page courante.
  * Le `onClick` ne fait que mémoriser le choix, il n'empêche pas la navigation,
  * donc tout continue de fonctionner si le script ne s'exécute jamais.
  *
@@ -111,7 +110,7 @@ export default function LanguageToggle() {
           const actif = l === locale;
           return (
             <li key={l}>
-              <Link
+              <a
                 href={alternatePath(pathname, l)}
                 hrefLang={HREFLANG[l]}
                 lang={BCP47[l]}
@@ -130,7 +129,7 @@ export default function LanguageToggle() {
                 >
                   {actif ? '✓' : l.toUpperCase()}
                 </span>
-              </Link>
+              </a>
             </li>
           );
         })}

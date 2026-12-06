@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, type ReactNode } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   alternatePath,
   LOCALE_COOKIE,
@@ -51,7 +51,6 @@ export function I18nProvider({
   locale: Locale;
   children: ReactNode;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
 
   const setLocale = useCallback(
@@ -64,9 +63,11 @@ export function I18nProvider({
       }
       // L'équivalent EXACT, jamais l'accueil : changer de langue ne doit pas
       // faire perdre sa page.
-      router.push(alternatePath(pathname ?? '/', cible));
+      // Rechargement complet, jamais `router.push` : le dictionnaire de la
+      // nouvelle langue ne se charge qu'au premier rendu d'une page.
+      window.location.assign(alternatePath(pathname ?? '/', cible));
     },
-    [locale, pathname, router],
+    [locale, pathname],
   );
 
   return (

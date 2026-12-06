@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Globe } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/lib/i18n';
 import { choisir } from '@/lib/traduction';
@@ -44,7 +44,7 @@ import {
  * entend toujours le nom natif.
  *
  * ── Les liens ─────────────────────────────────────────────────────────────
- * De vrais `<Link>` vers l'équivalent EXACT de la page courante, comme le
+ * De vrais liens `<a>` (rechargement complet) vers l'équivalent EXACT de la page courante, comme le
  * sélecteur de la barre : utilisables sans script, découvrables par un robot,
  * `hrefLang` et `lang` posés. Le clic mémorise le choix (même cookie que
  * `LanguageToggle`), sans empêcher la navigation.
@@ -156,32 +156,36 @@ export default function BulleInternationale() {
       {/* Le rail des six langues */}
       <nav
         aria-label={t('Langues du site', 'Site languages')}
-        className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 pl-3.5 sm:pl-4"
+        className="mt-3 inline-flex max-w-full flex-col items-start gap-1.5 rounded-[18px] border border-or-jour/40 bg-papier/90 px-3.5 py-2 shadow-[0_8px_24px_-14px_rgba(60,38,18,0.35)] backdrop-blur-sm sm:gap-x-4 sm:px-4"
       >
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-encre-2">
-          {t('Partout dans le monde, en 6 langues', 'Worldwide, in 6 languages')}
+        {/* Une annonce, pas un compte : « disponible dans le monde entier »
+            dit le lancement, et les langues à côté le prouvent (Eric,
+            2026-12-06 : pas de « 6 langues » écrit). */}
+        <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-bordeaux-jour sm:text-[12.5px]">
+          <Globe aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+          {t('Maintenant disponible dans le monde entier', 'Now available worldwide')}
         </span>
-        <ul className="flex items-center">
+        <ul className="-ml-1.5 flex flex-wrap items-center">
           {LOCALES.map((l, i) => {
             const actif = l === locale;
             return (
               <li key={l} className="flex items-center">
                 {i > 0 && (
-                  <span aria-hidden className="px-0.5 text-[11px] text-or-jour">
+                  <span aria-hidden className="px-0.5 text-[12px] text-or-jour">
                     ·
                   </span>
                 )}
-                <Link
+                <a
                   href={alternatePath(pathname, l)}
                   hrefLang={HREFLANG[l]}
                   lang={BCP47[l]}
                   title={LOCALE_NAME[l]}
                   onClick={() => memoriser(l)}
                   aria-current={actif ? 'page' : undefined}
-                  className={`inline-flex min-h-6 items-center rounded-sm px-1.5 py-1 text-[11px] font-medium tracking-[0.16em] underline-offset-[5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux-jour sm:text-[12px] sm:tracking-[0.04em] ${
+                  className={`inline-flex min-h-6 items-center rounded-sm px-1.5 py-1 text-[12.5px] font-semibold tracking-[0.12em] underline-offset-[5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux-jour sm:text-[14px] sm:font-medium sm:tracking-[0.02em] ${
                     actif
                       ? 'text-bordeaux-jour underline decoration-or-jour decoration-[1.5px]'
-                      : 'text-encre-2 hover:text-bordeaux-jour'
+                      : 'text-encre hover:text-bordeaux-jour'
                   }`}
                 >
                   {/* Mobile : le code ; dès 640 px : le nom natif. Le lecteur
@@ -190,7 +194,7 @@ export default function BulleInternationale() {
                     {l.toUpperCase()}
                   </span>
                   <span className="sr-only sm:not-sr-only">{LOCALE_NAME[l]}</span>
-                </Link>
+                </a>
               </li>
             );
           })}
