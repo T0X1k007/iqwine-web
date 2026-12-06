@@ -60,6 +60,10 @@ export default function Navbar() {
   // réapparaît au scroll vers le haut (comportement validé, type Invintory).
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // La langue du site passe à l'application, comme pour l'inscription
+  // (`?lang=`). L'app en production ignore sans erreur une langue qu'elle ne
+  // parle pas encore ; la branche internationale accepte les six mêmes codes.
+  const lienConnexion = `${APP_LOGIN_URL}?lang=${locale}`;
   const lastYRef = useRef(0);
 
   useEffetAvantPeinture(() => {
@@ -256,7 +260,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-4">
           <LanguageToggle />
           <a
-            href={APP_LOGIN_URL}
+            href={lienConnexion}
             className={`font-body text-[11px] font-medium tracking-[0.28em] uppercase transition-colors duration-[140ms] ease-[cubic-bezier(.32,.72,0,1)] ${
               jour ? 'text-encre-2 hover:text-bordeaux-jour' : 'text-white/70 hover:text-or'
             }`}
@@ -368,7 +372,7 @@ export default function Navbar() {
               </Button>
             </a>
             <a
-              href={APP_LOGIN_URL}
+              href={lienConnexion}
               onClick={() => setMobileOpen(false)}
               className={`mt-3 text-center font-body text-[11px] font-medium tracking-[0.28em] uppercase transition-colors py-2 ${
                 jour ? 'text-encre-2 hover:text-bordeaux-jour' : 'text-white/70 hover:text-or'

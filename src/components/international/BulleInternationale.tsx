@@ -155,12 +155,12 @@ export default function BulleInternationale() {
       {/* Le rail des six langues */}
       <nav
         aria-label={t('Langues du site', 'Site languages')}
-        className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 pl-3.5 sm:pl-4"
+        className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 pl-3.5 sm:w-max sm:flex-nowrap sm:pl-4"
       >
         {/* Une annonce, pas un compte : « disponible dans le monde entier »
             dit le lancement, et les langues à côté le prouvent (Eric,
             2026-12-06 : pas de « 6 langues » écrit). */}
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-encre-2">
+        <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.18em] text-encre-2">
           {t('Maintenant disponible dans le monde entier', 'Now available worldwide')}
         </span>
         <ul className="flex items-center">
@@ -180,18 +180,20 @@ export default function BulleInternationale() {
                   title={LOCALE_NAME[l]}
                   onClick={() => memoriser(l)}
                   aria-current={actif ? 'page' : undefined}
-                  className={`inline-flex min-h-6 items-center rounded-sm px-1.5 py-1 text-[11px] font-medium tracking-[0.16em] underline-offset-[5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux-jour sm:text-[12px] sm:tracking-[0.04em] ${
+                  className={`inline-flex min-h-6 items-center rounded-sm px-1.5 py-1 text-[11px] font-medium tracking-[0.16em] underline-offset-[5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux-jour lg:text-[12px] lg:tracking-[0.04em] ${
                     actif
                       ? 'text-bordeaux-jour underline decoration-or-jour decoration-[1.5px]'
                       : 'text-encre-2 hover:text-bordeaux-jour'
                   }`}
                 >
-                  {/* Mobile : le code ; dès 640 px : le nom natif. Le lecteur
+                  {/* Sous 1 024 px : le code ; au-delà : le nom natif. Une seule ligne dès
+                      640 px, dans toutes les langues (l'étiquette française,
+                      plus longue, faisait passer les langues dessous). Le lecteur
                       d'écran entend toujours le nom natif. */}
-                  <span aria-hidden className="sm:hidden">
+                  <span aria-hidden className="lg:hidden">
                     {l.toUpperCase()}
                   </span>
-                  <span className="sr-only sm:not-sr-only">{LOCALE_NAME[l]}</span>
+                  <span className="sr-only lg:not-sr-only">{LOCALE_NAME[l]}</span>
                 </a>
               </li>
             );
