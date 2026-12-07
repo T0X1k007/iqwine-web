@@ -53,7 +53,12 @@ import {
  * fonctionnent sans JavaScript, comme le voulait déjà la version à liens.
  * Le script n'ajoute que la fermeture au clic extérieur et à Échap.
  */
-export default function LanguageToggle() {
+/**
+ * `jour` : l'en-tête est sur fond CLAIR. Mêmes couleurs que les autres liens
+ * de la barre ; sans elles, le survol passait à l'ivoire des en-têtes de nuit
+ * et le code disparaissait sur fond clair (signalé par Eric, 2026-12-07).
+ */
+export default function LanguageToggle({ jour = true }: { jour?: boolean }) {
   const { locale } = useLocale();
   const pathname = usePathname() ?? '/';
   const menu = useRef<HTMLDetailsElement>(null);
@@ -93,7 +98,11 @@ export default function LanguageToggle() {
     <details ref={menu} className="relative group">
       <summary
         aria-label={`${choisir(locale, 'Langue', 'Language')} : ${LOCALE_NAME[locale]}`}
-        className="flex cursor-pointer list-none items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 font-body text-[11px] font-medium tracking-[0.16em] text-muted-foreground transition-colors duration-[140ms] hover:text-foreground [&::-webkit-details-marker]:hidden"
+        className={`flex cursor-pointer list-none items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-body text-[11px] font-medium tracking-[0.16em] transition-colors duration-[140ms] outline-none focus-visible:ring-2 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden ${
+          jour
+            ? 'border-encre/15 text-encre-2 hover:border-bordeaux-jour/40 hover:text-bordeaux-jour focus-visible:ring-bordeaux-jour/60 focus-visible:ring-offset-papier'
+            : 'border-white/15 text-white/70 hover:border-or/50 hover:text-or focus-visible:ring-or/60 focus-visible:ring-offset-transparent'
+        }`}
       >
         <Globe aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.6} />
         <span>{locale.toUpperCase()}</span>

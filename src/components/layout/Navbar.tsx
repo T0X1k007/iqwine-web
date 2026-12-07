@@ -258,7 +258,7 @@ export default function Navbar() {
 
         {/* Desktop right: toggle + CTA */}
         <div className="hidden lg:flex items-center gap-4">
-          <LanguageToggle />
+          <LanguageToggle jour={jour} />
           <a
             href={lienConnexion}
             className={`font-body text-[11px] font-medium tracking-[0.28em] uppercase transition-colors duration-[140ms] ease-[cubic-bezier(.32,.72,0,1)] ${
@@ -282,7 +282,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger + CTA « Essai » compact toujours visible (hors menu) */}
         <div className="lg:hidden flex items-center gap-2">
-          <LanguageToggle />
+          <LanguageToggle jour={jour} />
           {/* ── SOUS 360 px, CE BOUTON S'EFFACE ────────────────────────────
               Même la forme brève y déborde de 31 px, et ce qui sort de l'écran
               est le hamburger : le visiteur perdrait la navigation entière
