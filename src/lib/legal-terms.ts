@@ -1,7 +1,6 @@
 import legal from './legal-terms.generated.json';
 import { TRIAL_DAYS, TRIAL_RECOS } from './trial';
 import { BCP47, type Locale } from './locale';
-import { traduire } from './traduction';
 
 /**
  * Accès au texte légal canonique (généré depuis cellier-vin par
@@ -13,10 +12,9 @@ import { traduire } from './traduction';
  */
 
 /**
- * Six langues depuis le 2026-12-06. Le français et l'anglais viennent de
- * l'application (source canonique) ; l'espagnol, le portugais, l'italien et
- * l'allemand sont des traductions de l'anglais (`lib/traduction.ts`), et le
- * bandeau de chaque page rappelle que le FRANÇAIS fait foi.
+ * Six langues, TOUTES venues de l'application depuis le 2026-12-07 (v0.189.0,
+ * lot international) : le site ne traduit plus le contrat par ses
+ * dictionnaires. Un seul texte par langue, celui que l'app affiche.
  */
 export type LangueLegale = Locale;
 
@@ -78,43 +76,49 @@ function interpoler(brut: string, langue: LangueLegale, cle: string): string {
   });
 }
 
-/** Une clé des Conditions d'utilisation (`Legal.terms.*` du canonique). */
-export function texteLegal(langue: LangueLegale, cle: string): string {
-  const sources = legal.terms as Record<'fr' | 'en', Record<string, string>>;
-  const en = sources.en[cle];
-  const brut =
-    langue === 'fr' || langue === 'en'
-      ? sources[langue][cle]
-      : en === undefined
-        ? undefined
-        : traduire(langue, en, sources.fr[cle]);
-  if (brut === undefined) throw new Error(`Clé légale absente du généré : ${cle}`);
+type Document = 'terms' | 'privacy';
+type Bloc = { p: string } | { liste: string[] } | { sousTitre: string } | { encadre: string };
+export type SectionLegale = { titre: string | null; blocs: Bloc[] };
+
+/** L'ordre des sections et des blocs, tel que l'app le rend (`lib/legal/structure.json`). */
+export function structureLegale(document: Document): SectionLegale[] {
+  return legal.structure[document] as SectionLegale[];
+}
+
+/** Une clé d'un document légal, dans la langue de la page, paramètres interpolés. */
+export function cleLegale(document: Document, langue: LangueLegale, cle: string): string {
+  const brut = (legal[document] as Record<LangueLegale, Record<string, string>>)[langue]?.[cle];
+  if (brut === undefined) throw new Error(`Clé légale absente du généré : ${document}.${cle} (${langue})`);
   return interpoler(brut, langue, cle);
+}
+
+/** Une clé des Conditions d'utilisation (`Legal.terms.*` du canonique). */
+export const texteLegal = (langue: LangueLegale, cle: string) => cleLegale('terms', langue, cle);
+
+/** Une clé de la Politique de confidentialité (`Legal.privacy.*` du canonique). */
+export const textePolitique = (langue: LangueLegale, cle: string) => cleLegale('privacy', langue, cle);
+
+/**
+ * Titre et description de la page, ceux de l'app (`metaTitle`,
+ * `metaDescription`), dans chacune des six langues.
+ */
+export function metadonneesLegales(document: Document) {
+  const langues = Object.keys(legal[document]) as LangueLegale[];
+  return Object.fromEntries(
+    langues.map((l) => [
+      l,
+      { title: cleLegale(document, l, 'metaTitle'), description: cleLegale(document, l, 'metaDescription') },
+    ]),
+  ) as Record<LangueLegale, { title: string; description: string }>;
 }
 
 /**
- * Une clé de la Politique de confidentialité (`Legal.privacy.*` du
- * canonique), synchronisée depuis le 2026-11-06 par le même script que les
- * Conditions. Même interpolation, mêmes garde-fous.
+ * Le bandeau de traduction de l'app (`Legal.translationNotice`), dans la
+ * langue de la page : au Québec le français prévaut ; ailleurs français et
+ * anglais valent également ; les autres langues sont des traductions de
+ * courtoisie. Rien en français.
  */
-export function textePolitique(langue: LangueLegale, cle: string): string {
-  const sources = legal.privacy as Record<'fr' | 'en', Record<string, string>>;
-  const en = sources.en[cle];
-  const brut =
-    langue === 'fr' || langue === 'en'
-      ? sources[langue][cle]
-      : en === undefined
-        ? undefined
-        : traduire(langue, en, sources.fr[cle]);
-  if (brut === undefined) throw new Error(`Clé de Politique absente du généré : ${cle}`);
-  return interpoler(brut, langue, cle);
-}
-
-/** Bandeau des pages légales EN : la version française fait foi. */
-export const NOTICE_EN = legal.enNotice;
-
-/** Le bandeau « le français fait foi », dans la langue de la page. Rien en français. */
 export function avisDeTraduction(langue: LangueLegale): string | null {
   if (langue === 'fr') return null;
-  return traduire(langue, legal.enNotice);
+  return (legal.notice as Record<Exclude<LangueLegale, 'fr'>, string>)[langue];
 }

@@ -48,7 +48,7 @@ const CELLIER = path.resolve(RACINE, process.env.CELLIER_VIN_DIR ?? '../cellier-
 const CIBLE = path.join(RACINE, 'src/lib/legal-terms.generated.json');
 const MODE_VERIFIER = process.argv.includes('--verifier');
 
-if (!existsSync(path.join(CELLIER, 'messages/fr.json'))) {
+if (!existsSync(path.join(CELLIER, 'lib/legal/structure.json'))) {
   if (MODE_VERIFIER) {
     console.log(`[legal] dépôt canonique absent (${CELLIER}) — vérification sautée.`);
     process.exit(0);
@@ -81,52 +81,65 @@ function propriete(fichier, nom) {
   return m[1];
 }
 
-const fr = JSON.parse(readFileSync(path.join(CELLIER, 'messages/fr.json'), 'utf8'));
-const en = JSON.parse(readFileSync(path.join(CELLIER, 'messages/en.json'), 'utf8'));
-
 /**
- * Apostrophe typographique pour l'affichage du site : le canonique écrit
- * l'apostrophe droite (convention de ses messages), le site compose en
- * typographie soignée (’) — c'est un point relevé favorablement par l'audit
- * OQLF, on ne régresse pas. Transformation sûre : dans une prose française,
- * toute apostrophe droite est une élision.
- */
-const courbe = (s) => s.replace(/'/g, '’');
-const frTerms = Object.fromEntries(
-  Object.entries(fr.Legal.terms).map(([k, v]) => [k, courbe(v)]),
-);
-const enTerms = { ...en.Legal.terms };
-
-const clesFr = Object.keys(frTerms).sort();
-const clesEn = Object.keys(enTerms).sort();
-if (JSON.stringify(clesFr) !== JSON.stringify(clesEn)) {
-  console.error('[legal] clés FR et EN asymétriques dans le canonique — corriger cellier-vin d’abord.');
-  process.exit(1);
-}
-
-/**
- * ── LA POLITIQUE DE CONFIDENTIALITÉ, MÊME CHEMIN (audit du 2026-11-06) ────
- * La page /confidentialite du site était la dernière rédaction légale encore
- * recopiée à la main, avec la mention « À garder synchrone avec cellier-vin »,
- * et elle avait dérivé comme les Conditions avant elle : l'app décrit depuis
- * les photos, les dictées et le fournisseur d'IA (Google Gemini, aux
- * États-Unis), le site non. Et /en/privacy servait ce texte FRANÇAIS sous
- * une URL anglaise (constat V-16), alors que le canonique possède une
- * version anglaise complète (`Legal.privacy` de messages/en.json).
+ * ── SIX LANGUES ET UNE STRUCTURE (lot international de l'app, v0.189.0) ──
+ * Depuis le 2026-12-07, l'app publie ses Conditions et sa Politique en six
+ * langues, et l'ORDRE des sections et des blocs dans `lib/legal/structure.json`,
+ * écrit pour être recopié ici. Le site ne traduit donc plus le contrat par
+ * ses dictionnaires : il sert, dans chaque langue, le texte de l'app, et rend
+ * les sections dans l'ordre de la structure. Un seul texte par langue.
  *
- * Elle passe donc par la même porte que les Conditions : clés copiées telles
- * quelles, apostrophes courbées côté français, symétrie FR/EN exigée.
+ * Apostrophe typographique pour le français seulement : le canonique écrit
+ * l'apostrophe droite (convention de ses messages), le site compose en
+ * typographie soignée (’), point relevé favorablement par l'audit OQLF. Les
+ * quatre autres catalogues n'en contiennent aucune (vérifié le 2026-12-07).
  */
-const frPrivacy = Object.fromEntries(
-  Object.entries(fr.Legal.privacy).map(([k, v]) => [k, courbe(v)]),
+const LANGUES = ['fr', 'en', 'es', 'pt', 'it', 'de'];
+const courbe = (s) => s.replace(/'/g, '’');
+const catalogues = Object.fromEntries(
+  LANGUES.map((l) => [l, JSON.parse(readFileSync(path.join(CELLIER, `messages/${l}.json`), 'utf8')).Legal]),
 );
-const enPrivacy = { ...en.Legal.privacy };
-if (
-  JSON.stringify(Object.keys(frPrivacy).sort()) !== JSON.stringify(Object.keys(enPrivacy).sort())
-) {
-  console.error('[legal] clés Legal.privacy FR et EN asymétriques dans le canonique — corriger cellier-vin d’abord.');
-  process.exit(1);
+const structure = JSON.parse(readFileSync(path.join(CELLIER, 'lib/legal/structure.json'), 'utf8'));
+
+function documentDe(nom) {
+  const parLangue = {};
+  for (const l of LANGUES) {
+    const brut = catalogues[l]?.[nom];
+    if (!brut) throw new Error(`Legal.${nom} absent de messages/${l}.json`);
+    parLangue[l] = Object.fromEntries(
+      Object.entries(brut).map(([k, v]) => [k, l === 'fr' ? courbe(v) : v]),
+    );
+  }
+  // Symétrie : les six langues portent exactement les mêmes clés.
+  const ref = JSON.stringify(Object.keys(parLangue.fr).sort());
+  for (const l of LANGUES) {
+    if (JSON.stringify(Object.keys(parLangue[l]).sort()) !== ref) {
+      throw new Error(`clés Legal.${nom} asymétriques entre fr et ${l} dans le canonique, corriger cellier-vin d’abord`);
+    }
+  }
+  // Chaque clé nommée par la structure existe.
+  const cles = [];
+  for (const sec of structure[nom]) {
+    if (sec.titre) cles.push(sec.titre);
+    for (const b of sec.blocs) cles.push(...(b.liste ?? [b.p ?? b.sousTitre ?? b.encadre]));
+  }
+  const absentes = cles.filter((k) => parLangue.fr[k] === undefined);
+  if (absentes.length) throw new Error(`structure.${nom} nomme des clés absentes : ${absentes.join(', ')}`);
+  const types = new Set(structure[nom].flatMap((sec) => sec.blocs.flatMap(Object.keys)));
+  for (const t of types) {
+    if (!['p', 'liste', 'sousTitre', 'encadre'].includes(t)) throw new Error(`structure.${nom} : bloc « ${t} » inconnu du site`);
+  }
+  return parLangue;
 }
+const terms = documentDe('terms');
+const privacy = documentDe('privacy');
+const notice = Object.fromEntries(
+  LANGUES.filter((l) => l !== 'fr').map((l) => {
+    const v = catalogues[l].translationNotice;
+    if (!v) throw new Error(`Legal.translationNotice absent de messages/${l}.json`);
+    return [l, v];
+  }),
+);
 
 // Garde-fou essai : le produit et le site doivent promettre la même règle.
 const essaiProduit = {
@@ -239,9 +252,10 @@ const donnees = {
     address: constante('lib/mail/identite.ts', 'ADRESSE_POSTALE'),
   },
   trial: essaiProduit,
-  enNotice: en.Legal.enFallbackNotice,
-  terms: { fr: frTerms, en: enTerms },
-  privacy: { fr: frPrivacy, en: enPrivacy },
+  notice,
+  structure: { terms: structure.terms, privacy: structure.privacy },
+  terms,
+  privacy,
 };
 const texte = JSON.stringify(donnees, null, 2) + '\n';
 
@@ -263,6 +277,6 @@ if (MODE_VERIFIER) {
 writeFileSync(CIBLE, texte);
 console.log(
   `[legal] généré : version ${donnees.legalVersion} (${donnees.effectiveDate}), ` +
-    `${Object.keys(frTerms).length} clés de Conditions et ${Object.keys(frPrivacy).length} de Politique ` +
-    `× 2 langues, depuis ${CELLIER}.`,
+    `${Object.keys(terms.fr).length} clés de Conditions et ${Object.keys(privacy.fr).length} de Politique ` +
+    `× ${LANGUES.length} langues, depuis ${CELLIER}.`,
 );

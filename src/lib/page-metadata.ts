@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { OG_LOCALE, absoluteUrl, alternatesFor, isLocale } from '@/lib/locale';
+import { OG_LOCALE, absoluteUrl, alternatesFor, isLocale, type Locale } from '@/lib/locale';
 import { localiser, type Bilingue } from '@/lib/traduction';
 
 /**
@@ -41,7 +41,7 @@ export interface TexteLocalise {
 export function pageMetadata(
   rest: string,
   locale: string,
-  textes: Bilingue<TexteLocalise>,
+  textes: Bilingue<TexteLocalise> & Partial<Record<Locale, TexteLocalise>>,
 ): Metadata {
   // Une langue inconnue ne rend rien : le layout répond déjà 404, et fabriquer
   // des métadonnées pour une page qui n'existera pas serait décrire un fantôme.

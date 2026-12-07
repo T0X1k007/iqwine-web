@@ -118,14 +118,8 @@ for (const chemin of fichiersSource(join(RACINE, 'src'))) {
   visiter(source);
 }
 
-// Les textes légaux, venus de l'application : chaque clé anglaise, avec son français.
-{
-  const legal = JSON.parse(readFileSync(join(RACINE, 'src/lib/legal-terms.generated.json'), 'utf8'));
-  for (const sec of ['terms', 'privacy']) {
-    for (const [cle, en] of Object.entries(legal[sec].en)) ajouter(en, legal[sec].fr[cle], `legal:${sec}.${cle}`);
-  }
-  ajouter(legal.enNotice, undefined, 'legal:enNotice');
-}
+// Les textes légaux ne passent plus par les dictionnaires : depuis le
+// 2026-12-07, l'app fournit ses six langues (scripts/synchroniser-legal.mjs).
 
 // ── 2. Construction ────────────────────────────────────────────────────────
 let marques = 0;

@@ -64,3 +64,10 @@ Règles :
 Un texte qui nomme un écran ou un bouton de l'app garde le libellé ANGLAIS
 (avec au besoin une glose entre parenthèses), puisque c'est ce que le visiteur
 verra. Les noms de forfaits « Enthusiast » et « Premium » restent en anglais.
+
+**Textes légaux :** les Conditions et la Politique ne passent PAS par les
+dictionnaires. Depuis le 2026-12-07 (app v0.189.0), `npm run legal:synchroniser`
+recopie de cellier-vin leurs six langues et l'ordre des sections
+(`lib/legal/structure.json`) ; `DocumentLegal` les rend dans cet ordre. Seuls
+les trois ajouts propres au site (formulaire de contact, page Politique) sont
+écrits dans le site, au registre de l'app (usted, Lei, você, Sie).

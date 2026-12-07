@@ -3,25 +3,12 @@ import { isLocale } from '@/lib/locale';
 import LocaleLink from '@/components/ui/LocaleLink';
 import type { Metadata } from 'next';
 import { pageMetadata, type ParamsLocale } from '@/lib/page-metadata';
-import { avisDeTraduction, textePolitique, type LangueLegale } from '@/lib/legal-terms';
-import { LegalPage, LegalSection, LegalList } from '@/components/legal/legal-ui';
-
-const TEXTES = {
-  fr: {
-    title: 'Politique de confidentialité · iQWine',
-    description:
-      'Politique de confidentialité et protection des renseignements personnels (Loi 25).',
-  },
-  en: {
-    title: 'Privacy Policy · iQWine',
-    description:
-      'Privacy policy and protection of personal information (Quebec’s Law 25).',
-  },
-} as const;
+import { DocumentLegal } from '@/components/legal/DocumentLegal';
+import { metadonneesLegales, type LangueLegale } from '@/lib/legal-terms';
 
 export async function generateMetadata({ params }: ParamsLocale): Promise<Metadata> {
   const { locale } = await params;
-  return pageMetadata('/confidentialite', locale, TEXTES);
+  return pageMetadata('/confidentialite', locale, metadonneesLegales('privacy'));
 }
 
 /**
@@ -37,89 +24,64 @@ export async function generateMetadata({ params }: ParamsLocale): Promise<Metada
  * leur paragraphe. L'anglais est une traduction faite le 2026-11-06, À FAIRE
  * RELIRE : ce sont les trois seules phrases de /en/privacy qui ne viennent
  * pas du canonique.
+ *
+ * L'espagnol et l'italien sont écrits ICI, au vouvoiement (usted, Lei), parce
+ * que la Politique de l'app vouvoie dans ces deux langues : la page garde un
+ * seul registre (2026-12-07). Le portugais et l'allemand viennent des
+ * dictionnaires, déjà au registre de l'app (você, Sie).
  */
 const AJOUTS_SITE = {
   p1: {
     fr: 'Depuis le site, vous pouvez aussi passer par notre page ',
     en: 'From this website, you can also use our ',
+    es: 'Desde este sitio, también puede usar nuestra ',
+    it: 'Dal sito può anche usare la nostra ',
   },
   p1Lien: { fr: 'Contact', en: 'Contact page' },
   p2: {
     fr: 'Lorsque vous nous écrivez depuis le site, nous recueillons les renseignements que vous fournissez (nom, courriel, message).',
     en: 'When you write to us from this website, we collect the information you provide (name, email, message).',
+    es: 'Cuando nos escribe desde este sitio, recopilamos la información que nos proporciona (nombre, correo electrónico, mensaje).',
+    it: 'Quando ci scrive dal sito, raccogliamo le informazioni che ci fornisce (nome, email, messaggio).',
   },
   p3: {
     fr: 'Les renseignements transmis depuis le site servent aussi à répondre à vos demandes.',
     en: 'Information sent from this website is also used to answer your requests.',
+    es: 'La información enviada desde este sitio también se utiliza para responder a sus solicitudes.',
+    it: 'Le informazioni inviate dal sito servono anche a rispondere alle Sue richieste.',
   },
 } as const;
 
 /**
  * /confidentialite, Politique de confidentialité publique du site iQWine.
  *
- * ── Le texte n'est PLUS rédigé ici (audit du 2026-11-06, constat V-16) ────
- * Il vient de `legal-terms.generated.json`, copie committée des clés
- * `Legal.privacy.*` de cellier-vin, régénérée par `npm run legal:synchroniser`
- * et gardée par `npm run legal:verifier`, exactement comme les Conditions.
- *
- * Deux défauts y ont mis fin :
- *   1. la page manuscrite avait DÉRIVÉ du canonique : elle ignorait les
- *      photos et dictées transmises au fournisseur d'IA, et ce fournisseur
- *      lui-même (Google Gemini, aux États-Unis), que l'app divulgue ;
- *   2. /en/privacy servait ce texte FRANÇAIS sous une URL anglaise, alors
- *      que le canonique possède sa version anglaise. Elle est servie telle
- *      quelle, avec le bandeau « la version française fait foi » que les
- *      Conditions portent déjà (`NOTICE_EN`, lui aussi tiré du canonique).
- *
- * Mêmes huit sections, même ordre, mêmes titres que la page de l'app.
+ * Le texte n'est pas rédigé ici (audit du 2026-11-06, constat V-16) : il vient
+ * de `legal-terms.generated.json`, copie committée des clés `Legal.privacy.*`
+ * de cellier-vin dans ses six langues, rendue dans l'ordre de la structure de
+ * l'app (2026-12-07). Seuls les AJOUTS_SITE ci-dessus sont propres au site :
+ * ils s'ajoutent aux sections 1 à 3, comme avant.
  */
 export default async function ConfidentialitePage({ params }: ParamsLocale) {
   const { locale } = await params;
   const langue: LangueLegale = isLocale(locale) ? locale : 'fr';
-  const t = (cle: string) => textePolitique(langue, cle);
 
   return (
-    <LegalPage title={t('h1')} meta={t('effectiveOn')} langue={langue}>
-      {avisDeTraduction(langue) && (
-        <p className="mb-10 rounded-lg border border-border px-4 py-3 text-[13px] leading-relaxed text-muted-foreground">
-          {avisDeTraduction(langue)}
-        </p>
-      )}
-
-      <LegalSection title={t('p1Title')}>
-        <p>{t('p1Body')}</p>
-        <p>
-          {localiser(AJOUTS_SITE.p1, langue)}
-          <LocaleLink href="/contact" className="text-or underline underline-offset-2 hover:text-foreground">
-            {localiser(AJOUTS_SITE.p1Lien, langue)}
-          </LocaleLink>
-          .
-        </p>
-      </LegalSection>
-
-      <LegalSection title={t('p2Title')}>
-        <p>{t('p2Body')}</p>
-        <p>{localiser(AJOUTS_SITE.p2, langue)}</p>
-      </LegalSection>
-
-      <LegalSection title={t('p3Title')}>
-        <p>{t('p3Body')}</p>
-        <p>{localiser(AJOUTS_SITE.p3, langue)}</p>
-      </LegalSection>
-
-      <LegalSection title={t('p4Title')}>{t('p4Body')}</LegalSection>
-
-      <LegalSection title={t('p5Title')}>
-        {t('p5Intro')}
-        <LegalList items={[1, 2, 3, 4, 5, 6, 7].map((n) => t(`p5Item${n}`))} />
-      </LegalSection>
-
-      <LegalSection title={t('p6Title')}>{t('p6Body')}</LegalSection>
-      {/* §7 nomme « la Société des alcools du Québec (SAQ) » comme source :
-          raison sociale exigée par la divulgation, exception LOCKED au
-          vocabulaire « en magasin ». Ne pas la réécrire ici. */}
-      <LegalSection title={t('p7Title')}>{t('p7Body')}</LegalSection>
-      <LegalSection title={t('p8Title')}>{t('p8Body')}</LegalSection>
-    </LegalPage>
+    <DocumentLegal
+      document="privacy"
+      langue={langue}
+      ajouts={{
+        p1Title: (
+          <p>
+            {localiser(AJOUTS_SITE.p1, langue)}
+            <LocaleLink href="/contact" className="text-or underline underline-offset-2 hover:text-foreground">
+              {localiser(AJOUTS_SITE.p1Lien, langue)}
+            </LocaleLink>
+            .
+          </p>
+        ),
+        p2Title: <p>{localiser(AJOUTS_SITE.p2, langue)}</p>,
+        p3Title: <p>{localiser(AJOUTS_SITE.p3, langue)}</p>,
+      }}
+    />
   );
 }

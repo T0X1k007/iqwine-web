@@ -101,7 +101,10 @@ export function choisir(locale: Locale, fr: string, en: string): string {
  * chaîne de la version anglaise est traduite, et appariée à la chaîne
  * française de même position pour la collecte. Les clés ne le sont jamais.
  */
-export function localiser<T>(objet: Bilingue<T>, locale: Locale): T {
+export function localiser<T>(objet: Bilingue<T> & Partial<Record<Locale, T>>, locale: Locale): T {
+  // Un objet qui porte DÉJÀ la langue (texte légal venu de l'app) la sert telle quelle.
+  const direct = objet[locale];
+  if (direct !== undefined) return direct;
   if (locale === 'fr') return objet.fr;
   if (locale === 'en') return objet.en;
   return traduireProfond(locale, objet.en, objet.fr) as T;

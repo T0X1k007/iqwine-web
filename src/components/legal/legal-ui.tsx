@@ -64,11 +64,18 @@ export function LegalSection({ title, children }: { title: string; children: Rea
   );
 }
 
-export function LegalList({ items }: { items: string[] }) {
+export function LegalList({
+  items,
+  rendu = (it) => it,
+}: {
+  items: string[];
+  /** Mise en forme d'un élément (gras, lien) ; texte brut par défaut. */
+  rendu?: (it: string) => ReactNode;
+}) {
   return (
     <ul className="list-disc pl-5 space-y-1.5">
       {items.map((it, i) => (
-        <li key={i}>{it}</li>
+        <li key={i}>{rendu(it)}</li>
       ))}
     </ul>
   );
