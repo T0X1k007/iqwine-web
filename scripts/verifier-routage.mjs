@@ -637,6 +637,36 @@ console.log('\n13. Aucun marqueur de traduction ⟦T: dans les pages servies');
   );
 }
 
+// ── 14. TOUT LIEN VERS L'APP PORTE LA LANGUE DE LA PAGE ──────────────────
+// L'app (v0.189.0) affiche /signup et /login dans la langue de `?lang=`. Un
+// lien qui l'oublie envoie un visiteur espagnol sur une inscription dans la
+// langue de son navigateur, ou en français (relais de la session de l'app,
+// 2026-12-07). Relu sur les corps du contrôle 3 : chaque lien d'inscription ou
+// de connexion porte `lang=<langue de la page>`, et l'inscription garde son
+// attribution (`utm_source`, `src`) pour qu'AttributionArrivee la reconnaisse.
+console.log("\n14. Tout lien vers l'inscription ou la connexion porte la langue de la page");
+{
+  const LIEN_APP = /href="(https:\/\/app\.iqwine\.ai\/(?:signup|login)[^"]*)"/g;
+  let liens = 0;
+  const fautifs = [];
+  for (const [chemin, corps] of CORPS_SERVIS) {
+    const langue = chemin.split('/')[1];
+    for (const m of corps.matchAll(LIEN_APP)) {
+      liens += 1;
+      const url = new URL(m[1].replace(/&amp;/g, '&'));
+      const bon =
+        url.searchParams.get('lang') === langue &&
+        (url.pathname !== '/signup' || (url.searchParams.has('utm_source') && url.searchParams.has('src')));
+      if (!bon) fautifs.push(`${chemin} → ${url.pathname}${url.search}`);
+    }
+  }
+  verifier(
+    `${liens} liens vers l'app dans ${CORPS_SERVIS.size} pages, tous avec lang=<langue de la page>`,
+    liens > CORPS_SERVIS.size && fautifs.length === 0,
+    fautifs.slice(0, 6).join(' ; '),
+  );
+}
+
 // ── LE RÉSUMÉ EST LA DERNIÈRE CHOSE DU FICHIER ────────────────────────────
 //
 // Il l'était déjà — puis trois sections ont été ajoutées EN DESSOUS, donc après

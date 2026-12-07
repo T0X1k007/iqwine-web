@@ -159,3 +159,16 @@ test('interrupteur de mesure : absent ou mal formé = rien, CSP inchangée', () 
     connect: ' https://cloudflareinsights.com',
   });
 });
+
+test('la langue suit le lien dans les six langues, même réécrit au clic (relais app, 2026-12-07)', () => {
+  const a = lireAttributionArrivee('?utm_source=newsletter&utm_medium=email', '', 'iqwine.ai');
+  for (const lang of ['en', 'fr', 'es', 'pt', 'it', 'de']) {
+    const rendu = construireUrlInscription(BASE, 'hero', { lang, plan: 'pro', period: 'yearly' });
+    assert.equal(params(rendu).lang, lang);
+    const reecrit = appliquerAttribution(new URL(rendu), a).toString();
+    assert.equal(params(reecrit).lang, lang);
+    assert.equal(params(reecrit).utm_source, 'newsletter');
+    assert.equal(params(reecrit).src, 'hero');
+    assert.ok(estLienInscription(reecrit, BASE));
+  }
+});
