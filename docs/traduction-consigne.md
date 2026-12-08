@@ -16,11 +16,11 @@
 4. **Vocabulaire :** « sommelier IA » = AI sommelier (es : sumiller con IA ou sumiller IA ; pt : sommelier com IA ; it : sommelier IA ; de : KI-Sommelier). Ne jamais écrire « propulsé par l'IA » ni d'équivalent dans un titre. « Point de vente (de vins) pris en charge » = un détaillant de vins pris en charge, jamais le nom d'une enseigne.
 5. **Ponctuation :** ne JAMAIS utiliser de tiret cadratin (—), de demi-cadratin (–) ni de « - » espacé comme pause dans une phrase. Utiliser une virgule, deux-points ou un point. Les titres de page SEO gardent « · » comme séparateur (« Tarifs · iQWine »). Utiliser les guillemets et apostrophes typographiques de la langue (es « » ou " " ; pt " " ; it « » ou " " ; de „ " ; apostrophe ’).
 6. **Registre :**
-   - es : espagnol neutre international (compréhensible au Mexique, en Argentine et en Espagne), tutoiement « tú » ;
+   - es : espagnol neutre international (compréhensible au Mexique, en Argentine et en Espagne), vouvoiement « usted » ;
    - pt : portugais du Brésil, « você » ;
-   - it : « tu » ;
+   - it : vouvoiement « Lei » ;
    - de : « Sie », jamais « du » (luxe).
-   Rester cohérent dans tout le site. L'app, elle, vouvoie partout (usted, você, Lei, Sie) : l'écart es et it est connu, en attente d'une décision d'Éric.
+   Rester cohérent dans tout le site, et avec l'app, qui vouvoie partout (usted, você, Lei, Sie). Décision d'Éric du 2026-12-08 : l'espagnol et l'italien du site, qui tutoyaient, sont passés au vouvoiement.
 7. **Fragments :** certaines clés sont des morceaux d'une phrase affichée en deux parties (ex. « Always know » puis « which bottle to open. »). Traduis-les pour que la suite se lise naturellement, et garde la cohérence entre les morceaux voisins du même fichier.
 8. **Textes légaux** (`ou` commence par `legal:`) : traduction juridique exacte et fidèle, sans rien ajouter ni retirer. Garder les noms de lois québécoises et canadiennes en français (Loi 25, Code civil du Québec, LPRPDE…), avec au besoin l'équivalent entre parenthèses.
 9. **Longueur :** les boutons et les étiquettes doivent rester courts. Ne pas allonger un titre de plus de 30 % environ si possible.

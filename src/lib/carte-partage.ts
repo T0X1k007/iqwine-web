@@ -30,10 +30,10 @@ export const CARTE_PARTAGE: Record<Locale, TextesCarte> = {
   },
   es: {
     surtitre: 'Sumiller IA',
-    accroche: 'Tu sumiller personal.',
+    accroche: 'Su sumiller personal.',
     signature: 'con Octave',
     pied: 'Una cava que recuerda.',
-    alt: 'iQWine, tu sumiller personal, con Octave',
+    alt: 'iQWine, su sumiller personal, con Octave',
   },
   pt: {
     surtitre: 'Sommelier com IA',
@@ -44,10 +44,10 @@ export const CARTE_PARTAGE: Record<Locale, TextesCarte> = {
   },
   it: {
     surtitre: 'Sommelier IA',
-    accroche: 'Il tuo sommelier personale.',
+    accroche: 'Il suo sommelier personale.',
     signature: 'con Octave',
     pied: 'Una cantina che ricorda.',
-    alt: 'iQWine, il tuo sommelier personale, con Octave',
+    alt: 'iQWine, il suo sommelier personale, con Octave',
   },
   de: {
     surtitre: 'KI-Sommelier',

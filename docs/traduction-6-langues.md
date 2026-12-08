@@ -66,9 +66,9 @@ l'app cite le libellé EXACT que l'app affiche dans la langue de la page, entre
 les guillemets de cette langue et sans glose (`messages/<langue>.json` de
 cellier-vin, lu au tag en production, pas sur `main`). L'anglais et le
 français du site suivent aussi l'app (ex. « Reliably good until », « Ageing
-potential » de `Apogee.carte`). Un libellé de l'app au vouvoiement (« Sus
-deseos », « I suoi desideri ») ne se cite pas dans une phrase tutoyée : on
-reformule avec le nom commun. Les noms de forfaits « Enthusiast » et
+potential » de `Apogee.carte`). Depuis le 2026-12-08, le site vouvoie dans
+toutes les langues, comme l'app (usted, você, Lei, Sie) : un libellé de l'app
+se cite tel quel. Les noms de forfaits « Enthusiast » et
 « Premium » restent en anglais.
 
 **Textes légaux :** les Conditions et la Politique ne passent PAS par les
