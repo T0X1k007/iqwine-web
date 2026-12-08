@@ -5,6 +5,7 @@ import FadeInOnScroll from '@/components/motion/FadeInOnScroll';
 import LigneAccord from '@/components/ui/LigneAccord';
 import OctaveAnneau from '@/components/octave/OctaveAnneau';
 import { useLocale } from '@/lib/i18n';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * MOUVEMENT 4, « AU RESTAURANT », la PREMIÈRE NUIT. Version compacte
@@ -115,7 +116,7 @@ export default function SectionRestaurant() {
                   >
                     <span className="min-w-0">
                       <span className="block text-[9.5px] font-medium uppercase tracking-[0.18em] text-encre-3">
-                        {v.region}
+                        {nomRegion(locale, v.region)}
                       </span>
                       <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-medium leading-snug sm:text-[17px]">
                         {v.nom}

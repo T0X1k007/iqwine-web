@@ -40,14 +40,14 @@ export default function SectionCaveWeb() {
         <div className="lg:col-span-5">
           <FadeInOnScroll>
             <div className="iq-eyebrow mb-6">
-              {t("LE CŒUR D'IQWINE", 'THE HEART OF IQWINE')}
+              {t("LE CŒUR D’IQWINE", 'THE HEART OF IQWINE')}
             </div>
             <h2 className="iq-h1 italic mb-6">
               {t('Une cave qui se souvient.', 'A cellar that remembers.')}
             </h2>
             <p className="iq-lead mb-8">
               {t(
-                "Elle se souvient de ce que vous avez aimé. Elle connaît l'apogée de chaque bouteille, votre historique, vos préférences, et elle apprend à chaque dégustation. Vous ne gérez plus un inventaire qui oublie. Vous vivez avec une cave qui vous connaît.",
+                "Elle se souvient de ce que vous avez aimé. Elle connaît l’apogée de chaque bouteille, votre historique, vos préférences, et elle apprend à chaque dégustation. Vous ne gérez plus un inventaire qui oublie. Vous vivez avec une cave qui vous connaît.",
                 'It remembers what you loved. It knows the drinking window of every bottle, your history, your preferences, and it learns with every tasting. You no longer manage an inventory that forgets. You live with a cellar that knows you.',
               )}
             </p>
@@ -96,8 +96,8 @@ export default function SectionCaveWeb() {
                 <ImageStatique
                   src="/screenshots/08-cellier-desktop.png"
                   alt={t(
-                    'La cave Bigras, vue desktop complète avec sidebar et grid bouteilles',
-                    'Bigras cellar, full desktop view with sidebar and bottles grid',
+                    'La cave Bigras, vue complète sur ordinateur, avec barre latérale et grille de bouteilles',
+                    'Bigras cellar, full desktop view with sidebar and bottle grid',
                   )}
                   width={1487}
                   height={758}

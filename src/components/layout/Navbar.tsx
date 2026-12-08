@@ -1,6 +1,6 @@
 'use client';
 
-import { choisir, traduire } from '@/lib/traduction';
+import { choisir } from '@/lib/traduction';
 import LocaleLink from '@/components/ui/LocaleLink';
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
@@ -309,7 +309,8 @@ export default function Navbar() {
           <button
             className={`p-2 ${jour ? 'text-encre' : 'text-foreground'}`}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={traduire(locale, 'Toggle menu')}
+            aria-label={choisir(locale, 'Ouvrir ou fermer le menu', 'Toggle menu')}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
               <X size={22} strokeWidth={1.5} />

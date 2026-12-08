@@ -58,7 +58,7 @@ export default function SectionPalais() {
               «&nbsp;
               {t(
                 'Ouvrez votre Barolo 2013 de Pio Cesare : il est à son apogée, et il a exactement les tanins fondus que vous avez aimés le mois dernier.',
-                'Open your 2013 Pio Cesare Barolo: it’s at its peak, and it has exactly the melted tannins you loved last month.',
+                'Open your 2013 Pio Cesare Barolo: it’s at its peak, and it has exactly the silky tannins you loved last month.',
               )}
               &nbsp;»
             </blockquote>
@@ -73,7 +73,7 @@ export default function SectionPalais() {
             <div className="iq-eyebrow mb-5">
               {t(
                 'PLUS VOUS L’UTILISEZ, PLUS IL VOUS CONNAÎT',
-                'THE MORE YOU USE IT, THE MORE IT KNOWS YOU',
+                'THE MORE YOU USE IT, THE MORE HE KNOWS YOU',
               )}
             </div>
             <h3 className="iq-h2 italic">
@@ -92,7 +92,7 @@ export default function SectionPalais() {
               <blockquote className="font-[family-name:var(--font-display)] italic text-foreground-dim text-lg leading-relaxed flex-1">
                 {t(
                   'Un rouge prêt à boire ce soir ? Voici trois pistes dans votre cave.',
-                  'A red ready tonight? Here are three options in your cellar.',
+                  'A red that’s ready tonight? Here are three options in your cellar.',
                 )}
               </blockquote>
             </figure>
@@ -107,7 +107,7 @@ export default function SectionPalais() {
               <blockquote className="font-[family-name:var(--font-display)] italic text-foreground-dim text-lg leading-relaxed flex-1">
                 {t(
                   'Vous avez aimé les rouges souples : je mets de côté ce Brunello encore serré et je vous sors le Rioja Gran Reserva.',
-                  'You’ve leaned to supple reds: I’ll hold back that still-firm Brunello and pull out the Rioja Gran Reserva.',
+                  'You’ve been drawn to supple reds: I’ll hold back that still-firm Brunello and pull out the Rioja Gran Reserva.',
                 )}
               </blockquote>
             </figure>
@@ -122,7 +122,7 @@ export default function SectionPalais() {
               <blockquote className="font-[family-name:var(--font-display)] italic text-foreground text-lg leading-relaxed flex-1">
                 {t(
                   'Je connais vos soirs : tanins fondus en semaine, plus de structure quand vous recevez. Ce vendredi, votre Crozes-Hermitage.',
-                  'I know your evenings: melted tannins midweek, more structure when you host. This Friday, your Crozes-Hermitage.',
+                  'I know your evenings: silky tannins midweek, more structure when you host. This Friday, your Crozes-Hermitage.',
                 )}
               </blockquote>
             </figure>

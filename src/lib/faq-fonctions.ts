@@ -50,14 +50,14 @@ export const FAQ_CELLIER: { q: Texte; a: Texte }[] = [
     },
     a: {
       fr: 'Oui. Apportez un fichier CSV, Excel ou JSON : votre tableur, ou l’export d’une autre application de cave. Octave reconnaît vos colonnes, vous montre ce qu’il a compris, et rien n’entre sans votre accord. Les vins mal reconnus s’affichent pour que vous les corrigiez d’un regard.',
-      en: 'Yes. Bring a CSV, Excel or JSON file: your spreadsheet, or an export from another cellar app. Octave recognizes your columns, shows you what he understood, and nothing goes in without your say. Wines he couldn’t recognize are flagged so you can fix them at a glance.',
+      en: 'Yes. Bring a CSV, Excel or JSON file: your spreadsheet, or an export from another cellar app. Octave recognizes your columns, shows you what he understood, and nothing goes in without your approval. Wines he couldn’t recognize are flagged so you can fix them at a glance.',
     },
   },
   {
     q: { fr: 'Sur quels appareils ?', en: 'On which devices?' },
     a: {
       fr: 'Sur iPhone (App Store), sur Android (Google Play, au Canada) et sur le web. Sur Android, l’application ne propose pas d’achat : un forfait payant se choisit sur le web. Vous retrouvez votre compte et votre cave d’un appareil à l’autre.',
-      en: 'On iPhone (App Store), on Android (Google Play, in Canada) and on the web. On Android, the app doesn’t sell anything: a paid plan is chosen on the web. Your account and your cellar follow you from one device to another.',
+      en: 'On iPhone (App Store), on Android (Google Play, in Canada) and on the web. On Android, the app offers no in-app purchases: a paid plan is chosen on the web. Your account and your cellar follow you from one device to another.',
     },
   },
   {
@@ -92,10 +92,10 @@ export const FAQ_APOGEE: { q: Texte; a: Texte }[] = [
     },
   },
   {
-    q: { fr: 'Que veut dire « Sûr jusqu’en » ?', en: 'What does “Safe until” mean?' },
+    q: { fr: 'Que veut dire « Sûr jusqu’en » ?', en: 'What does “Reliably good until” mean?' },
     a: {
       fr: 'C’est l’année jusqu’à laquelle, selon Octave, ce vin restera vraiment bon après son apogée. La garde maximale va plus loin : c’est la limite qu’il peut atteindre en théorie, bien conservé, avec un déclin doux entre les deux. « Sûr jusqu’en » est un jugement porté sur ce vin, pas une garantie.',
-      en: 'It’s the year until which, in Octave’s judgment, this wine will stay truly good after its peak. Maximum ageing goes further: the limit it can reach in theory, well stored, with a gentle decline in between. “Safe until” is a judgment about this wine, not a guarantee.',
+      en: 'It’s the year until which, in Octave’s judgment, this wine will stay truly good after its peak. Ageing potential goes further: the limit it can reach in theory, well stored, with a gentle decline in between. “Reliably good until” is a judgment about this wine, not a guarantee.',
     },
   },
   {
@@ -115,8 +115,8 @@ export const FAQ_APOGEE: { q: Texte; a: Texte }[] = [
   {
     q: { fr: 'Peut-on corriger la fenêtre d’un vin ?', en: 'Can I correct a wine’s window?' },
     a: {
-      fr: 'Oui. Sur la fiche du vin, la fenêtre s’ajuste en trois années : début, apogée, fin, dans cet ordre. Une fois enregistrée, votre fenêtre remplace l’estimation d’Octave partout, et vos bouteilles se replacent selon elle. Utile quand vous connaissez déjà ce vin, ou que vous l’aimez plus jeune ou plus mûr.',
-      en: 'Yes. On the wine’s page, the window adjusts in three years: start, peak, end, in that order. Once saved, your window replaces Octave’s estimate everywhere, and your bottles reorder around it. Handy when you already know the wine, or like it younger or more mature.',
+      fr: 'Oui. Sur la fiche du vin, la fenêtre se règle avec trois années : début, apogée, fin, dans cet ordre. Une fois enregistrée, votre fenêtre remplace l’estimation d’Octave partout, et vos bouteilles se replacent selon elle. Utile quand vous connaissez déjà ce vin, ou que vous l’aimez plus jeune ou plus mûr.',
+      en: 'Yes. On the wine’s page, you set the window with three years: start, peak, end, in that order. Once saved, your window replaces Octave’s estimate everywhere, and your bottles reorder around it. Handy when you already know the wine, or like it younger or more mature.',
     },
   },
   {

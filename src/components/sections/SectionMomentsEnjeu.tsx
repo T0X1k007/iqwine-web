@@ -35,8 +35,8 @@ const APOGEE_STATES: ApogeeState[] = [
   {
     label: { fr: 'TROP JEUNE', en: 'TOO YOUNG' },
     body: {
-      fr: 'Encore austère, les tanins serrent. Laissez-lui du temps, ou carafez deux heures.',
-      en: 'Still austere, the tannins grip. Give it time, or decant two hours.',
+      fr: 'Encore austère, les tanins serrent. Laissez-lui du temps, ou carafez-le deux heures.',
+      en: 'Still austere, the tannins grip. Give it time, or decant it for two hours.',
     },
   },
   {
@@ -47,7 +47,7 @@ const APOGEE_STATES: ApogeeState[] = [
     },
   },
   {
-    label: { fr: 'À BOIRE SANS TARDER', en: 'DRINK WITHOUT DELAY' },
+    label: { fr: 'À BOIRE SANS TARDER', en: 'DRINK SOON' },
     body: {
       fr: 'Elle a passé le cap. Encore belle, mais le fruit s’efface. À boire bientôt.',
       en: 'It’s past the threshold. Still lovely, but the fruit is fading. Drink it soon.',
@@ -67,7 +67,7 @@ const MOMENTS: Moment[] = [
     eyebrow: { fr: 'UN REPAS QUI COMPTE', en: 'A MEAL THAT MATTERS' },
     body: {
       fr: 'Le bon vin sur le bon plat, dans le bon ordre, comme un sommelier le ferait.',
-      en: 'The right wine on the right dish, in the right order, the way a sommelier would.',
+      en: 'The right wine with the right dish, in the right order, the way a sommelier would.',
     },
   },
   {
@@ -187,7 +187,7 @@ export default function SectionMomentsEnjeu() {
         <p className="mt-14 text-center font-[family-name:var(--font-display)] italic text-2xl sm:text-3xl text-or max-w-3xl mx-auto leading-relaxed">
           {t(
             'La tranquillité de toujours savoir. Octave apprend votre palais et veille sur l’apogée de chaque bouteille, pour que les grands soirs soient à la hauteur.',
-            'The peace of mind of always knowing. Octave learns your palate and watches over the drinking window of every bottle, so the great nights live up to them.',
+            'The peace of mind of always knowing. Octave learns your palate and watches over the drinking window of every bottle, so your great nights live up to their promise.',
           )}
         </p>
       </FadeInOnScroll>

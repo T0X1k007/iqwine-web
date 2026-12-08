@@ -6,6 +6,7 @@ import LigneAccord from '@/components/ui/LigneAccord';
 import OctaveAnneau from '@/components/octave/OctaveAnneau';
 import { useLocale } from '@/lib/i18n';
 import { MapPin } from 'lucide-react';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * MOUVEMENT 5, « LE PLAT », retour au jour, nouveau rythme.
@@ -81,7 +82,7 @@ export default function SectionPlat() {
                   src="/photos/lifestyle/plat-accord-pates.jpg"
                   alt={t(
                     'Un plat de pâtes généreux servi sur une table chaleureuse.',
-                    'A generous pasta dish served on a warm table.',
+                    'A generous pasta dish served on a welcoming table.',
                   )}
                   width={1200}
                   height={1800}
@@ -122,7 +123,7 @@ export default function SectionPlat() {
                   <p className="font-[family-name:var(--font-display)] text-[19px] font-semibold leading-tight text-encre">
                     Montepulciano <span className="text-or-jour">d’Abruzzo</span>
                   </p>
-                  <p className="mt-0.5 text-[13px] text-encre-2">Masciarelli · Abruzzes</p>
+                  <p className="mt-0.5 text-[13px] text-encre-2">Masciarelli · {nomRegion(locale, 'Abruzzes')}</p>
                   <p className="mt-2 text-[13px] leading-snug text-encre-2">
                     {t(
                       '« La tomate confite appelle son fruit noir et sa souplesse. »',

@@ -8,6 +8,7 @@ import OctaveAnneau from '@/components/octave/OctaveAnneau';
 import LocaleLink from '@/components/ui/LocaleLink';
 import { useLocale } from '@/lib/i18n';
 import { MapPin } from 'lucide-react';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * SECTION 4, « OÙ QUE LE CHOIX ARRIVE » (architecture 6 sections, Eric
@@ -60,8 +61,8 @@ export default function SectionChoixPartout() {
             >
               {riche(
                 t(
-                  'Où que le choix arrive, <c>Octave est là.</c>',
-                  'Wherever the choice arrives, <c>Octave is there.</c>',
+                  'Où que le choix se présente, <c>Octave est là.</c>',
+                  'Wherever the choice comes up, <c>Octave is there.</c>',
                 ),
                 { c: (c) => <span className="text-or">{c}</span> },
               )}
@@ -127,7 +128,7 @@ export default function SectionChoixPartout() {
                       >
                         <span className="min-w-0">
                           <span className="block text-[9px] font-medium uppercase tracking-[0.18em] text-encre-3">
-                            {v.region}
+                            {nomRegion(locale, v.region)}
                           </span>
                           <span className="block truncate font-[family-name:var(--font-display)] text-[15.5px] font-medium leading-snug">
                             {v.nom}
@@ -186,7 +187,7 @@ export default function SectionChoixPartout() {
                     src="/photos/lifestyle/repas-maison.jpg"
                     alt={t(
                       'Un plat fumant posé à deux mains sur une table de maison dressée, les verres à vin encore vides.',
-                      'A steaming dish set down with both hands on a laid home table, the wine glasses still empty.',
+                      'A steaming dish set down with both hands on a table set at home, the wine glasses still empty.',
                     )}
                     // Dimensions RÉELLES du fichier (1024 × 1536) : déclarer
                     // l'ancien 1200 × 1800 aurait faussé le ratio réservé et
@@ -244,7 +245,7 @@ export default function SectionChoixPartout() {
                       <p className="font-[family-name:var(--font-display)] text-[17.5px] font-semibold leading-tight">
                         Montepulciano <span className="text-or-jour">d’Abruzzo</span>
                       </p>
-                      <p className="mt-0.5 text-[12.5px] text-encre-2">Masciarelli · Abruzzes</p>
+                      <p className="mt-0.5 text-[12.5px] text-encre-2">Masciarelli · {nomRegion(locale, 'Abruzzes')}</p>
                       <p className="mt-1.5 text-[12.5px] leading-snug text-encre-2">
                         {t(
                           '« La tomate confite appelle son fruit noir. »',
@@ -281,7 +282,7 @@ export default function SectionChoixPartout() {
         {/* Le pont vers la section 5, l'apprentissage. */}
         <FadeInOnScroll delay={0.1}>
           <p className="mx-auto mt-10 max-w-[40ch] text-center font-[family-name:var(--font-display)] text-[20px] italic leading-snug text-foreground-dim sm:text-[22px]">
-            {t('Et à chaque choix, Octave vous apprend un peu mieux.', 'And with every choice, Octave learns you a little better.')}
+            {t('Et à chaque choix, Octave vous apprend un peu mieux.', 'And with every choice, Octave gets to know you a little better.')}
           </p>
         </FadeInOnScroll>
       </div>

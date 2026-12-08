@@ -2,6 +2,7 @@ import { DEMO_MEALS, getDemoCards, mealLabel, type DemoCard } from '@/lib/demoDa
 import { formatPriceCad } from '@/lib/plans';
 import type { Locale } from '@/lib/i18n';
 import { localiser, type Bilingue } from '@/lib/traduction';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * LA DÉMO D'ACCORDS, EN TEXTE : les quatre plats et toutes les réponses
@@ -44,7 +45,7 @@ function prix(card: DemoCard, locale: Locale): string | null {
 /** « Producteur, Cuvée 2022 (Région) », puis prix et disponibilité hors cave. */
 function identite(card: DemoCard, locale: Locale): string {
   const vin = [card.cuvee, card.vintage].filter(Boolean).join(' ');
-  const morceaux = [`${card.producer}, ${vin} (${card.region})`];
+  const morceaux = [`${card.producer}, ${vin} (${nomRegion(locale, card.region)})`];
   const p = prix(card, locale);
   if (p) morceaux.push(p);
   if (card.available) morceaux.push(localiser(LIBELLES.dispo, locale));

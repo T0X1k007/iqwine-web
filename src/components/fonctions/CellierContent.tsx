@@ -41,7 +41,7 @@ const CHEMINS: { fr: string; en: string }[] = [
   { fr: 'Photographiez l’étiquette : la fiche naît toute seule.', en: 'Photograph the label: the record writes itself.' },
   { fr: 'Scannez le code-barres, quand il y en a un.', en: 'Scan the barcode, when there is one.' },
   { fr: 'Une caisse entière ? Un seul parcours, pas six.', en: 'A whole case? One pass, not six.' },
-  { fr: 'Le reçu d’un magasin pris en charge : tout entre d’un coup.', en: 'A supported store receipt: everything gets in at once.' },
+  { fr: 'Le reçu d’un magasin pris en charge : tout entre d’un coup.', en: 'A receipt from a supported retailer: everything goes in at once.' },
   // Audit du 2026-11-06 (P1) : l'import accepte aussi l'export d'une autre
   // application de cave (`import-flow.tsx` l. 343 au tag v0.163.0).
   { fr: 'Une cave déjà en tableur, ou dans une autre application ? Elle s’importe : CSV, Excel ou JSON.', en: 'A cellar already in a spreadsheet, or in another app? It imports: CSV, Excel or JSON.' },
@@ -189,7 +189,7 @@ export default function CellierContent() {
                   className="font-[family-name:var(--font-display)] font-medium leading-[1.1] tracking-[-0.02em] text-encre"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {riche(t('Votre cave entre <s>en un geste.</s>', 'Your cellar gets in <s>with one gesture.</s>'), {
+                  {riche(t('Votre cave entre <s>en un geste.</s>', 'Your cellar goes in <s>in a single gesture.</s>'), {
                     s: (morceau) => <span className="text-bordeaux-jour">{morceau}</span>,
                   })}
                 </h2>
@@ -245,7 +245,7 @@ export default function CellierContent() {
               <p className="mx-auto mt-4 max-w-[56ch] text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
                 {t(
                   'Où chaque bouteille est rangée, section, rangée, case. Ce qu’elle vaut, jusqu’au vrai prix d’un magnum, rapport d’assurance compris. Ce qu’elle a vécu : son entrée, ses déplacements, le soir où elle a été bue ou offerte.',
-                  'Where every bottle rests, section, row, slot. What it’s worth, down to a magnum’s true price, insurance report included. What it has lived: its arrival, its moves, the night it was drunk or gifted.',
+                  'Where every bottle rests, section, row, slot. What it’s worth, down to a magnum’s true price, insurance report included. What it has been through: its arrival, its moves, the night it was drunk or gifted.',
                 )}
               </p>
             </FadeInOnScroll>
@@ -265,7 +265,7 @@ export default function CellierContent() {
                   <source type="image/webp" srcSet="/screenshots/05-cave-visuelle.webp" />
                   <img
                     src="/screenshots/05-cave-visuelle.png"
-                    alt={t('La liste de cave : chaque bouteille avec son prix et sa fenêtre d’apogée.', 'The cellar list: every bottle with its price and peak window.')}
+                    alt={t('La liste de cave : chaque bouteille avec son prix et sa fenêtre d’apogée.', 'The cellar list: every bottle with its price and drinking window.')}
                     width={636}
                     height={1378}
                     loading="lazy"
@@ -332,7 +332,7 @@ export default function CellierContent() {
                 <p className="mt-4 max-w-[50ch] text-[15.5px] leading-relaxed text-muted-foreground">
                   {t(
                     'Alors quand vient le moment de choisir, il croise tout : votre palais, l’apogée, le millésime, le format, et ce que chaque bouteille a vécu. Une application de cave sait ce que vous possédez ; votre sommelier, lui, sait aussi quand l’ouvrir, et pour qui.',
-                    'So when the moment comes, he weighs it all: your palate, the peak window, the vintage, the format, and what each bottle has lived. A cellar app knows what you own; your sommelier also knows when to open it, and for whom.',
+                    'So when the moment comes, he weighs it all: your palate, the peak window, the vintage, the format, and what each bottle has been through. A cellar app knows what you own; your sommelier also knows when to open it, and for whom.',
                   )}
                 </p>
               </FadeInOnScroll>
@@ -341,7 +341,7 @@ export default function CellierContent() {
                   <blockquote className="font-[family-name:var(--font-display)] text-[16.5px] italic leading-snug text-foreground sm:text-[18px]">
                     {t(
                       '« Votre Brunello de 2015 approche de son sommet. Le prochain souper qui le mérite, c’est lui. »',
-                      '“Your 2015 Brunello is nearing its peak. The next dinner worthy of it, it’s the one.”',
+                      '“Your 2015 Brunello is nearing its peak. Save it for the next dinner that deserves it.”',
                     )}
                   </blockquote>
                   <figcaption className="mt-2.5 inline-flex items-center gap-2 text-[11.5px] uppercase tracking-[0.22em] text-or">
@@ -386,7 +386,7 @@ export default function CellierContent() {
                 {formater(
                   t(
                     'Le forfait Gratuit n’expire pas et ne demande aucune carte : {bouteilles} bouteilles, {conseils} conseils personnalisés d’Octave par mois, une personne. Entrer, ranger ou importer vos bouteilles n’utilise aucun conseil. Pour une plus grande cave ou plus de conseils, il y a le Passionné et le Premium.',
-                    'The Free plan never expires and asks for no card: {bouteilles} bottles, {conseils} pieces of personalized advice from Octave per month, one person. Adding, organizing or importing bottles never uses any advice. For a bigger cellar or more advice, there’s Enthusiast and Premium.',
+                    'The Free plan never expires and asks for no card: {bouteilles} bottles, {conseils} pieces of personalized advice from Octave per month, one person. Adding, organizing or importing bottles doesn’t use up any advice. For a bigger cellar or more advice, there’s Enthusiast and Premium.',
                   ),
                   { bouteilles: FREE_PLAN.maxBottles, conseils: FREE_PLAN.monthlyRecommendations },
                 )}
@@ -478,7 +478,7 @@ export default function CellierContent() {
                 href="/guide/votre-cave"
                 className="inline-flex items-center gap-1.5 font-medium text-bordeaux-jour transition-colors hover:text-or-jour"
               >
-                {t('Le Guide de votre cave', 'Your cellar, the Guide')}
+                {t('Le Guide de votre cave', 'The Guide to your cellar')}
                 <ArrowRight size={14} strokeWidth={1.75} aria-hidden />
               </LocaleLink>
             </div>

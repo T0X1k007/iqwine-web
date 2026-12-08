@@ -148,7 +148,7 @@ export default function SectionResolution() {
             <p className="mx-auto mt-4 max-w-[52ch] text-[13.5px] leading-relaxed text-foreground-faint">
               {t(
                 'Chaque millésime a sa fenêtre, calculée jusqu’au format : un magnum ne vieillit pas comme une bouteille. Un repère assumé, jamais une promesse. Et Octave prévient sans harceler : deux notifications par semaine, au plus.',
-                'Every vintage has its window, computed down to the format: a magnum doesn’t age like a bottle. A guide, never a promise. And Octave alerts without nagging: two notifications a week, at most.',
+                'Every vintage has its window, computed down to the format: a magnum doesn’t age like a bottle. A guide, never a promise. And Octave alerts you without nagging: two notifications a week, at most.',
               )}
             </p>
           </FadeInOnScroll>

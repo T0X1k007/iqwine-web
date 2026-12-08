@@ -28,7 +28,7 @@ export default function SectionConfiance() {
   const t = (fr: string, en: string) => choisir(locale, fr, en);
 
   const badges = [
-    { icon: <FleurDeLys size={26} />, label: t('Québec-natif', 'Québec-native') },
+    { icon: <FleurDeLys size={26} />, label: t('Né au Québec', 'Québec-native') },
     {
       icon: <Server size={24} strokeWidth={1.75} />,
       label: t('Hébergé au Canada', 'Hosted in Canada'),
@@ -48,7 +48,7 @@ export default function SectionConfiance() {
           <p className="iq-lead mt-6 max-w-2xl mx-auto">
             {t(
               'Conçu au Québec, iQWine vérifie la disponibilité magasin par magasin, en direct, comme aucune app étrangère ne le pourra.',
-              'Built in Québec, iQWine verifies availability store by store, live, like no foreign app ever could.',
+              'Built in Québec, iQWine verifies availability store by store, live, as no foreign app ever could.',
             )}
           </p>
         </div>

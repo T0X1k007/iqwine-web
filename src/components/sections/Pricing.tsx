@@ -141,7 +141,7 @@ const COPY: Record<PlanId, PlanCopy> = {
   pro: {
     tagline: {
       fr: "Octave vous accompagne partout, avec une cave sans limite et jusqu’à quatre utilisateurs.",
-      en: "Octave goes with you everywhere, with a limitless cellar and up to four users.",
+      en: "Octave goes with you everywhere, with an unlimited cellar and up to four users.",
     },
     features: [
       {
@@ -154,7 +154,7 @@ const COPY: Record<PlanId, PlanCopy> = {
       // une fonction qu'on « débloquerait ».
       {
         fr: "Chacun son palais : les goûts ne se mélangent jamais",
-        en: "Each their own palate: tastes never blend",
+        en: "To each their own palate: tastes never blend",
       },
       {
         fr: "Assez de conseils pour recevoir toutes les semaines",
@@ -207,7 +207,7 @@ export default function Pricing({
           <p
             className={`mx-auto max-w-2xl font-[family-name:var(--font-display)] text-[17px] italic leading-relaxed sm:text-lg ${jour ? "text-or-jour" : "text-or"}`}
           >
-            {choisir(locale, "« Pour le prix d’une belle bouteille, un sommelier qui vous accompagne, soir après soir. »", '"For the price of a fine bottle, a sommelier by your side, night after night."')}
+            {choisir(locale, "« Pour le prix d’une belle bouteille, un sommelier qui vous accompagne, soir après soir. »", '“For the price of a fine bottle, a sommelier by your side, night after night.”')}
           </p>
         </div>
       </FadeInOnScroll>

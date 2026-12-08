@@ -24,7 +24,7 @@ const TEXTES = {
   },
   en: {
     title: `Wine cellar app, free up to ${FREE_PLAN.maxBottles} bottles · iQWine`,
-    description: `Photo, barcode, receipt or Excel import: your cellar gets in at once, and knows when to open each bottle. On iPhone, Android and the web.`,
+    description: `Photo, barcode, receipt or Excel import: your cellar goes in at once, and knows when to open each bottle. On iPhone, Android and the web.`,
   },
 } as const;
 

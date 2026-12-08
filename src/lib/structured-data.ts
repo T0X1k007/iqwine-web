@@ -83,7 +83,7 @@ export function organizationLd(locale: Locale) {
     description: choisir(
       locale,
       'Le sommelier IA qui sait quoi ouvrir, quoi acheter et quoi commander.',
-      'The AI sommelier that knows what to open, what to buy and what to order.',
+      'The AI sommelier who knows what to open, what to buy and what to order.',
     ),
     areaServed: { '@type': 'AdministrativeArea', name: 'Québec, Canada' },
     knowsLanguage: ['fr-CA', 'en-CA'],
@@ -142,7 +142,7 @@ export function softwareApplicationLd(locale: Locale) {
     description: formater(
       choisir(
         locale,
-        "{bouteilles} · {conseils} conseils personnalisés d'Octave par mois · {personnes} utilisateur(s)",
+        "{bouteilles} · {conseils} conseils personnalisés d’Octave par mois · {personnes} utilisateur(s)",
         '{bouteilles} · {conseils} pieces of personalized advice from Octave per month · {personnes} user(s)',
       ),
       {

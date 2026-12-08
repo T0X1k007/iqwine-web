@@ -19,6 +19,7 @@ import { getDemoCards, type DemoMeal, type DemoSource } from '@/lib/demoData';
 import { SIGNUP_REASSURANCE } from '@/lib/trial';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 import { ArrowRight, MapPin } from 'lucide-react';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * /accord-mets-vins — « Le plat est prêt. Maintenant, quelle bouteille ? »
@@ -177,7 +178,7 @@ export default function AccordsContent() {
                         <p className="font-[family-name:var(--font-display)] text-[17px] font-semibold leading-tight text-encre">
                           Côtes-du-Rhône <span className="text-or-jour">2021</span>
                         </p>
-                        <p className="mt-0.5 text-[12.5px] text-encre-2">E. Guigal · Rhône</p>
+                        <p className="mt-0.5 text-[12.5px] text-encre-2">E. Guigal · {nomRegion(locale, 'Rhône')}</p>
                         <p className="mt-1.5 text-[12.5px] leading-snug text-encre-2">
                           {t('« Le jus de cuisson appelle sa syrah poivrée. »', '“The pan juices call for its peppery syrah.”')}
                         </p>
@@ -365,7 +366,7 @@ export default function AccordsContent() {
                   className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
                   style={{ fontSize: 'clamp(28px, 4vw, 46px)' }}
                 >
-                  {riche(t('Chaque repas, <s>son fil de vins.</s>', 'Every meal, <s>its thread of wines.</s>'), {
+                  {riche(t('Chaque repas, <s>son fil de vins.</s>', 'Every meal, <s>its own line-up of wines.</s>'), {
                     s: (morceau) => <span className="text-or">{morceau}</span>,
                   })}
                 </h2>

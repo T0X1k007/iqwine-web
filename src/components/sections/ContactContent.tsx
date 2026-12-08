@@ -39,7 +39,7 @@ export default function ContactContent({ turnstileSiteKey = '' }: ContactContent
     {
       icon: BookOpen,
       href: '/tarifs#faq',
-      title: t("Lire les articles d'aide", 'Read help articles'),
+      title: t("Lire les articles d’aide", 'Read help articles'),
       body: t(
         'Réponses aux questions fréquentes sur la cave et Octave, votre sommelier.',
         'Answers to common questions about the cellar and Octave, your sommelier.',
@@ -57,7 +57,7 @@ export default function ContactContent({ turnstileSiteKey = '' }: ContactContent
     {
       icon: FlaskConical,
       href: '/beta',
-      title: t('Devenir beta testeur', 'Become a beta tester'),
+      title: t('Devenir bêta-testeur', 'Become a beta tester'),
       body: t(
         'Accédez en avant-première aux nouvelles fonctions et partagez vos commentaires pour aider à améliorer iQWine.',
         'Get early access to new features and share your feedback to help improve iQWine.',
@@ -80,7 +80,7 @@ export default function ContactContent({ turnstileSiteKey = '' }: ContactContent
             {t('Nous écrire', 'Get in touch')}
           </p>
           <h1 className="iq-display mt-3 italic text-encre">
-            {t('Parlons-en.', "Let's talk.")}
+            {t('Parlons-en.', "Let’s talk.")}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-[15px] text-encre-2">
             {t(

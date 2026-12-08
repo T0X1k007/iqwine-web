@@ -17,12 +17,12 @@ export default function SectionCommentCaMarche() {
 
   const steps = [
     t(
-      'Ajoutez vos bouteilles, photo, scan ou import. (Ou commencez sans rien : Octave répond dès la première question.)',
-      'Add your bottles, photo, scan or import. (Or start with nothing: Octave answers from the very first question.)',
+      'Ajoutez vos bouteilles : photo, scan ou import. (Ou commencez sans rien : Octave répond dès la première question.)',
+      'Add your bottles: photo, scan or import. (Or start with nothing: Octave answers from the very first question.)',
     ),
     t(
-      'Dites à Octave le moment, un repas, un soir, un invité.',
-      'Tell Octave the moment, a meal, an evening, a guest.',
+      'Dites à Octave le moment : un repas, un soir, un invité.',
+      'Tell Octave the moment: a meal, an evening, a guest.',
     ),
     t(
       'Ouvrez la bonne bouteille, de votre cave ou disponible près de vous.',
@@ -61,7 +61,7 @@ export default function SectionCommentCaMarche() {
         <p className="mt-12 text-center font-body text-[10px] tracking-[0.18em] uppercase text-foreground-faint">
           {t(
             'Première recommandation en 30 secondes. Aucune cave complète à saisir pour commencer.',
-            'First recommendation in 30 seconds. No full cellar to enter to get started.',
+            'First recommendation in 30 seconds. No need to enter your whole cellar first.',
           )}
         </p>
       </FadeInOnScroll>

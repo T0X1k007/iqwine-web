@@ -57,7 +57,7 @@ const LIGNES: Ligne[] = [
       en: 'Free up to {gratuit} bottles, no end date; Enthusiast and Premium plans',
     },
     plateformes: { fr: 'iPhone, Android (au Canada), web', en: 'iPhone, Android (in Canada), web' },
-    francais: { fr: 'Oui, et en anglais', en: 'Yes, and English' },
+    francais: { fr: 'Oui, et en anglais', en: 'Yes, and in English' },
     importer: { fr: 'Fichier CSV, Excel ou JSON, exports d’autres applications compris', en: 'CSV, Excel or JSON file, exports from other apps included' },
   },
   {
@@ -79,11 +79,11 @@ const LIGNES: Ligne[] = [
     },
     modele: {
       fr: 'Gratuite ; abonnement pour des fonctions supplémentaires, au montant choisi selon la taille de la cave (en dollars américains)',
-      en: 'Free; a subscription for extra features, with an amount chosen by cellar size (in US dollars)',
+      en: 'Free; a subscription for extra features, priced by cellar size (in US dollars)',
     },
     plateformes: { fr: 'iPhone, Android, web', en: 'iPhone, Android, web' },
     francais: { fr: 'Non (anglais)', en: 'No (English)' },
-    importer: { fr: 'Exporte la cave en fichier (CSV notamment)', en: 'Exports your cellar to a file (CSV among others)' },
+    importer: { fr: 'Exporte la cave en fichier (CSV notamment)', en: 'Exports your cellar to a file (including CSV)' },
   },
   {
     nom: 'InVintory',
@@ -387,7 +387,7 @@ export default function ComparatifContent() {
           <p className="mt-4 max-w-[62ch] text-[15.5px] leading-relaxed text-encre-2">
             {formater(t(
               'Exportez votre cave en fichier depuis votre application actuelle, si elle le permet : CellarTracker, par exemple, propose un export en CSV. Importez-le ensuite dans iQWine, en CSV, Excel ou JSON. Octave reconnaît vos colonnes, vous montre ce qu’il a compris, et rien n’entre sans votre accord. Le forfait Gratuit accueille jusqu’à {gratuit} bouteilles ; le Passionné, {passionne} ; le Premium, sans limite.',
-              'Export your cellar to a file from your current app, if it allows it: CellarTracker, for example, offers a CSV export. Then import it into iQWine, as CSV, Excel or JSON. Octave recognizes your columns, shows you what he understood, and nothing goes in without your say. The Free plan holds up to {gratuit} bottles; Enthusiast, {passionne}; Premium, no limit.',
+              'Export your cellar to a file from your current app, if it allows it: CellarTracker, for example, offers a CSV export. Then import it into iQWine, as CSV, Excel or JSON. Octave recognizes your columns, shows you what he understood, and nothing goes in without your approval. The Free plan holds up to {gratuit} bottles; Enthusiast, {passionne}; Premium, no limit.',
             ), { gratuit: FREE_PLAN.maxBottles, passionne: STANDARD_PLAN.maxBottles })}
           </p>
           <LocaleLink

@@ -1,6 +1,7 @@
 'use client';
 
 import { choisir, localiser, type Bilingue } from '@/lib/traduction';
+import { messageEnvoiRefuse } from '@/lib/erreur-envoi';
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -174,11 +175,8 @@ export default function ContactForm({
           }),
         });
         if (!res.ok) {
-          const data = (await res.json().catch(() => ({}))) as { error?: string };
-          throw new Error(
-            data.error ||
-              t('Une erreur est survenue. Réessayez.', 'Something went wrong. Try again.'),
-          );
+          const data = (await res.json().catch(() => ({}))) as { code?: string };
+          throw new Error(messageEnvoiRefuse(locale, data.code));
         }
         track(ANALYTICS_EVENTS.CONTACT_SUBMITTED, { category, source: page });
         setSuccess(true);

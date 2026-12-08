@@ -181,8 +181,8 @@ const FONCTIONS_LINKS_MAP: Bilingue<readonly LienFonction[]> = {
     { label: 'Choosing a wine', sous: 'In the store, for your palate', href: '/choisir-un-vin' },
     { label: 'At the restaurant', sous: 'The wine list, read for you', href: '/carte-des-vins' },
     { label: 'Wine pairing', sous: 'The meal is ready, so is the bottle', href: '/accord-mets-vins' },
-    { label: 'The cellar', sous: 'Your cave, known by heart', href: '/cellier-intelligent' },
-    { label: 'Peak window', sous: 'Every bottle has its moment', href: '/apogee' },
+    { label: 'The cellar', sous: 'Your cellar, known by heart', href: '/cellier-intelligent' },
+    { label: 'Drinking window', sous: 'Every bottle has its moment', href: '/apogee' },
     { label: 'All features →', sous: 'The whole day with Octave', href: '/fonctions' },
   ],
   fr: [
@@ -211,7 +211,7 @@ const HERO_MAP = {
       headlineTop: 'Always know',
       headlineBottom: 'which bottle to open.',
       subheadline:
-        "Octave knows your cellar, your taste, every bottle's peak and where to find it near you, and turns it all into one decision: the right bottle, at the right moment.",
+        "Octave knows your cellar, your taste, every bottle’s drinking window and where to find it near you, and turns it all into one decision: the right bottle, at the right moment.",
       categoryLine: 'Others organize your cellar. Octave tells you what to do with it.',
       reassurance: `${SIGNUP_REASSURANCE.en} · No cellar to enter`,
       ctaHeroPrimary: 'Find what to drink tonight',
@@ -232,7 +232,7 @@ const HERO_MAP = {
       headlineTop: 'Sachez toujours',
       headlineBottom: 'quelle bouteille ouvrir.',
       subheadline:
-        "Octave connaît votre cave, votre palais, l'apogée de chaque bouteille et où la trouver près de vous, et transforme tout ça en une décision : la bonne bouteille, au bon moment.",
+        "Octave connaît votre cave, votre palais, l’apogée de chaque bouteille et où la trouver près de vous, et transforme tout ça en une décision : la bonne bouteille, au bon moment.",
       categoryLine: 'Les autres rangent votre cave. Octave vous dit quoi en faire.',
       reassurance: `${SIGNUP_REASSURANCE.fr} · Aucune cave à saisir`,
       ctaHeroPrimary: 'Trouver quoi boire ce soir',

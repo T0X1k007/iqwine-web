@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import Script from 'next/script';
+import { useLocale } from '@/lib/i18n';
 
 /**
  * Widget Cloudflare Turnstile du site iqwine.ai.
@@ -36,6 +37,7 @@ declare global {
           'error-callback'?: () => void;
           theme?: 'light' | 'dark' | 'auto';
           size?: 'normal' | 'compact' | 'flexible' | 'invisible';
+          language?: string;
         },
       ) => string;
       reset: (widgetId?: string) => void;
@@ -59,6 +61,9 @@ interface TurnstileFieldProps {
 const TurnstileField = forwardRef<TurnstileFieldHandle, TurnstileFieldProps>(
   function TurnstileField({ siteKey, onToken }, ref) {
     const [monte, setMonte] = useState(false);
+    // Le widget parle la langue de la PAGE, pas celle du navigateur (2026-12-08).
+    const { locale } = useLocale();
+    const langue = locale === 'pt' ? 'pt-br' : locale;
     const containerRef = useRef<HTMLDivElement | null>(null);
     const widgetIdRef = useRef<string | null>(null);
     // `onToken` vit dans une ref : le widget n'est rendu QU'UNE fois, et une
@@ -75,12 +80,13 @@ const TurnstileField = forwardRef<TurnstileFieldHandle, TurnstileFieldProps>(
         // `normal` rend une iframe de 300 px fixes, plus étroite que les champs
         // du formulaire ; `flexible` épouse la colonne.
         size: 'flexible',
+        language: langue,
         callback: (token) => onTokenRef.current(token),
         'expired-callback': () => onTokenRef.current(''),
         'error-callback': () => onTokenRef.current(''),
       });
       setMonte(true);
-    }, [siteKey]);
+    }, [siteKey, langue]);
 
     // Le script peut déjà être chargé (navigation client depuis une autre
     // page) : `onLoad` ne se rejoue alors pas.

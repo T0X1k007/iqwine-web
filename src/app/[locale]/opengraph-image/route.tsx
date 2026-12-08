@@ -1,12 +1,13 @@
 import { ImageResponse } from 'next/og';
-import { CORMORANT_500ITALIC, CORMORANT_600, HANKEN_500 } from '../_og-fonts/polices';
-import { LOCALES } from '@/lib/locale';
+import { CORMORANT_500ITALIC, CORMORANT_600, HANKEN_500 } from '../../_og-fonts/polices';
+import { isLocale, LOCALES } from '@/lib/locale';
+import { CARTE_PARTAGE } from '@/lib/carte-partage';
 
 /**
  * Image Open Graph de marque (1200×630), partage social premium.
  *
  * Rendu sobre, dark-luxe : fond cave sombre (#150f0c), wordmark iQWine en
- * or champagne (#d9b667), tagline serif, signature « propulsé par Octave ».
+ * or champagne (#d9b667), tagline serif, signature « avec Octave », dans la langue de la page (lib/carte-partage.ts).
  * Tout est dessiné via ImageResponse (next/og), zéro dépendance image externe.
  *
  * VISUAL 2.0, TYPO DE MARQUE dans l'image : Satori ne lit pas next/font, on
@@ -32,7 +33,7 @@ import { LOCALES } from '@/lib/locale';
  *
  * Cf. src/app/_og-fonts/ (LICENSE.txt) et scripts/generer-polices-og.mjs.
  *
- * `twitter-image.tsx` réexporte ce module (même typo/visuel summary_large_image).
+ * `twitter-image/route.tsx` réexporte cette route (même visuel).
  */
 // L'image ne dépend que de la langue : elle est générée une fois à la
 // construction. Obligatoire pour l'export statique de Cloudflare.
@@ -40,9 +41,7 @@ export const dynamic = 'force-static';
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
-export const alt = 'iQWine, Votre sommelier personnel, propulsé par Octave';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+const size = { width: 1200, height: 630 };
 
 const OR = '#d9b667'; // or champagne (VISUAL 2.0)
 const OR_SOFT = '#ebd7a6';
@@ -56,7 +55,12 @@ const FONTS = [
   { name: SANS, data: HANKEN_500, weight: 500 as const, style: 'normal' as const },
 ];
 
-export default function OpenGraphImage() {
+// Une ROUTE, plus une convention de métadonnées (2026-12-08) : la convention
+// posait sur l'accueil un `alt` fixe qui écrasait celui de `pageMetadata`.
+// Même adresse, `/<langue>/opengraph-image` ; `pageMetadata` déclare l'image.
+export async function GET(_requete: Request, { params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const c = CARTE_PARTAGE[isLocale(locale) ? locale : 'en'];
   return new ImageResponse(
     (
       <div
@@ -99,7 +103,7 @@ export default function OpenGraphImage() {
             marginBottom: 28,
           }}
         >
-          Sommelier IA
+          {c.surtitre}
         </div>
 
         {/* Wordmark, Cormorant 600 */}
@@ -126,7 +130,7 @@ export default function OpenGraphImage() {
             marginTop: 30,
           }}
         >
-          Votre sommelier personnel.
+          {c.accroche}
         </div>
 
         {/* Signature Octave, Hanken (sans) */}
@@ -141,7 +145,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ width: 36, height: 1, backgroundColor: 'rgba(217,182,103,0.5)' }} />
-          <div style={{ fontSize: 24, letterSpacing: 4, color: OR_SOFT }}>propulsé par Octave</div>
+          <div style={{ fontSize: 24, letterSpacing: 4, color: OR_SOFT }}>{c.signature}</div>
           <div style={{ width: 36, height: 1, backgroundColor: 'rgba(217,182,103,0.5)' }} />
         </div>
 
@@ -160,7 +164,7 @@ export default function OpenGraphImage() {
             color: 'rgba(217,182,103,0.62)',
           }}
         >
-          Une cave qui se souvient.
+          {c.pied}
         </div>
 
         {/* Filet or inférieur */}

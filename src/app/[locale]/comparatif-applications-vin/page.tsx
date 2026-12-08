@@ -19,9 +19,9 @@ const TEXTES = {
       'Vivino, CellarTracker, InVintory, Oeni et iQWine : ce que fait chacune selon son éditeur, quand en choisir une autre, comment changer sans tout ressaisir.',
   },
   en: {
-    title: 'Vivino, CellarTracker, iQWine: which wine app to choose?',
+    title: 'Vivino, CellarTracker, iQWine: which wine app should you choose?',
     description:
-      'Vivino, CellarTracker, InVintory, Oeni and iQWine: what each does, per its publisher, when to pick another one, and how to switch without retyping.',
+      'Vivino, CellarTracker, InVintory, Oeni and iQWine: what each does, according to its publisher, when to pick another one, and how to switch without retyping everything.',
   },
 } as const;
 

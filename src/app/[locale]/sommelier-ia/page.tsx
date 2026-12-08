@@ -20,7 +20,7 @@ const TEXTES = {
     description: `Pas un chatbot : un sommelier qui se souvient de vous. Ses choix sont expliqués, nourris par VOS dégustations. Essai : ${TRIAL_SHORT.fr}, sans carte.`,
   },
   en: {
-    title: 'Octave, the AI sommelier that learns your taste · iQWine',
+    title: 'Octave, the AI sommelier who learns your taste · iQWine',
     description: `Not a chatbot: a sommelier who remembers you. His choices are explained and fed by YOUR tastings. Free trial: ${TRIAL_SHORT.en}, no card.`,
   },
 } as const;

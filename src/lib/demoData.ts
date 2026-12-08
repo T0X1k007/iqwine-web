@@ -71,14 +71,14 @@ const DATA: Record<DemoMeal, MealData> = {
       color: 'ROUGE',
       vintage: 2022,
       atPeak: false,
-      personality: { fr: 'Élégant, tendu, méditerranéen.', en: 'Elegant, tense, Mediterranean.' },
+      personality: { fr: 'Élégant, tendu, méditerranéen.', en: 'Elegant, taut, Mediterranean.' },
       why: {
         fr: 'Vous me dites « lasagne », et votre palais aime l’acidité qui réveille : le Sangiovese tranche la tomate et la richesse de la béchamel, ses tanins fins tiennent tête au bœuf. Ce vin est né pour ce plat, et pour votre goût.',
         en: 'You tell me “lasagna,” and your palate loves a lively acidity: Sangiovese cuts the tomato and the richness of the béchamel, its fine tannins stand up to the beef. Born for this dish, and for your taste.',
       },
       tasting: {
         fr: 'Cerise noire, violette, une pointe de cuir et d’herbes sèches. La bouche est droite, savoureuse, la finale poudrée de tanins.',
-        en: 'Black cherry, violet, a hint of leather and dried herbs. The palate is straight and savoury, the finish dusted with tannin.',
+        en: 'Black cherry, violet, a hint of leather and dried herbs. The palate is focused and savoury, the finish dusted with tannin.',
       },
       window: {
         fr: 'À son apogée, et il s’y tiendra deux à trois ans encore. Aucune raison d’attendre.',
@@ -114,9 +114,9 @@ const DATA: Record<DemoMeal, MealData> = {
         },
         tasting: {
           fr: 'Prune, mûre, réglisse douce. Tanins fondus, bouche gourmande et accessible.',
-          en: 'Plum, blackberry, sweet liquorice. Melted tannins, a generous, easy palate.',
+          en: 'Plum, blackberry, sweet liquorice. Silky tannins, a generous, easy palate.',
         },
-        window: { fr: 'À boire maintenant, sur son fruit.', en: 'Drink now, on its fruit.' },
+        window: { fr: 'À boire maintenant, sur son fruit.', en: 'Drink now, while it’s all fruit.' },
         windowFrom: 2024,
         windowPeak: 2026,
         windowTo: 2030,
@@ -136,7 +136,7 @@ const DATA: Record<DemoMeal, MealData> = {
       color: 'BLANC',
       vintage: 2022,
       atPeak: false,
-      personality: { fr: 'Minéral, tendu, salin.', en: 'Mineral, tense, saline.' },
+      personality: { fr: 'Minéral, tendu, salin.', en: 'Mineral, taut, saline.' },
       why: {
         fr: 'Vous ouvrez des huîtres, et votre palais cherche le tranchant salin : la tension calcaire du Chablis répond à l’iode comme un écho. Le citron du verre remplace celui de l’assiette. L’accord taillé pour vous.',
         en: 'You’re opening oysters, and your palate craves a saline edge: Chablis’ chalky tension echoes the brine. The lemon in the glass replaces the one on the plate. A pairing cut for you.',
@@ -167,8 +167,8 @@ const DATA: Record<DemoMeal, MealData> = {
         available: true,
         personality: { fr: 'Vif, salin, sans détour.', en: 'Bright, saline, no frills.' },
         why: {
-          fr: 'Pour vos huîtres, dans votre goût pour le vif et droit : salin et sans détour, il tranche le gras et porte l’iode jusqu’au bout. Difficile de faire mieux à ce prix.',
-          en: 'For your oysters, in your taste for bright and straight: saline and no-frills, it cuts the fat and carries the brine all the way. Hard to beat at this price.',
+          fr: 'Pour vos huîtres, selon votre goût pour les vins vifs et droits : salin et sans détour, il tranche le gras et porte l’iode jusqu’au bout. Difficile de faire mieux à ce prix.',
+          en: 'For your oysters, and your taste for bright, focused wines: saline and no-frills, it cuts the fat and carries the brine all the way. Hard to beat at this price.',
         },
         tasting: {
           fr: 'Agrume, embrun, une pointe de levure (élevé sur lie). Sec et net.',
@@ -195,8 +195,8 @@ const DATA: Record<DemoMeal, MealData> = {
       atPeak: false,
       personality: { fr: 'Fin, ciselé, crayeux.', en: 'Fine, chiselled, chalky.' },
       why: {
-        fr: 'Vous servez des sushis, et votre palais aime la tension fine : les bulles nettoient entre chaque bouchée crue, le Blanc de Blancs souligne la délicatesse du poisson sans jamais l’écraser. Même le wasabi s’incline.',
-        en: 'You’re serving sushi, and your palate loves a fine tension: the bubbles cleanse between each raw bite, the Blanc de Blancs lifts the fish’s delicacy without crushing it. Even the wasabi bows.',
+        fr: 'Vous servez des sushis, et votre palais aime la tension fine : les bulles nettoient le palais entre deux bouchées crues, le Blanc de Blancs souligne la délicatesse du poisson sans jamais l’écraser. Même le wasabi s’incline.',
+        en: 'You’re serving sushi, and your palate loves a fine tension: the bubbles cleanse the palate between bites of raw fish, the Blanc de Blancs lifts the fish’s delicacy without crushing it. Even the wasabi bows.',
       },
       tasting: {
         fr: 'Fleur blanche, citron, brioche légère, craie. Mousse fine et crémeuse.',
@@ -222,16 +222,16 @@ const DATA: Record<DemoMeal, MealData> = {
         color: 'BLANC',
         priceCad: 23.95,
         available: true,
-        personality: { fr: 'Sec, citronné, droit.', en: 'Dry, citrusy, straight.' },
+        personality: { fr: 'Sec, citronné, droit.', en: 'Dry, citrusy, focused.' },
         why: {
           fr: 'Pour vos sushis, selon votre goût pour le sec et tranchant : son acidité épouse le poisson cru, dompte le soja et rafraîchit le gingembre. Le Riesling alsacien est le secret le mieux gardé du sushi.',
-          en: 'For your sushi, in your taste for dry and incisive: its acidity meets raw fish, tames the soy and refreshes the ginger. Alsatian Riesling is sushi’s best-kept secret.',
+          en: 'For your sushi, and your taste for dry, incisive wines: its acidity meets raw fish, tames the soy and refreshes the ginger. Alsatian Riesling is sushi’s best-kept secret.',
         },
         tasting: {
           fr: 'Citron, lime, une note pétrolée naissante, finale minérale.',
           en: 'Lemon, lime, a budding petrol note, a mineral finish.',
         },
-        window: { fr: 'Excellent maintenant ; les amateurs le gardent dix ans.', en: 'Excellent now; lovers cellar it for ten years.' },
+        window: { fr: 'Excellent maintenant ; les amateurs le gardent dix ans.', en: 'Excellent now; connoisseurs cellar it for ten years.' },
         windowFrom: 2024,
         windowPeak: 2028,
         windowTo: 2034,
@@ -283,8 +283,8 @@ const DATA: Record<DemoMeal, MealData> = {
         available: true,
         personality: { fr: 'Épicé, charnu, chaleureux.', en: 'Spicy, fleshy, warming.' },
         why: {
-          fr: 'Pour votre bœuf braisé, dans votre goût pour le charnu et épicé : il soutient le plat sans l’écraser, avec juste ce qu’il faut de fraîcheur pour relancer l’appétit. Le rapport plaisir-prix du soir.',
-          en: 'For your braised beef, in your taste for fleshy and spicy: it supports the dish without crushing it, with just enough freshness to reawaken the appetite. Tonight’s best pleasure-to-price.',
+          fr: 'Pour votre bœuf braisé, selon votre goût pour le charnu et l’épicé : il soutient le plat sans l’écraser, avec juste ce qu’il faut de fraîcheur pour relancer l’appétit. Le rapport plaisir-prix du soir.',
+          en: 'For your braised beef, and your taste for fleshy, spicy wines: it supports the dish without crushing it, with just enough freshness to reawaken the appetite. Tonight’s best value for pleasure.',
         },
         tasting: {
           fr: 'Mûre, poivre, garrigue. Bouche ronde, tanins souples.',
@@ -295,7 +295,7 @@ const DATA: Record<DemoMeal, MealData> = {
         windowPeak: 2026,
         windowTo: 2030,
         serving: { fr: '16-17 °C.', en: '16-17 °C.' },
-        alsoPairs: { fr: 'Agneau aux herbes, merguez, ratatouille.', en: 'Herb lamb, merguez, ratatouille.' },
+        alsoPairs: { fr: 'Agneau aux herbes, merguez, ratatouille.', en: 'Herb-crusted lamb, merguez, ratatouille.' },
         axes: { acidity: 6, body: 7, intensity: 7 },
       },
     ],

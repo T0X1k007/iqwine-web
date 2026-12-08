@@ -18,12 +18,12 @@ export default function SectionPourquoi() {
 
   const tensions: Array<{ fr: string; en: string }> = [
     {
-      fr: "Le millésime parfait passe son apogée dans l'ombre d'une cave.",
+      fr: "Le millésime parfait passe son apogée dans l’ombre d’une cave.",
       en: 'The perfect vintage slips past its peak in the shadow of a cellar.',
     },
     {
-      fr: "Une grande bouteille s'ouvre un soir ordinaire, et se perd.",
-      en: 'A great bottle is opened on an ordinary night, and is lost.',
+      fr: "Une grande bouteille s’ouvre un soir ordinaire, et se perd.",
+      en: 'A great bottle is opened on an ordinary night, and is wasted.',
     },
     {
       fr: 'Et la note « 92 / 100 » d’un critique ne connaît rien de votre palais.',
@@ -69,8 +69,8 @@ export default function SectionPourquoi() {
         <FadeInOnScroll delay={0.5}>
           <p className="mt-14 sm:mt-16 font-[family-name:var(--font-display)] italic text-2xl sm:text-3xl leading-relaxed text-or max-w-2xl mx-auto">
             {t(
-              'iQWine existe pour ça. Une cave qui se souvient, de chaque bouteille, et de vous.',
-              'That’s why iQWine exists. A cellar that remembers, every bottle, and you.',
+              'iQWine existe pour ça. Une cave qui se souvient de chaque bouteille, et de vous.',
+              'That’s why iQWine exists. A cellar that remembers every bottle, and you.',
             )}
           </p>
         </FadeInOnScroll>

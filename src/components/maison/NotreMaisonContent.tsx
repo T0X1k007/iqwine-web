@@ -36,13 +36,13 @@ export default function NotreMaisonContent() {
           <h1 className="iq-display italic">
             {t(
               'On ne voulait pas gérer une cave. On voulait vivre avec.',
-              "We didn't want to manage a cellar. We wanted to live with one.",
+              "We didn’t want to manage a cellar. We wanted to live with one.",
             )}
           </h1>
           <p className="iq-lead mt-7 max-w-2xl mx-auto">
             {t(
               'iQWine est né d’une conviction simple : une belle cave ne devrait jamais devenir une corvée de tableur. Elle devrait se souvenir à votre place.',
-              "iQWine was born from a simple conviction: a beautiful cellar should never become a spreadsheet chore. It should remember in your place.",
+              "iQWine was born from a simple conviction: a beautiful cellar should never become a spreadsheet chore. It should remember for you.",
             )}
           </p>
         </div>
@@ -61,8 +61,8 @@ export default function NotreMaisonContent() {
             </h2>
             <p className="iq-lead mt-7 max-w-2xl mx-auto">
               {t(
-                'On connaît tous ce moment : des invités arrivent, et la question tombe, quoi ouvrir ? On hésite, on choisit par défaut, et la bouteille qu’il fallait reste couchée, passée son apogée. Les outils existants comptent les bouteilles. Aucun ne répond à la seule question qui compte : celle-ci, ce soir ?',
-                'We all know the moment: guests arrive, and the question lands, what to open? We hesitate, we settle, and the bottle that was right stays lying down, past its peak. The tools out there count bottles. None answer the only question that matters: this one, tonight?',
+                'On connaît tous ce moment : des invités arrivent, et la question tombe : quoi ouvrir ? On hésite, on choisit par défaut, et la bouteille qu’il fallait reste couchée, passée son apogée. Les outils existants comptent les bouteilles. Aucun ne répond à la seule question qui compte : celle-ci, ce soir ?',
+                'We all know the moment: guests arrive, and the question lands: what to open? We hesitate, we settle, and the bottle that was right stays lying down, past its peak. The tools out there count bottles. None answer the only question that matters: this one, tonight?',
               )}
             </p>
           </FadeInOnScroll>
@@ -92,7 +92,7 @@ export default function NotreMaisonContent() {
         <div className="mx-auto max-w-3xl text-center">
           <FadeInOnScroll>
             <p className="iq-eyebrow mb-5">
-              {t('Le sommelier de la maison', 'The sommelier of the house')}
+              {t('Le sommelier de la maison', 'The house sommelier')}
             </p>
             <h2 className="iq-h1 italic">
               {t('Octave vit ici.', 'Octave lives here.')}
@@ -106,7 +106,7 @@ export default function NotreMaisonContent() {
             <p className="font-[family-name:var(--font-display)] italic text-or text-xl sm:text-2xl mt-8">
               {t(
                 'Dites-moi le moment. Je trouve la bouteille.',
-                "Tell me the moment. I'll find the bottle.",
+                "Tell me the moment. I’ll find the bottle.",
               )}
             </p>
           </FadeInOnScroll>
@@ -124,7 +124,7 @@ export default function NotreMaisonContent() {
             <p className="iq-lead mt-7 max-w-2xl mx-auto">
               {t(
                 'iQWine est conçu au Québec et hébergé au Canada. Vos données ne sont ni revendues, ni utilisées contre vous. Et parce qu’on connaît le marché local comme aucune application étrangère ne le pourra, iQWine sait quelle bouteille est en tablette, près de vous, partout au Québec. Le vin se vit localement. Votre sommelier aussi.',
-                'iQWine is built in Québec and hosted in Canada. Your data is neither sold, nor used against you. And because we know the local market as no foreign app ever could, iQWine knows which bottle is on the shelf, near you, across Québec. Wine is lived locally. So is your sommelier.',
+                'iQWine is built in Québec and hosted in Canada. Your data is neither sold, nor used against you. And because we know the local market as no foreign app ever could, iQWine knows which bottle is on the shelf, near you, across Québec. Wine is a local experience. So is your sommelier.',
               )}
             </p>
           </FadeInOnScroll>

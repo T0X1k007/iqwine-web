@@ -60,10 +60,16 @@ Règles :
 5. `pnpm traductions:generer` (aussi lancé par `build` et `build:cloudflare`),
    puis `node scripts/collecter-traductions.mjs --verifier` doit rendre 0.
 
-**Libellés de l'application :** l'app n'existe qu'en anglais et en français.
-Un texte qui nomme un écran ou un bouton de l'app garde le libellé ANGLAIS
-(avec au besoin une glose entre parenthèses), puisque c'est ce que le visiteur
-verra. Les noms de forfaits « Enthusiast » et « Premium » restent en anglais.
+**Libellés de l'application :** depuis v0.189.0 (2026-12-07), l'app parle
+les six langues. Un texte qui nomme un écran, un bouton ou une étiquette de
+l'app cite le libellé EXACT que l'app affiche dans la langue de la page, entre
+les guillemets de cette langue et sans glose (`messages/<langue>.json` de
+cellier-vin, lu au tag en production, pas sur `main`). L'anglais et le
+français du site suivent aussi l'app (ex. « Reliably good until », « Ageing
+potential » de `Apogee.carte`). Un libellé de l'app au vouvoiement (« Sus
+deseos », « I suoi desideri ») ne se cite pas dans une phrase tutoyée : on
+reformule avec le nom commun. Les noms de forfaits « Enthusiast » et
+« Premium » restent en anglais.
 
 **Textes légaux :** les Conditions et la Politique ne passent PAS par les
 dictionnaires. Depuis le 2026-12-07 (app v0.189.0), `npm run legal:synchroniser`

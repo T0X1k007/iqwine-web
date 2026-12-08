@@ -189,10 +189,10 @@ export default function HeroRayon() {
             className="font-[family-name:var(--font-display)] font-medium leading-[1.04] tracking-[-0.025em] text-encre"
             style={{ fontSize: 'clamp(40px, 6.2vw, 84px)' }}
           >
-            {t('Vous ne cherchez plus un bon vin.', "You're no longer looking for a good wine.")}
+            {t('Vous ne cherchez plus un bon vin.', "You’re no longer looking for a good wine.")}
             <br />
             <span className="text-bordeaux-jour">
-              {riche(t('Vous cherchez <em>le vôtre.</em>', "You're looking for <em>yours.</em>"), {
+              {riche(t('Vous cherchez <em>le vôtre.</em>', "You’re looking for <em>yours.</em>"), {
                 em: (c) => <em>{c}</em>,
               })}
             </span>
@@ -201,7 +201,7 @@ export default function HeroRayon() {
           <p className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-encre-2 md:text-[19px]">
             {t(
               'Votre sommelier IA qui apprend vos goûts.',
-              'Your AI sommelier that learns your taste.',
+              'Your AI sommelier who learns your taste.',
             )}{' '}
             {t(
               'En magasin, au restaurant, devant votre cave.',

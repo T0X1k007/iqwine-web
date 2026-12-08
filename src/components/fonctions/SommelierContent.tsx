@@ -70,7 +70,7 @@ export default function SommelierContent() {
 
   const reponseOctave = t(
     'Votre Chianti de 2022 : votre palais aime son fruit net, et il accompagnera vos pâtes de ce soir. Rangée 2, case 5.',
-    'Your 2022 Chianti: your palate loves its clean fruit, and it will carry tonight’s pasta. Row 2, slot 5.',
+    'Your 2022 Chianti: your palate loves its clean fruit, and it will go beautifully with tonight’s pasta. Row 2, slot 5.',
   );
 
   return (
@@ -135,7 +135,7 @@ export default function SommelierContent() {
                     <blockquote className="font-[family-name:var(--font-display)] text-[14.5px] italic leading-snug text-encre sm:text-[15.5px]">
                       {t(
                         '« Le Barolo attend encore un an. Pour ce soir, j’ai mieux, et il est déjà chez vous. »',
-                        '“The Barolo needs another year. For tonight I have better, and it’s already at home.”',
+                        '“The Barolo needs another year. For tonight I have better, and it’s already in your cellar.”',
                       )}
                     </blockquote>
                     <figcaption className="mt-2 inline-flex items-center gap-2 text-[10.5px] uppercase tracking-[0.22em] text-or-jour">
@@ -227,7 +227,7 @@ export default function SommelierContent() {
               <p className="mt-4 max-w-[58ch] text-[15.5px] leading-relaxed text-encre-2">
                 {t(
                   'Vous notez ce que vous avez pensé d’une bouteille ; votre profil de goût s’affine ; et les conseils suivants vous ressemblent un peu plus. Sur tous les forfaits : apprendre votre palais n’est pas une option, c’est le produit.',
-                  'You note what you thought of a bottle; your taste profile sharpens; and the next recommendations resemble you a little more. On every plan: learning your palate isn’t an option, it’s the product.',
+                  'You record what you thought of a bottle; your taste profile sharpens; and the next recommendations resemble you a little more. On every plan: learning your palate isn’t an option, it’s the product.',
                 )}
               </p>
             </FadeInOnScroll>
@@ -277,7 +277,7 @@ export default function SommelierContent() {
                 {[
                   {
                     quand: t('Jour 1', 'Day 1'),
-                    quoi: t('Octave vous découvre : quelques questions, vos premières bouteilles.', 'Octave discovers you: a few questions, your first bottles.'),
+                    quoi: t('Octave vous découvre : quelques questions, vos premières bouteilles.', 'Octave gets to know you: a few questions, your first bottles.'),
                     fort: false,
                   },
                   {
@@ -287,7 +287,7 @@ export default function SommelierContent() {
                   },
                   {
                     quand: t('Mois 12', 'Month 12'),
-                    quoi: t('Ses conseils vous ressemblent : il connaît votre palais mieux que vos invités.', 'His advice resembles you: he knows your palate better than your guests do.'),
+                    quoi: t('Ses conseils vous ressemblent : il connaît votre palais mieux que vos invités.', 'His advice feels like your own: he knows your palate better than your guests do.'),
                     fort: true,
                   },
                 ].map((e, i) => (
@@ -346,7 +346,7 @@ export default function SommelierContent() {
           <div className="mx-auto max-w-[760px] text-center">
             <FadeInOnScroll>
               <p className="text-[11.5px] font-medium uppercase tracking-[0.24em] text-or">
-                {t('Au moment du service', 'When the advice is poured')}
+                {t('Au moment du service', 'When it’s time to serve')}
               </p>
               <h2
                 className="mt-3 font-[family-name:var(--font-display)] font-medium leading-[1.12] tracking-[-0.02em]"
@@ -381,7 +381,7 @@ export default function SommelierContent() {
                   <p className="mt-4 font-[family-name:var(--font-display)] text-[16px] italic leading-relaxed text-foreground/80 sm:text-[17px]">
                     {t(
                       '« Il traverse une magnifique phase d’expression : la mûre, la garrigue et les épices douces se posent sur des tanins fondus. Il tiendra tête à un plateau de fromages affinés. Exceptionnel ce soir, encore plus complexe d’ici deux à trois ans, carafez-le une heure. »',
-                      '“It’s in a beautiful phase of expression: blackberry, garrigue and sweet spice settle over melted tannins. It will stand up to aged cheeses. Exceptional tonight, more complex still in two to three years, decant it for an hour.”',
+                      '“It’s in a beautiful phase of expression: blackberry, garrigue and sweet spice settle over silky tannins. It will stand up to aged cheeses. Exceptional tonight, more complex still in two to three years, decant it for an hour.”',
                     )}
                   </p>
                 </blockquote>
@@ -390,7 +390,7 @@ export default function SommelierContent() {
                 {[
                   { l: t('Apogée', 'Peak'), v: t('maintenant → 2 ans', 'now → 2 yrs') },
                   { l: t('Corps', 'Body'), v: t('ample', 'full') },
-                  { l: t('Tanins', 'Tannins'), v: t('fondus', 'melted') },
+                  { l: t('Tanins', 'Tannins'), v: t('fondus', 'silky') },
                   { l: t('Acidité', 'Acidity'), v: t('fraîche', 'fresh') },
                 ].map((r) => (
                   <span key={r.l} className="block">
@@ -431,8 +431,8 @@ export default function SommelierContent() {
                     en: 'He admits his limits. When data is missing, he prefers silence to invention.',
                   },
                   {
-                    fr: 'iQWine ne vend pas de vin. Aucun placement, aucune commission : ses conseils ne servent que vous.',
-                    en: 'iQWine sells no wine. No placement, no commission: his advice serves only you.',
+                    fr: 'iQWine ne vend pas de vin. Aucun placement payé, aucune commission : ses conseils ne servent que vous.',
+                    en: 'iQWine sells no wine. No paid placement, no commission: his advice serves only you.',
                   },
                 ].map((l, i) => (
                   <FadeInOnScroll key={l.fr} delay={0.07 * i}>
@@ -446,7 +446,7 @@ export default function SommelierContent() {
                     href="#verifiable"
                     className="inline-flex items-center gap-2 text-[13.5px] font-medium text-or transition-colors hover:text-or-soft"
                   >
-                    {t('Octave vérifiable : voir sur quoi il s’appuie', 'Verifiable Octave: see what his advice stands on')}
+                    {t('Octave vérifiable : voir sur quoi il s’appuie', 'Verifiable Octave: see what his advice is based on')}
                     <ArrowDown size={14} strokeWidth={1.75} aria-hidden />
                   </a>
                 </FadeInOnScroll>

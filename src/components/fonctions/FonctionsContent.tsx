@@ -105,8 +105,8 @@ const MOMENTS: Moment[] = [
     lieu: { fr: 'À la cave', en: 'In the cellar' },
     question: { fr: 'Qu’est-ce que j’ai dans ma cave ?', en: 'What do I have in my cellar?' },
     ligne: {
-      fr: 'Chaque bouteille entre en un geste, photo, code-barres, reçu, puis votre cave se souvient de tout : emplacement, valeur, histoire.',
-      en: 'Every bottle gets in with one gesture, photo, barcode, receipt, then your cellar remembers everything: location, value, history.',
+      fr: 'Chaque bouteille entre en un geste (photo, code-barres, reçu), puis votre cave se souvient de tout : emplacement, valeur, histoire.',
+      en: 'Every bottle goes in with one gesture (photo, barcode, receipt), then your cellar remembers everything: location, value, history.',
     },
     nuit: true,
     lien: { href: '/cellier-intelligent', label: { fr: 'Approfondir le cellier', en: 'Explore the cellar' } },
@@ -117,10 +117,10 @@ const MOMENTS: Moment[] = [
     question: { fr: 'Qu’est-ce que je devrais ouvrir maintenant ?', en: 'What should I open right now?' },
     ligne: {
       fr: 'Chaque millésime a sa fenêtre, calculée jusqu’au format. Octave vous aide à ne pas la manquer, sans jamais harceler.',
-      en: 'Every vintage has its window, computed down to the format. Octave helps you not to miss it, without ever nagging.',
+      en: 'Every vintage has its window, computed down to the format. Octave helps you never miss it, without ever nagging.',
     },
     nuit: true,
-    lien: { href: '/apogee', label: { fr: 'Approfondir l’apogée', en: 'Explore the peak window' } },
+    lien: { href: '/apogee', label: { fr: 'Approfondir l’apogée', en: 'Explore the drinking window' } },
   },
 ];
 
@@ -423,8 +423,8 @@ export default function FonctionsContent() {
               </h2>
               <p className="mx-auto mt-4 max-w-[54ch] text-[15.5px] leading-relaxed text-encre-2">
                 {t(
-                  'D’un moment à l’autre, Octave retrouve le même palais, le vôtre. C’est ce qui transforme cinq fonctions en un seul sommelier.',
-                  'From one moment to the next, Octave finds the same palate, yours. That’s what turns five features into one sommelier.',
+                  'D’une situation à l’autre, Octave retrouve le même palais, le vôtre. C’est ce qui transforme cinq fonctions en un seul sommelier.',
+                  'Whatever the moment, Octave finds the same palate: yours. That’s what turns five features into one sommelier.',
                 )}
               </p>
               <LocaleLink

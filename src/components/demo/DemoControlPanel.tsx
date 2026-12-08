@@ -56,7 +56,7 @@ export default function DemoControlPanel({
       {/* Plat */}
       <div className="sm:flex sm:items-center sm:gap-5">
         <span className={`block sm:w-44 sm:shrink-0 font-body text-[10px] tracking-[0.22em] uppercase ${peau.etiquette} mb-2.5 sm:mb-0`}>
-          {t('Ce soir je mange', 'Tonight I’m eating')}
+          {t('Ce soir, je mange', 'Tonight I’m eating')}
         </span>
         <div className={`grid grid-cols-2 sm:flex sm:flex-1 gap-1 rounded-xl border ${peau.rail} p-1`}>
           {DEMO_MEALS.map((m) => {

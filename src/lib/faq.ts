@@ -117,7 +117,7 @@ Your cellar, your notes, your memories and the palate Octave has learned all sta
   {
     q: { fr: "Puis-je résilier ?", en: "Can I cancel?" },
     a: {
-      fr: "Oui, à tout moment. La résiliation prend effet au renouvellement de votre terme mensuel ou annuel.",
+      fr: "Oui, à tout moment. La résiliation prend effet au renouvellement de votre période mensuelle ou annuelle.",
       en: "Yes, anytime. Cancellation takes effect at the renewal of your monthly or annual term.",
     },
   },
@@ -135,7 +135,7 @@ Your cellar, your notes, your memories and the palate Octave has learned all sta
     },
     a: {
       fr: "La disponibilité par magasin est vérifiée à partir de données officielles à jour, partout au Québec. Ailleurs, iQWine recommande depuis votre cave et par scan d’étiquette ou de carte.",
-      en: "Store-level availability is verified from up-to-date official data, across Québec. Elsewhere, iQWine recommends from your cellar and via label or menu scan.",
+      en: "Store-level availability is verified from up-to-date official data, across Québec. Elsewhere, iQWine recommends from your cellar and via label or wine list scan.",
     },
   },
   {
@@ -170,16 +170,16 @@ Your cellar, your notes, your memories and the palate Octave has learned all sta
 
 Une demande, un conseil, peu importe le travail que ça lui demande derrière.
 
-Ajouter ou gérer vos bouteilles dans la cave n’utilise aucun conseil. Scanner une étiquette pour entrer une bouteille, photographier une étagère, importer un ticket de caisse ou un fichier, compléter la fiche d’un vin, laisser Octave apprendre votre goût : tout cela fait partie de votre cave, pas de vos conseils. Vous pouvez entrer mille bouteilles sans en toucher un seul.
+Ajouter ou gérer vos bouteilles dans la cave n’utilise aucun conseil. Scanner une étiquette pour entrer une bouteille, photographier une étagère, importer un reçu ou un fichier, compléter la fiche d’un vin, laisser Octave apprendre votre goût : tout cela fait partie de votre cave, pas de vos conseils. Vous pouvez entrer mille bouteilles sans en toucher un seul.
 
 Vos conseils reviennent chaque mois, le jour de votre facturation. Si vous payez à l’année, ils reviennent quand même tous les mois.
 
 Et si une panne technique empêche Octave de répondre, le conseil vous est rendu.`,
-      en: `A piece of personalized advice is one time you ask Octave for advice and it answers. A question about what to drink tonight. A wine list photographed at the restaurant. A whole menu to match, course by course. A question asked out loud, at the table or in the kitchen. A foreign label it translates for you. A bottle photographed in the store, to know whether you would like it.
+      en: `A piece of personalized advice is one time you ask Octave for advice and he answers. A question about what to drink tonight. A wine list photographed at the restaurant. A whole menu to match, course by course. A question asked out loud, at the table or in the kitchen. A foreign label he translates for you. A bottle photographed in the store, to know whether you would like it.
 
 One request, one piece of advice, however much work it takes behind the scenes.
 
-Adding or managing bottles in your cellar never uses any advice. Scanning a label to add a bottle, photographing a shelf, importing a receipt or a file, completing a wine’s details, letting Octave learn your taste: all of it belongs to your cellar, not to your advice. You can enter a thousand bottles without using a single piece of it.
+Adding or managing bottles in your cellar doesn’t use up any advice. Scanning a label to add a bottle, photographing a shelf, importing a receipt or a file, completing a wine’s details, letting Octave learn your taste: all of it belongs to your cellar, not to your advice. You can enter a thousand bottles without using a single piece of it.
 
 Your advice comes back every month, on your billing day. If you pay yearly, it still comes back every month.
 
@@ -250,7 +250,7 @@ Nothing is automatic at the end: since no card was ever given, you are never cha
     q: { fr: "Octave peut-il se tromper ?", en: "Can Octave be wrong?" },
     a: {
       fr: "Octave ne devine pas : il s’appuie sur des données de disponibilité réelles et à jour, votre cave et vos goûts, pas sur un assistant générique. Et il vous dit quand il hésite plutôt que d’inventer.",
-      en: "Octave doesn’t guess: it relies on real, up-to-date availability data, your cellar and your taste, not a generic assistant. And it tells you when it’s unsure rather than making things up.",
+      en: "Octave doesn’t guess: he relies on real, up-to-date availability data, your cellar and your taste, not a generic assistant. And he tells you when he’s unsure rather than making things up.",
     },
   },
   {
@@ -302,7 +302,7 @@ Nothing is automatic at the end: since no card was ever given, you are never cha
     },
     a: {
       fr: "Aucune fonctionnalité n’est réservée à un forfait : la cave, le scan, les accords, le mode Restaurant, l’exploration en magasin et les expériences de dégustation sont dans les trois, Gratuit compris. Ce qui change, c’est le nombre de conseils personnalisés d’Octave chaque mois, la taille de votre cave et le nombre d’utilisateurs, et chaque utilisateur garde son propre palais.",
-      en: "No feature is reserved to a plan: the cellar, scanning, pairings, Restaurant mode, in-store exploration and tasting experiences are in all three, Free included. What changes is how much personalized advice you get from Octave each month, the size of your cellar and how many users, and each user keeps their own palate.",
+      en: "No feature is reserved for a plan: the cellar, scanning, pairings, Restaurant mode, in-store exploration and tasting experiences are in all three, Free included. What changes is how much personalized advice you get from Octave each month, the size of your cellar and how many users, and each user keeps their own palate.",
     },
   },
   {

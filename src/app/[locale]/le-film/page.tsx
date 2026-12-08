@@ -8,10 +8,10 @@ const TEXTES = {
   fr: {
     title: 'Le film · iQWine',
     description:
-      'Le film iQWine : une minute pour comprendre ce que change une cave qui se souvient et un sommelier qui vous connaît. Du premier verre au dernier.',
+      'Le film iQWine : une minute pour comprendre ce que changent une cave qui se souvient et un sommelier qui vous connaît. Du premier verre au dernier.',
     ogTitle: 'Le film, iQWine',
     ogDescription:
-      'Une minute pour comprendre ce que change une cave qui se souvient et un sommelier qui vous connaît.',
+      'Une minute pour comprendre ce que changent une cave qui se souvient et un sommelier qui vous connaît.',
   },
   en: {
     title: 'The film · iQWine',

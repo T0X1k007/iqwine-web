@@ -68,7 +68,7 @@ export default function BetaContent({ turnstileSiteKey = '' }: BetaContentProps)
           <p className="mx-auto mt-4 max-w-md text-[15px] text-encre-2">
             {t(
               'Vous rejoignez un cercle restreint qui façonne iQWine avant tout le monde. En avant-première, vous mettez Octave à l’épreuve sur votre propre cave.',
-              'You join a small circle shaping iQWine before anyone else. Early on, you put Octave to the test on your own cellar.',
+              'You join a small circle shaping iQWine before anyone else. Before launch, you put Octave to the test on your own cellar.',
             )}
           </p>
         </header>
@@ -77,7 +77,7 @@ export default function BetaContent({ turnstileSiteKey = '' }: BetaContentProps)
           <p className="text-[15px] leading-relaxed text-encre">
             {t(
               'Ce n’est pas un accès gratuit : c’est une collaboration. Nous cherchons des passionnés qui ont une vraie cave, du temps pour explorer, et l’envie de nous dire ce qui fonctionne, et surtout ce qui ne fonctionne pas encore.',
-              'This isn’t free access, it’s a collaboration. We’re looking for enthusiasts with a real cellar, time to explore, and the urge to tell us what works, and especially what doesn’t yet.',
+              'This isn’t free access, it’s a collaboration. We’re looking for enthusiasts with a real cellar, time to explore, and the desire to tell us what works, and especially what doesn’t yet.',
             )}
           </p>
 
@@ -102,7 +102,7 @@ export default function BetaContent({ turnstileSiteKey = '' }: BetaContentProps)
           <p className="text-[14px] leading-relaxed text-encre-2">
             {t(
               'En retour : accès prioritaire et gratuit pendant la bêta, l’oreille directe de l’équipe, et votre empreinte sur un produit que vous aurez aidé à faire naître.',
-              'In return: priority, free access during the beta, the team’s direct ear, and your mark on a product you’ll have helped bring to life.',
+              'In return: priority, free access during the beta, a direct line to the team, and your mark on a product you’ll have helped bring to life.',
             )}
           </p>
 

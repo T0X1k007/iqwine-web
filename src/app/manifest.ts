@@ -17,16 +17,18 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'iQWine, L\'intelligence privée de votre cave',
+    // Un seul manifeste pour six langues : celui de la langue par défaut du
+    // site, l'anglais (décision d'Eric, 2026-12-06). Texte aligné sur l'accueil.
+    name: 'iQWine · Octave, your AI sommelier',
     short_name: 'iQWine',
     description:
-      'Le sommelier privé des collectionneurs modernes. Cellier vivant, mémoire de dégustation, mode Tonight.',
+      'Octave, your AI sommelier, learns your palate and helps you choose wine, in store or at a restaurant.',
     start_url: '/',
     display: 'standalone',
     background_color: '#150f0c',
     theme_color: '#150f0c',
     orientation: 'portrait',
-    lang: 'fr-CA',
+    lang: 'en',
     icons: [
       {
         src: '/icon.png',

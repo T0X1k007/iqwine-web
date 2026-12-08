@@ -37,7 +37,7 @@ const PILIERS: Pilier[] = [
     tagline: { fr: 'Le sommelier qui vous connaît.', en: 'The sommelier who knows you.' },
     line: {
       fr: 'Plus vous l’utilisez, plus il connaît votre palais.',
-      en: 'The more you use it, the more it knows your palate.',
+      en: 'The more you use it, the more he knows your palate.',
     },
   },
   {
@@ -48,7 +48,7 @@ const PILIERS: Pilier[] = [
     tagline: { fr: 'Chaque bouteille à son sommet.', en: 'Every bottle at its peak.' },
     line: {
       fr: 'Octave veille, vous ne manquez plus le moment.',
-      en: 'Octave watches over it, you never miss the moment.',
+      en: 'Octave keeps watch, so you never miss the moment.',
     },
   },
   {
@@ -67,7 +67,7 @@ const PILIERS: Pilier[] = [
     href: '/recevoir',
     emotion: { fr: 'Convivialité', en: 'Conviviality' },
     name: { fr: 'Recevoir', en: 'Hosting' },
-    tagline: { fr: 'Chaque repas, son fil de vins.', en: 'Every meal, its thread of wines.' },
+    tagline: { fr: 'Chaque repas, son fil de vins.', en: 'Every meal, its own line-up of wines.' },
     line: {
       fr: 'Octave compose la séquence de votre soirée.',
       en: 'Octave composes the sequence of your evening.',

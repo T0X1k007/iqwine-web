@@ -168,7 +168,7 @@ export default function BadgesPlateformes({
         {/* eslint-disable-next-line @next/next/no-img-element -- artwork officiel Apple, SVG servi tel quel (aucune conversion AVIF/WebP à faire) */}
         <img
           src={`/badges/app-store-${langueBadge}-${s.fichier}.svg`}
-          alt={t("Télécharger dans l'App Store", 'Download on the App Store')}
+          alt={t("Télécharger dans l’App Store", 'Download on the App Store')}
           width={139}
           height={44}
           className="block h-11 w-auto"

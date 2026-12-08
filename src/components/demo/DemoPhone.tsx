@@ -8,6 +8,7 @@ import OctaveAnneau from '@/components/octave/OctaveAnneau';
 import type { DemoCard } from '@/lib/demoData';
 import type { Locale } from '@/lib/i18n';
 import { formatPriceCad } from '@/lib/plans';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * DemoPhone, réplique « capture d'app » iQWine dans un cadre iPhone premium.
@@ -141,7 +142,7 @@ export default function DemoPhone({
               {card.vintage ? <span className="text-or tabular-nums"> {card.vintage}</span> : null}
             </h3>
             <p className="text-foreground-dim text-[13px] mt-0.5">
-              {card.producer} · {card.region}
+              {card.producer} · {nomRegion(locale, card.region)}
             </p>
 
             {/* Badge apogée / prix + dispo */}

@@ -131,7 +131,7 @@ export async function traiterContact(request: Request): Promise<Response> {
 
     const ip = getClientIp(request);
     if (!checkRate(ip)) {
-      return Response.json({ error: 'Too many requests.' }, { status: 429 });
+      return Response.json({ error: 'Too many requests.', code: 'trop' }, { status: 429 });
     }
 
     // Honeypot : champ caché « website » → si rempli, bot. On répond 200 sans rien faire.
@@ -148,10 +148,10 @@ export async function traiterContact(request: Request): Promise<Response> {
       return Response.json({ error: 'Catégorie invalide.' }, { status: 400 });
     }
     if (!EMAIL_REGEX.test(email) || email.length > LIMITS.email) {
-      return Response.json({ error: 'Courriel invalide.' }, { status: 400 });
+      return Response.json({ error: 'Courriel invalide.', code: 'courriel' }, { status: 400 });
     }
     if (message.length < 5 || message.length > LIMITS.message) {
-      return Response.json({ error: 'Message requis (5–5000 caractères).' }, { status: 400 });
+      return Response.json({ error: 'Message requis (5–5000 caractères).', code: 'message' }, { status: 400 });
     }
 
     /**
@@ -169,7 +169,7 @@ export async function traiterContact(request: Request): Promise<Response> {
       typeof body.turnstileToken === 'string' ? body.turnstileToken : null;
     if (!(await verifierTurnstile(turnstileToken, ip))) {
       return Response.json(
-        { error: 'Vérification anti-robot échouée. Réessayez.' },
+        { error: 'Vérification anti-robot échouée. Réessayez.', code: 'robot' },
         { status: 403 },
       );
     }

@@ -95,7 +95,7 @@ const TEXTES_ACCUEIL = {
     ogDescription: `Votre sommelier IA personnel : il apprend vos goûts, lit une carte des vins, accorde vos plats et connaît votre cave, jusqu'à l'apogée de chaque bouteille. Essai : ${TRIAL_SHORT.fr}, sans carte.`,
   },
   en: {
-    title: 'iQWine · Octave, the AI sommelier that learns your taste',
+    title: 'iQWine · Octave, the AI sommelier who learns your taste',
     description: `Octave, your AI sommelier, learns your palate and helps you choose wine, in store or at a restaurant. Free trial: ${TRIAL_SHORT.en}, no card.`,
     ogTitle: 'Octave. In tune with your taste.',
     ogDescription: `Your personal AI sommelier: he learns your taste, reads wine lists, pairs your meals and knows your cellar, down to each bottle's peak window. Free trial: ${TRIAL_SHORT.en}, no card.`,

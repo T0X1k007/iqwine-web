@@ -41,11 +41,11 @@ const MOMENTS: { fr: [string, string]; en: [string, string] }[] = [
   },
   {
     fr: ['J’hésite entre plusieurs', 'Je tranche selon votre palais, le plat et le moment, et j’assume mon choix.'],
-    en: ['I’m torn between a few', 'I decide by your palate, the dish and the moment, and I stand by my choice.'],
+    en: ['I’m torn between a few', 'I decide based on your palate, the dish and the moment, and I stand by my choice.'],
   },
   {
     fr: ['Je suis au restaurant', 'Photographiez la carte des vins. J’accorde à votre plat, dans votre budget, en quelques secondes.'],
-    en: ['I’m at the restaurant', 'Snap the wine list. I’ll pair it to your dish, within your budget, in seconds.'],
+    en: ['I’m at the restaurant', 'Snap the wine list. I’ll find the pairing for your dish, within your budget, in seconds.'],
   },
   {
     fr: ['J’achète une bouteille', 'Scannez l’étiquette. Je la lis selon VOTRE palais, pas selon une note moyenne anonyme.'],
@@ -55,17 +55,17 @@ const MOMENTS: { fr: [string, string]; en: [string, string] }[] = [
 
 const EXAMPLES: { label: { fr: string; en: string }; fr: string; en: string }[] = [
   {
-    label: { fr: 'Un grand Bordeaux mature', en: 'A mature great Bordeaux' },
+    label: { fr: 'Un grand Bordeaux mature', en: 'A great Bordeaux, fully mature' },
     fr: 'Il a passé le cap. Le fruit a cédé au cuir, au cèdre et au sous-bois, les tanins se sont faits dentelle. À ouvrir maintenant, sur une viande rouge ou un gibier. N’attendez plus, il vous offre son sommet.',
-    en: 'It’s over the threshold. Fruit has given way to leather, cedar and forest floor, the tannins now lace-fine. Open it now, with red meat or game. Don’t wait any longer, it’s at its summit.',
+    en: 'It’s over the threshold. Fruit has given way to leather, cedar and forest floor, the tannins now lace-fine. Open it now, with red meat or game. Don’t wait any longer: it’s at its peak.',
   },
   {
-    label: { fr: 'Un Pinot Noir délicat', en: 'A delicate Pinot Noir' },
+    label: { fr: 'Un pinot noir délicat', en: 'A delicate Pinot Noir' },
     fr: 'Tout en retenue. Griotte, rose fanée, une fraîcheur qui danse. Servez-le légèrement rafraîchi, sur un saumon grillé ou des champignons. Sa délicatesse est sa force, ne la couvrez pas.',
     en: 'All restraint. Morello cherry, faded rose, a freshness that dances. Serve it lightly chilled, with grilled salmon or mushrooms. Its delicacy is its strength, don’t bury it.',
   },
   {
-    label: { fr: 'Un Chardonnay boisé', en: 'An oaked Chardonnay' },
+    label: { fr: 'Un chardonnay boisé', en: 'An oaked Chardonnay' },
     fr: 'Beurre, noisette grillée, une pointe de vanille du fût. La bouche est ample, mais l’acidité tient la ligne. Superbe sur une volaille à la crème ou un homard. Sortez-le un quart d’heure avant, pas plus.',
     en: 'Butter, toasted hazelnut, a touch of barrel vanilla. The palate is broad, yet the acidity holds the line. Superb with creamy poultry or lobster. Take it out fifteen minutes ahead, no more.',
   },
@@ -82,12 +82,12 @@ const COMPARISON = {
     en: '“What should I drink with my braised beef tonight?”',
   },
   generic: {
-    fr: 'Un rouge corsé conviendrait, par exemple un Bordeaux, une Syrah ou un Côtes-du-Rhône.',
+    fr: 'Un rouge corsé conviendrait, par exemple un Bordeaux, une syrah ou un Côtes-du-Rhône.',
     en: 'A full-bodied red would work, say a Bordeaux, a Syrah or a Côtes-du-Rhône.',
   },
   octave: {
     fr: 'Ouvrez votre Barolo 2013 de Pio Cesare : il est à son apogée, ses tanins fondus adorent un braisé. Sinon, près de vous, je vois le Guigal Côtes-du-Rhône à 24,50 $ en stock, charnu et épicé, parfait ce soir.',
-    en: 'Open your 2013 Pio Cesare Barolo: it’s at its peak, its melted tannins love a braise. Otherwise, near you, I see the Guigal Côtes-du-Rhône at $24.50 in stock, fleshy and spiced, perfect tonight.',
+    en: 'Open your 2013 Pio Cesare Barolo: it’s at its peak, its silky tannins love a braise. Otherwise, near you, I see the Guigal Côtes-du-Rhône at $24.50 in stock, fleshy and spiced, perfect tonight.',
   },
 };
 
@@ -125,7 +125,7 @@ const PILLARS: {
         'J’apprends à chaque bouteille que vous notez',
         'À chaque recommandation que vous suivez',
         'À chaque préférence enregistrée',
-        'Plus vous me sollicitez, plus j’affine votre palais',
+        'Plus vous me sollicitez, plus j’affine ma lecture de votre palais',
       ],
       en: [
         'I learn from every bottle you rate',
@@ -150,7 +150,7 @@ const PILLARS: {
         'A bottle you already own',
         'Or one available right now near you',
         'Or both, side by side',
-        'Always by your palate, your meal, your context',
+        'Always guided by your palate, your meal, your context',
       ],
     },
   },
@@ -188,7 +188,7 @@ export default function OctaveContent() {
     },
     {
       caption: t('Trouvé près de vous', 'Found near you'),
-      sub: t('En rupture chez vous ? Octave la trouve près de vous.', 'Out at home? Octave finds it near you.'),
+      sub: t('En rupture chez vous ? Octave la trouve près de vous.', 'Run out at home? Octave finds it near you.'),
       card: getDemoCards('huitres', 'saq')[0],
       lift: '',
     },
@@ -348,12 +348,12 @@ export default function OctaveContent() {
               <blockquote className="font-[family-name:var(--font-display)] text-foreground/90 text-[19px] sm:text-[21px] leading-relaxed">
                 {t(
                   'Ce Châteauneuf-du-Pape traverse une magnifique phase d’expression. La mûre, la garrigue et les épices douces se posent sur des tanins fondus, et l’équilibre est remarquable. Il accompagnera parfaitement votre carré d’agneau aux herbes, et tiendra tête à un plateau de fromages affinés. Il est tout près de son apogée : exceptionnel ce soir, il gagnera encore en complexité d’ici deux à trois ans. Si vous voulez l’ouvrir maintenant, carafez-le une heure.',
-                  'This Châteauneuf-du-Pape is in a beautiful phase of expression. Blackberry, garrigue and sweet spice settle over melted tannins, and the balance is remarkable. It will pair perfectly with your herb-crusted rack of lamb, and stand up to a board of aged cheeses. It’s right near its peak: exceptional tonight, it will gain complexity over the next two to three years. If you’re opening it now, decant it for an hour.',
+                  'This Châteauneuf-du-Pape is in a beautiful phase of expression. Blackberry, garrigue and sweet spice settle over silky tannins, and the balance is remarkable. It will pair perfectly with your herb-crusted rack of lamb, and stand up to a board of aged cheeses. It’s right near its peak: exceptional tonight, it will gain complexity over the next two to three years. If you’re opening it now, decant it for an hour.',
                 )}
               </blockquote>
               <figcaption className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-body text-[11px] tracking-[0.14em] uppercase text-foreground-faint">
                 <span>{t('Apogée · maintenant → 2 ans', 'Peak · now → 2 yrs')}</span>
-                <span>{t('Tanins · fondus', 'Tannins · melted')}</span>
+                <span>{t('Tanins · fondus', 'Tannins · silky')}</span>
                 <span>{t('Acidité · fraîche', 'Acidity · fresh')}</span>
                 <span>{t('Corps · ample', 'Body · full')}</span>
               </figcaption>
@@ -361,7 +361,7 @@ export default function OctaveContent() {
             <p className="text-center text-muted-foreground text-[15px] mt-6 max-w-2xl mx-auto">
               {t(
                 'Je comprends votre cave et votre palais, j’apprends de vos habitudes et j’évolue avec vous. À chaque personne sa recommandation, jamais une fiche standard, jamais deux fois la même réponse.',
-                'I understand your cellar and your palate, I learn from your habits and evolve with you. A different recommendation for each person, never a stock card, never the same answer twice.',
+                'I understand your cellar and your palate, I learn from your habits and evolve with you. A different recommendation for each person, never a boilerplate answer, never the same answer twice.',
               )}
             </p>
           </FadeInOnScroll>

@@ -66,7 +66,7 @@ type Bilingue = { fr: string; en: string };
 const RECIT: (Bilingue & { pivot?: boolean })[] = [
   {
     fr: 'À la maison, le vin faisait déjà partie des plaisirs qu’on aimait partager. De mon côté, ma cave grandissait depuis plusieurs années, avec toutes les questions qui viennent avec elle : quel vin ouvrir ce soir ? Lequel garder encore ? Qu’est-ce qui accompagnerait vraiment ce plat ? Et quelles bouteilles risquaient de passer leur apogée pendant qu’on attendait une meilleure occasion ?',
-    en: 'At home, wine was already part of the pleasures we liked to share. On my side, my cellar had been growing for several years, with all the questions that come with it: which wine should we open tonight? Which one should we keep a little longer? What would truly go with this dish? And which bottles were at risk of sliding past their peak while we waited for a better occasion?',
+    en: 'At home, wine was already part of the pleasures we liked to share. For my part, my cellar had been growing for several years, with all the questions that come with it: which wine should we open tonight? Which one should we keep a little longer? What would truly go with this dish? And which bottles were at risk of sliding past their peak while we waited for a better occasion?',
   },
   {
     fr: 'J’ai commencé à étudier le vieillissement, la maturité, la conservation et les accords. Puis quelque chose d’inattendu s’est produit : mes proches ont commencé à se tourner vers moi pour choisir leurs vins.',
@@ -74,12 +74,12 @@ const RECIT: (Bilingue & { pivot?: boolean })[] = [
   },
   {
     fr: 'Quand Mégane m’a parlé de son idée, elle rejoignait naturellement toutes ces questions que je me posais déjà comme amateur de vin.',
-    en: 'When Mégane told me about her idea, it met, quite naturally, every question I was already asking myself as a wine lover.',
+    en: 'When Mégane told me about her idea, it connected quite naturally with every question I was already asking myself as a wine lover.',
     pivot: true,
   },
   {
-    fr: 'Entrepreneur québécois en technologie depuis toujours, j’ai eu envie de l’accompagner dans cette aventure. Depuis, je partage avec elle les échanges, les essais, les commentaires des premiers utilisateurs et surtout le plaisir de vivre cette aventure ensemble.',
-    en: 'A Québec technology entrepreneur from the start, I wanted to join her on this adventure. Since then, I have shared with her the conversations, the attempts, the feedback of the first users and, above all, the pleasure of living this adventure together.',
+    fr: 'Entrepreneur québécois en technologie depuis toujours, j’ai eu envie de l’accompagner dans ce projet. Depuis, je partage avec elle les échanges, les essais, les commentaires des premiers utilisateurs et surtout le plaisir de vivre cette aventure ensemble.',
+    en: 'A lifelong Québec tech entrepreneur, I wanted to join her on this adventure. Since then, I have shared with her the conversations, the trials, the feedback of the first users and, above all, the pleasure of living this adventure together.',
   },
 ];
 
@@ -161,7 +161,7 @@ const ERIC: Personne = {
   paragraphes: [
     {
       fr: 'Entrepreneur québécois en technologie depuis toujours et épicurien assumé, Éric collectionne le vin depuis plusieurs années avec une idée assez simple : avoir la bonne bouteille au bon moment.',
-      en: 'A Québec technology entrepreneur from the start and a self-confessed epicurean, Éric has been collecting wine for several years with a fairly simple idea: to have the right bottle at the right moment.',
+      en: 'A lifelong Québec tech entrepreneur and a self-confessed epicurean, Éric has been collecting wine for several years with a fairly simple idea: to have the right bottle at the right moment.',
     },
     {
       fr: 'Son expérience entrepreneuriale et son intérêt pour les nouvelles technologies lui permettent aujourd’hui d’accompagner Mégane dans son aventure avec iQWine.',
@@ -190,7 +190,7 @@ const VISION: { titre: Bilingue; paragraphes: Bilingue[] }[] = [
     titre: { fr: 'Le plaisir de choisir juste', en: 'The pleasure of choosing well' },
     paragraphes: [
       {
-        fr: 'Notre vision est simple, permettre à chaque amateur de vin de trouver plus facilement la bouteille qui lui ressemble.',
+        fr: 'Notre vision est simple : permettre à chaque amateur de vin de trouver plus facilement la bouteille qui lui ressemble.',
         en: 'Our vision is simple: to help every wine lover find, more easily, the bottle that feels like their own.',
       },
       {
@@ -431,8 +431,8 @@ export default function AProposContent() {
             <FadeInOnScroll>
               <p className={`max-w-[60ch] ${CORPS}`}>
                 {t(
-                  'Deux générations, deux regards différents et beaucoup de discussions autour d’une même idée. Mégane apporte sa créativité, sa vision et son instinct pour l’expérience. Éric apporte son expérience entrepreneuriale, sa curiosité technologique et sa passion du vin.',
-                  'Two generations, two different points of view and a great many conversations around one idea. Mégane brings her creativity, her vision and her instinct for experience. Éric brings his experience in business, his curiosity for technology and his passion for wine.',
+                  'Deux générations, deux regards différents et beaucoup de discussions autour d’une même idée. Mégane apporte sa créativité, sa vision et son instinct pour l’expérience utilisateur. Éric apporte son expérience entrepreneuriale, sa curiosité technologique et sa passion du vin.',
+                  'Two generations, two different points of view and a great many conversations around one idea. Mégane brings her creativity, her vision and her instinct for user experience. Éric brings his experience in business, his curiosity for technology and his passion for wine.',
                 )}
               </p>
             </FadeInOnScroll>

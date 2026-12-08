@@ -9,6 +9,7 @@ import { useLocale } from '@/lib/i18n';
 import { buildSignupUrl } from '@/lib/constants';
 import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 import { ArrowRight } from 'lucide-react';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * MOUVEMENT 3, « DEVANT LE RAYON », refonte v3 « À l'unisson ».
@@ -54,11 +55,11 @@ function CartePreuve() {
           <p className="font-[family-name:var(--font-display)] text-[20px] font-semibold leading-tight text-encre sm:text-[21px]">
             Riesling <span className="text-or-jour">2022</span>
           </p>
-          <p className="mt-0.5 text-[13px] text-encre-2">Trimbach · Alsace</p>
+          <p className="mt-0.5 text-[13px] text-encre-2">Trimbach · {nomRegion(locale, 'Alsace')}</p>
           <p className="mt-3 text-[13px] leading-snug text-encre-2 sm:text-[13.5px]">
             {t(
-              '« Votre palais aime l’acidité nette, celle-ci en est le manuel. »',
-              '“Your palate loves crisp acidity, this one is its handbook.”',
+              '« Votre palais aime l’acidité nette, celle-ci en est l’exemple parfait. »',
+              '“Your palate loves crisp acidity: this one is the textbook example.”',
             )}
           </p>
         </div>

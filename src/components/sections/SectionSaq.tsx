@@ -37,8 +37,8 @@ export default function SectionSaq() {
           </h2>
           <p className="iq-lead mt-6">
             {t(
-              "Octave ne se contente pas de recommander un vin. S'il n'est pas dans votre cave, il sait où le trouver : la bonne bouteille, en tablette, dans le magasin le plus proche, et si elle est disponible ce soir.",
-              'Octave doesn’t just recommend a wine. If it isn’t in your cellar, it knows where to find it: the right bottle, on the shelf, at the nearest store, and whether it’s available tonight.',
+              "Octave ne se contente pas de recommander un vin. S’il n’est pas dans votre cave, il sait où le trouver : la bonne bouteille, en tablette, dans le magasin le plus proche, et si elle est disponible ce soir.",
+              'Octave doesn’t just recommend a wine. If it isn’t in your cellar, he knows where to find it: the right bottle, on the shelf, at the nearest store, and whether it’s available tonight.',
             )}
           </p>
         </FadeInOnScroll>
@@ -61,7 +61,7 @@ export default function SectionSaq() {
         <FadeInOnScroll delay={0.2}>
           <p className="mt-10 font-[family-name:var(--font-display)] italic text-2xl sm:text-3xl text-or">
             {t(
-              "Pas seulement quoi ouvrir. Où l'avoir.",
+              "Pas seulement quoi ouvrir. Où l’avoir.",
               'Not just what to open. Where to get it.',
             )}
           </p>
@@ -100,7 +100,7 @@ export default function SectionSaq() {
               <span>
                 {t(
                   'En magasin · Outremont · Disponible en tablette',
-                  'Store · Outremont · In stock in-store',
+                  'In store · Outremont · On the shelf',
                 )}
               </span>
             </div>

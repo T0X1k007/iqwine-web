@@ -134,11 +134,11 @@ export default function SectionTroisMoments() {
             {choisir(locale, 'Au restaurant', 'At the restaurant')}
           </div>
           <p className="font-[family-name:var(--font-display)] text-foreground/90 text-xl sm:text-2xl leading-relaxed">
-            {choisir(locale, 'Vivino note une bouteille. ChatGPT ne voit pas la carte. Octave lit CETTE carte, pour CE plat, dans CE budget, à CETTE table.', 'Vivino rates a bottle. ChatGPT can’t see the list. Octave reads THIS list, for THIS dish, in THIS budget, at THIS table.')}
+            {choisir(locale, 'Vivino note une bouteille. ChatGPT ne voit pas la carte. Octave lit CETTE carte, pour CE plat, dans CE budget, à CETTE table.', 'Vivino rates a bottle. ChatGPT can’t see the list. Octave reads THIS list, for THIS dish, within THIS budget, at THIS table.')}
           </p>
           <span className="mx-auto mt-7 mb-6 block h-px w-12 bg-or/40" aria-hidden />
           <p className="font-[family-name:var(--font-display)] italic text-or text-lg sm:text-xl leading-relaxed">
-            {choisir(locale, 'Le seul sommelier qui vous suit jusqu’à la table du restaurant.', 'The only sommelier that follows you to the restaurant table.')}
+            {choisir(locale, 'Le seul sommelier qui vous suit jusqu’à la table du restaurant.', 'The only sommelier who follows you to the restaurant table.')}
           </p>
         </div>
       </FadeInOnScroll>
@@ -153,7 +153,7 @@ export default function SectionTroisMoments() {
       <FadeInOnScroll delay={0.55}>
         <div className="mt-16 sm:mt-20 text-center max-w-2xl mx-auto">
           <p className="font-[family-name:var(--font-display)] italic text-or/90 text-lg sm:text-xl leading-relaxed">
-            {choisir(locale, '« Conçu au Québec, par des amateurs de vin, pour une seule question : quoi ouvrir ce soir ? »', '"Made in Québec, by wine lovers, for one question: what should you open tonight?"')}
+            {choisir(locale, '« Conçu au Québec, par des amateurs de vin, pour une seule question : quoi ouvrir ce soir ? »', '“Made in Québec, by wine lovers, for one question: what should you open tonight?”')}
           </p>
         </div>
       </FadeInOnScroll>

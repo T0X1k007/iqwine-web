@@ -190,7 +190,7 @@ export const FREE_MAX_BOTTLES = FREE_PLAN.maxBottles;
  */
 export const CONSEILS_NOTE = {
   fr: "Une question posée, une réponse reçue : un conseil personnalisé d’Octave. Ajouter ou gérer vos bouteilles dans la cave n’utilise aucun conseil.",
-  en: "One question asked, one answer received: that’s one piece of Octave’s personalized advice. Adding or managing bottles in your cellar never uses any.",
+  en: "One question asked, one answer received: that’s one piece of Octave’s personalized advice. Adding or managing bottles in your cellar never uses any up.",
 } as const;
 
 /**
@@ -269,7 +269,7 @@ export function maxBottlesLabel(
   if (plan.maxBottles < 0)
     return choisir(locale, "Bouteilles illimitées", "Unlimited bottles");
   const n = plan.maxBottles.toLocaleString(BCP47[locale]);
-  return formater(choisir(locale, "Jusqu'à {n} bouteilles", "Up to {n} bottles"), { n });
+  return formater(choisir(locale, "Jusqu’à {n} bouteilles", "Up to {n} bottles"), { n });
 }
 
 /** « 14,95 » (fr) / « 14.95 » (en) depuis des cents. */

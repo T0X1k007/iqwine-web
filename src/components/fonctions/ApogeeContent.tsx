@@ -16,6 +16,7 @@ import { track, ANALYTICS_EVENTS } from '@/lib/analytics';
 import { ArrowRight } from 'lucide-react';
 import SectionFaq from '@/components/sections/SectionFaq';
 import { FAQ_APOGEE } from '@/lib/faq-fonctions';
+import { nomRegion } from '@/lib/regions';
 
 /**
  * /apogee — « Vous l'avez gardée dix ans. Vous l'avez ouverte un an trop
@@ -69,15 +70,15 @@ import { FAQ_APOGEE } from '@/lib/faq-fonctions';
  * `v0.163.0` sous la carte « Fenêtre de dégustation » (`Apogee.carte.statut*`
  * et `Apogee.carte.aBoireSansTarder` de `messages/fr.json` / `en.json`).
  *
- * ⚠️ EN ARBITRAGE côté app (CURRENT_STATE du 2026-11-06) : « À boire sans
- * tarder » (deux sens) et l'anglais « Safe until ». Si l'app les change, ce
- * tableau, `REPERES` et `FAQ_APOGEE` changent avec elle.
+ * Alignés sur l'app v0.190.0 (2026-12-08) : l'anglais « Safe until » y est devenu
+ * « Reliably good until », « Maximum ageing » « Ageing potential ». Si l'app les
+ * change encore, ce tableau, `REPERES` et `FAQ_APOGEE` changent avec elle.
  */
 const ETATS: { fr: string; en: string }[] = [
   { fr: 'Jeune', en: 'Young' },
   { fr: 'À boire maintenant', en: 'Drink now' },
   { fr: 'À boire sans tarder', en: 'Drink soon' },
-  { fr: 'Au-delà de la garde estimée', en: 'Beyond its estimated ageing' },
+  { fr: 'Au-delà de la garde estimée', en: 'Past its estimated ageing potential' },
 ];
 
 /** Les repères de la carte, tels que l'app les nomme (Guide `pourquoi-apogee`). */
@@ -86,7 +87,7 @@ const REPERES: { titre: { fr: string; en: string }; texte: { fr: string; en: str
     titre: { fr: 'Début', en: 'Start' },
     texte: {
       fr: 'L’année à partir de laquelle le vin est prêt. Avant, il gagne à patienter.',
-      en: 'The year from which the wine is ready. Before that, it gains from waiting.',
+      en: 'The year from which the wine is ready. Before that, it benefits from waiting.',
     },
   },
   {
@@ -97,17 +98,17 @@ const REPERES: { titre: { fr: string; en: string }; texte: { fr: string; en: str
     },
   },
   {
-    titre: { fr: 'Sûr jusqu’en', en: 'Safe until' },
+    titre: { fr: 'Sûr jusqu’en', en: 'Reliably good until' },
     texte: {
       fr: 'Jusqu’à quand, selon Octave, il restera vraiment bon après son apogée.',
-      en: 'Until when, in Octave’s judgment, it will stay truly good after its peak.',
+      en: 'How long, in Octave’s judgment, it will stay truly good after its peak.',
     },
   },
   {
-    titre: { fr: 'Garde maximale', en: 'Maximum ageing' },
+    titre: { fr: 'Garde maximale', en: 'Ageing potential' },
     texte: {
       fr: 'Jusqu’où il peut tenir en théorie, bien conservé. Au-delà, il risque de décliner.',
-      en: 'How far it can hold in theory, well stored. Beyond that, it may decline.',
+      en: 'How long it can last in theory, if well stored. Beyond that, it may decline.',
     },
   },
 ];
@@ -428,7 +429,7 @@ export default function ApogeeContent() {
                       src="/screenshots/01-fiche-vin.png"
                       alt={t(
                         'Fiche réelle d’un Brunello di Montalcino 2010 dans l’application iQWine.',
-                        'Real wine sheet for a 2010 Brunello di Montalcino in the iQWine app.',
+                        'The actual record for a 2010 Brunello di Montalcino in the iQWine app.',
                       )}
                       width={640}
                       height={1380}
@@ -510,7 +511,7 @@ export default function ApogeeContent() {
                       <p className="font-[family-name:var(--font-display)] text-[19px] font-semibold leading-tight text-encre sm:text-[20px]">
                         Barolo <span className="text-or-jour">2016</span>
                       </p>
-                      <p className="mt-0.5 text-[13px] text-encre-2">Pio Cesare · Piémont</p>
+                      <p className="mt-0.5 text-[13px] text-encre-2">Pio Cesare · {nomRegion(locale, 'Piémont')}</p>
                       <p className="mt-2.5 text-[13.5px] leading-snug text-encre-2">
                         {t(
                           'À boire d’ici 2027. C’est maintenant qu’elle est au mieux.',

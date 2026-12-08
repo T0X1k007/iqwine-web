@@ -178,7 +178,7 @@ export default function TarifsContent() {
       ),
       hint: t(
         "Le vrai écart entre les forfaits : la fréquence à laquelle vous demandez conseil.",
-        "The real gap between plans: how often you ask for advice.",
+        "The real difference between plans: how often you ask for advice.",
       ),
       cells: COMPARE_COLUMNS.map((p) => p.monthlyRecommendations.toString()),
     },
@@ -211,7 +211,7 @@ export default function TarifsContent() {
       label: t("Utilisateurs inclus", "Users included"),
       hint: t(
         "Chacun son palais : les goûts ne se mélangent jamais.",
-        "Each their own palate: tastes never blend.",
+        "To each their own palate: tastes never blend.",
       ),
       cells: COMPARE_COLUMNS.map((p) => p.includedUsers.toString()),
     },
@@ -293,7 +293,7 @@ export default function TarifsContent() {
           <p className="mt-4 font-[family-name:var(--font-display)] text-[14.5px] italic text-or/85 sm:mt-5">
             {t(
               "Une application créée par des passionnés, pour des passionnés de vin.",
-              "An app built by enthusiasts, for wine enthusiasts.",
+              "An app built by wine lovers, for wine lovers.",
             )}
           </p>
         </div>
@@ -530,7 +530,7 @@ export default function TarifsContent() {
               <p className="mt-1 text-[15px] text-encre-2">
                 {t(
                   "Voyez Octave à l’œuvre, et pourquoi ce n’est pas un assistant générique.",
-                  "See Octave at work, and why it isn’t a generic assistant.",
+                  "See Octave at work, and why he isn’t a generic assistant.",
                 )}
               </p>
             </div>
@@ -628,7 +628,7 @@ export default function TarifsContent() {
               href="/sommelier-ia"
               className="inline-flex items-center gap-1.5 font-medium text-bordeaux-jour transition-colors hover:text-or-jour"
             >
-              {t("Comment il vous connait", "How he knows you")}
+              {t("Comment il vous connaît", "How he knows you")}
               <ArrowRight size={14} strokeWidth={1.75} aria-hidden />
             </LocaleLink>
             <LocaleLink

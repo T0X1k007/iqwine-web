@@ -26,7 +26,7 @@ export default function Footer() {
     { label: t('Au restaurant', 'At the restaurant'), href: '/carte-des-vins' },
     { label: t('Accords mets-vins', 'Wine pairing'), href: '/accord-mets-vins' },
     { label: t('Le cellier', 'The cellar'), href: '/cellier-intelligent' },
-    { label: t('L’apogée', 'Peak window'), href: '/apogee' },
+    { label: t('L’apogée', 'Drinking window'), href: '/apogee' },
     { label: t('Octave, sommelier IA', 'Octave, AI sommelier'), href: '/sommelier-ia' },
     { label: t('Toutes les fonctions →', 'All features →'), href: '/fonctions' },
   ];
@@ -102,7 +102,7 @@ export default function Footer() {
               OQLF du 2026-08-14 : à rediscuter avant de le remettre. */}
           <p className="text-[11px] text-foreground-faint">
             {t(
-              "Réservé aux personnes en âge de consommer de l'alcool.",
+              "Réservé aux personnes en âge de consommer de l’alcool.",
               'For those of legal drinking age.',
             )}
           </p>

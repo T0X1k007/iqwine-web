@@ -181,7 +181,7 @@ export const GUIDE_CONSEILS: PageGuide = {
           q: { fr: 'Cette bouteille en rayon est-elle pour moi ?', en: 'Is this bottle on the shelf right for me?' },
           a: {
             fr: 'Photographiez-la devant le rayon : Octave rend un verdict qui n’est qu’à vous. Son affinité avec votre palais, si elle ferait doublon dans votre cave, le manque qu’elle comblerait, son apogée et son prix. Il ne vend rien et ne vous envoie vers aucun lien d’achat. Au fil de la visite, il garde la trace des bouteilles regardées.',
-            en: 'Photograph it right there at the shelf: Octave gives a verdict that is yours alone. How well it fits your palate, whether it would double up on your cellar, the gap it would fill, its peak and its price. He sells nothing and never sends you to a purchase link. As you browse, he keeps track of the bottles you looked at.',
+            en: 'Photograph it right there at the shelf: Octave gives a verdict that is yours alone. How well it fits your palate, whether it would duplicate a bottle you already have, the gap it would fill, its peak and its price. He sells nothing and never sends you to a purchase link. As you browse, he keeps track of the bottles you looked at.',
           },
         },
         {
@@ -196,7 +196,7 @@ export const GUIDE_CONSEILS: PageGuide = {
           id: 'guetteur-arrivages',
           q: { fr: 'Que sont les arrivages du mois ?', en: 'What are the monthly arrivals?' },
           a: {
-            fr: 'Une courte sélection, chaque mois, des nouveautés en magasin qui rejoignent votre palais. Octave confronte chaque nouveauté à votre profil et ne garde que celles qui vous ressemblent, avec le lien vers leur fiche. Une synthèse, pas un déluge. Le millésime exact, que le magasin n’affiche pas, reste à confirmer.',
+            fr: 'Une courte sélection, chaque mois, des nouveautés en magasin qui correspondent à votre palais. Octave confronte chaque nouveauté à votre profil et ne garde que celles qui vous ressemblent, avec le lien vers leur fiche. Une synthèse, pas un déluge. Le millésime exact, que le magasin n’affiche pas, reste à confirmer.',
             en: 'A short selection, each month, of new in-store wines that match your palate. Octave checks every new arrival against your profile and keeps only those that resemble you, each with a link to its listing. A digest, not a flood. The exact vintage, which the store doesn’t display, is still to be confirmed.',
           },
         },
@@ -235,7 +235,7 @@ export const GUIDE_CONSEILS: PageGuide = {
           q: { fr: 'Peut-on dire soi-même ce qu’on aime ?', en: 'Can I tell Octave what I like myself?' },
           a: {
             fr: 'Oui. Votre profil gustatif se règle sur cinq axes, du classique à l’aventureux ou du frais à l’ample par exemple, et accueille vos affinités et vos mots libres. Octave le lit à chaque recommandation, sans jamais le confondre avec ce qu’il déduit de vos verres : ce que vous affirmez aimer et ce que vos dégustations révèlent restent deux voix distinctes.',
-            en: 'Yes. Your tasting profile is set along five axes, from classic to adventurous or crisp to full-bodied for example, and welcomes your affinities and your own words. Octave reads it with every recommendation, never mixing it with what he deduces from your glasses: what you say you like and what your tastings reveal remain two distinct voices.',
+            en: 'Yes. Your tasting profile is set along five axes, from classic to adventurous or crisp to full-bodied for example, and welcomes your affinities and your own words. Octave reads it with every recommendation, never confusing it with what he deduces from your glasses: what you say you like and what your tastings reveal remain two distinct voices.',
           },
         },
         {
@@ -288,7 +288,7 @@ export const GUIDE_CAVE: PageGuide = {
           q: { fr: 'Comment inventorier beaucoup de bouteilles d’un coup ?', en: 'How do I log a lot of bottles at once?' },
           a: {
             fr: 'Avec l’Inventaire express : vous photographiez vos étagères une à une, et Octave lit les étiquettes. Il distingue ce qui est déjà en cave de ce qui est nouveau, et dit quand une étiquette lui échappe plutôt que de deviner. Vous révisez la liste, quantités et emplacements compris, et rien n’entre sans votre validation.',
-            en: 'With Express inventory: you photograph your shelves one at a time, and Octave reads the labels. He tells what’s already in your cellar from what’s new, and says when a label escapes him rather than guessing. You review the list, quantities and locations included, and nothing goes in without your approval.',
+            en: 'With Express inventory: you photograph your shelves one at a time, and Octave reads the labels. He tells apart what’s already in your cellar and what’s new, and says when a label escapes him rather than guessing. You review the list, quantities and locations included, and nothing goes in without your approval.',
           },
         },
         {
@@ -296,7 +296,7 @@ export const GUIDE_CAVE: PageGuide = {
           q: { fr: 'Peut-on importer sa cave depuis un fichier ou une autre application ?', en: 'Can I import my cellar from a file or another app?' },
           a: {
             fr: 'Oui. Apportez un fichier CSV, Excel ou JSON : votre tableur, ou l’export d’une autre application de cave. Octave reconnaît vos colonnes (nom, millésime, prix), vous montre ce qu’il a compris, et rien n’entre sans votre accord. Les vins mal reconnus s’affichent pour que vous les corrigiez d’un regard, puis l’import s’applique.',
-            en: 'Yes. Bring a CSV, Excel or JSON file: your spreadsheet, or an export from another cellar app. Octave recognizes your columns (name, vintage, price), shows you what he understood, and nothing goes in without your say. Wines he couldn’t recognize are flagged so you can fix them at a glance, then the import is applied.',
+            en: 'Yes. Bring a CSV, Excel or JSON file: your spreadsheet, or an export from another cellar app. Octave recognizes your columns (name, vintage, price), shows you what he understood, and nothing goes in without your approval. Wines he couldn’t recognize are flagged so you can fix them at a glance, then the import is applied.',
           },
         },
       ],
@@ -372,7 +372,7 @@ export const GUIDE_CAVE: PageGuide = {
           q: { fr: 'Où retrouver les vins déjà bus ?', en: 'Where do I find the wines I’ve already drunk?' },
           a: {
             fr: 'Dans le carnet. Une bouteille bue quitte votre cave et y entre, avec sa date, son moment et vos impressions, de la plus récente à la plus ancienne. Vous y relisez une dégustation passée, ou complétez à tête reposée une note écrite trop vite. C’est la mémoire de ce que vous avez vécu, pas seulement de ce que vous possédez.',
-            en: 'In your journal. A bottle you drink leaves your cellar and goes there, with its date, its moment and your impressions, from most recent to oldest. You can reread a past tasting, or finish a hurried note at leisure. It remembers what you lived, not just what you own.',
+            en: 'In your journal. A bottle you drink leaves your cellar and goes there, with its date, its moment and your impressions, from most recent to oldest. You can reread a past tasting, or finish a hurried note at leisure. It remembers what you have experienced, not just what you own.',
           },
         },
         {

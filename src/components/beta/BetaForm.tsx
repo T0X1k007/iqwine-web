@@ -1,6 +1,7 @@
 'use client';
 
 import { choisir } from '@/lib/traduction';
+import { messageEnvoiRefuse } from '@/lib/erreur-envoi';
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -50,7 +51,7 @@ const DEVICE: Opt[] = [
   { value: 'both', fr: 'Les deux', en: 'Both' },
 ];
 const TIME: Opt[] = [
-  { value: '<1', fr: 'Moins d’1 h', en: 'Less than 1 h' },
+  { value: '<1', fr: 'Moins d’une heure', en: 'Less than 1 h' },
   { value: '1-3', fr: '1 à 3 h', en: '1 to 3 h' },
   { value: '3+', fr: 'Plus de 3 h', en: 'More than 3 h' },
 ];
@@ -146,11 +147,8 @@ export default function BetaForm({ turnstileSiteKey = '' }: BetaFormProps) {
           }),
         });
         if (!res.ok) {
-          const data = (await res.json().catch(() => ({}))) as { error?: string };
-          throw new Error(
-            data.error ||
-              t('Une erreur est survenue. Réessayez.', 'Something went wrong. Try again.'),
-          );
+          const data = (await res.json().catch(() => ({}))) as { code?: string };
+          throw new Error(messageEnvoiRefuse(locale, data.code));
         }
         track(ANALYTICS_EVENTS.BETA_SUBMITTED, {});
         setSuccess(true);
@@ -178,8 +176,8 @@ export default function BetaForm({ turnstileSiteKey = '' }: BetaFormProps) {
         </p>
         <p className="max-w-md text-[15px] text-encre-2">
           {t(
-            'Les places sont limitées, nous revenons vers les profils retenus par courriel.',
-            'Spots are limited, we get back to selected applicants by email.',
+            'Les places sont limitées, nous communiquerons par courriel avec les candidats retenus.',
+            'Spots are limited; we’ll get back to selected applicants by email.',
           )}
         </p>
       </div>
@@ -269,7 +267,7 @@ export default function BetaForm({ turnstileSiteKey = '' }: BetaFormProps) {
           value={toolOther}
           onChange={(e) => setToolOther(e.target.value)}
           maxLength={80}
-          placeholder={t('Ex. CellarTracker, Vivino…', 'e.g. CellarTracker, Vivino…')}
+          placeholder={t('Ex. CellarTracker, Vivino…', 'E.g. CellarTracker, Vivino…')}
         />
       )}
       {renderSelect(

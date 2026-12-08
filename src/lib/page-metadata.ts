@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { CARTE_PARTAGE } from './carte-partage';
 import { OG_LOCALE, absoluteUrl, alternatesFor, isLocale, type Locale } from '@/lib/locale';
 import { localiser, type Bilingue } from '@/lib/traduction';
 
@@ -100,7 +101,7 @@ export function pageMetadata(
        * ajoute lui-même quand il compose la balise ; l'écrire ici la figerait
        * au build courant et servirait une image périmée au suivant.
        */
-      images: [absoluteUrl('/opengraph-image', locale)],
+      images: [{ url: absoluteUrl('/opengraph-image', locale), width: 1200, height: 630, alt: CARTE_PARTAGE[locale].alt }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -108,7 +109,7 @@ export function pageMetadata(
       description: t.ogDescription ?? t.description,
       // Même raison, même correctif : `summary_large_image` sans image est une
       // promesse que la carte ne peut pas tenir.
-      images: [absoluteUrl('/twitter-image', locale)],
+      images: [{ url: absoluteUrl('/twitter-image', locale), alt: CARTE_PARTAGE[locale].alt }],
     },
   };
 }

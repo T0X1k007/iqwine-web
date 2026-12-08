@@ -112,7 +112,7 @@ export default function OctaveDemoVideo({ locale }: { locale: Locale }) {
             playsInline
             preload="none"
             aria-label={t(
-              "Démonstration de l'application iQWine : les vins retenus par Octave, avec le pourquoi de chacun.",
+              "Démonstration de l’application iQWine : les vins retenus par Octave, avec le pourquoi de chacun.",
               'iQWine app demo: the wines Octave selected, each with its reason.'
             )}
           >

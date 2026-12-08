@@ -285,14 +285,14 @@ export default function ChoisirContent() {
                   className="mx-auto max-w-[24ch] font-[family-name:var(--font-display)] font-medium leading-[1.14] tracking-[-0.02em] lg:mx-0"
                   style={{ fontSize: 'clamp(28px, 4.2vw, 48px)' }}
                 >
-                  {riche(t('La bonne bouteille est peut-être <s>déjà plus près que vous pensez.</s>', 'The right bottle may already be <s>closer than you think.</s>'), {
+                  {riche(t('La bonne bouteille est peut-être <s>déjà plus près que vous ne le pensez.</s>', 'The right bottle may already be <s>closer than you think.</s>'), {
                     s: (morceau) => <span className="text-or">{morceau}</span>,
                   })}
                 </h2>
                 <p className="mx-auto mt-5 max-w-[50ch] text-[16px] leading-relaxed text-muted-foreground md:text-[17px] lg:mx-0">
                   {t(
                     'Dans votre cave ou près de chez vous, Octave vous aide à trouver une bouteille qui vous ressemble, au moment où vous en avez besoin.',
-                    'In your cellar or near you, Octave helps you find a bottle that feels like you, right when you need it.',
+                    'In your cellar or near you, Octave helps you find a bottle that suits you, right when you need it.',
                   )}
                 </p>
               </FadeInOnScroll>
@@ -301,7 +301,7 @@ export default function ChoisirContent() {
                   <OctaveAnneau size={15} className="shrink-0 text-or" />
                   {t(
                     'Disponible près de vous. Vérifié avant de vous y envoyer.',
-                    'Available near you. Verified before sending you out.',
+                    'Available near you. Checked before we send you there.',
                   )}
                 </p>
               </FadeInOnScroll>

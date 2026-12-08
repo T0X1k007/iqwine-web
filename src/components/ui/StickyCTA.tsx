@@ -56,7 +56,7 @@ export default function StickyCTA() {
               >
                 {/* Pastille repliée, très étroite : un seul mot tient. « Essai »
                     nommait l'objet supprimé ; « Commencer » nomme l'acte. */}
-                <span className="iq-small text-or font-medium">{t('Commencer', 'Start')}</span>
+                <span className="iq-small text-or font-medium">{t('Commencer', 'Get started')}</span>
                 <ChevronUp size={16} strokeWidth={2} className="text-or" />
               </button>
             </div>

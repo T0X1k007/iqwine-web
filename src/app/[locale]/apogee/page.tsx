@@ -29,7 +29,7 @@ const TEXTES = {
     ogDescription: 'Vous l’avez gardée dix ans. Ne l’ouvrez pas un an trop tard.',
   },
   en: {
-    title: 'When to drink a wine? Each bottle’s drinking window · iQWine',
+    title: 'When should you drink a wine? Each bottle’s drinking window · iQWine',
     description:
       'Young, drink now or drink soon: Octave reads the window of every bottle in your cellar, says where it comes from, and lets you know at the right moment.',
     ogTitle: 'The drinking window, tracked by Octave',

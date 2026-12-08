@@ -18,7 +18,7 @@ const TEXTES = {
     description: `Devant le rayon, une seule question : laquelle est pour vous ? Octave connaît votre palais et votre budget. Essai : ${TRIAL_SHORT.fr}, sans carte.`,
   },
   en: {
-    title: 'How to choose a good wine? Your AI sommelier guides you',
+    title: 'How do you choose a good wine? Your AI sommelier guides you',
     description: `Hundreds of labels, one question: which one is for you? Octave knows your palate and your budget. Free trial: ${TRIAL_SHORT.en}, no card.`,
   },
 } as const;

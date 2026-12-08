@@ -30,8 +30,8 @@ export default function SectionFilm() {
           </h2>
           <p className="iq-lead mx-auto mt-6 max-w-2xl">
             {t(
-              'Ce que change une cave qui se souvient, et un sommelier qui vous connaît, du premier verre au dernier.',
-              'What changes when your cellar remembers, and a sommelier who knows you, from the first glass to the last.',
+              'Ce que changent une cave qui se souvient et un sommelier qui vous connaît, du premier verre au dernier.',
+              'What changes when your cellar remembers and your sommelier knows you, from the first glass to the last.',
             )}
           </p>
         </div>

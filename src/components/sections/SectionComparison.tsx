@@ -207,7 +207,7 @@ export default function SectionComparison() {
           <p className="mt-10 text-center font-[family-name:var(--font-display)] italic text-or/90 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto">
             {t(
               '« On ne range pas un musée. On vous dit quelle bouteille ouvrir. »',
-              '"We don’t curate a museum. We tell you which bottle to open."',
+              '“We don’t curate a museum. We tell you which bottle to open.”',
             )}
           </p>
         </FadeInOnScroll>
