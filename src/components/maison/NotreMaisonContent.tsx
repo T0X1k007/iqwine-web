@@ -131,31 +131,10 @@ export default function NotreMaisonContent() {
         </div>
       </SectionWrapper>
 
-      {/* LE MOT DU FONDATEUR */}
-      <SectionWrapper tone="light" withDivider rhythm="standard">
-        <div className="mx-auto max-w-3xl">
-          <FadeInOnScroll>
-            <div className="text-center mb-10">
-              <p className="iq-eyebrow mb-5">{t('Le mot du fondateur', 'A word from the founder')}</p>
-            </div>
-            {/* Note fondateur, verbatim de conviction à confirmer par Éric ; une vraie photo du fondateur pourra être ajoutée ici quand dispo. */}
-            <figure className="rounded-2xl border border-or/15 bg-or/[0.03] p-8 lg:p-12 text-center">
-              <blockquote className="font-[family-name:var(--font-display)] italic text-foreground/90 text-[21px] sm:text-[24px] leading-relaxed max-w-2xl mx-auto">
-                {t(
-                  '« Je n’ai pas voulu construire une application de plus. Je voulais une cave qui se souvienne, et un sommelier qui en tire la bonne bouteille, au bon moment. C’est tout ce qu’on construit. »',
-                  '“I didn’t set out to build one more app. I wanted a cellar that remembers, and a sommelier who draws the right bottle from it, at the right moment. That is all we build.”',
-                )}
-              </blockquote>
-              <figcaption className="mt-8 font-body text-[11px] tracking-[0.14em] uppercase text-foreground-faint">
-                {t(
-                  'Éric · Fondateur, iQWine',
-                  'Éric · Founder, iQWine',
-                )}
-              </figcaption>
-            </figure>
-          </FadeInOnScroll>
-        </div>
-      </SectionWrapper>
+      {/* « Le mot du fondateur » RETIRÉ le 2026-12-08 : signé « Éric · Fondateur »,
+          il contredisait la décision LOCKED du 2026-09-25 (Mégane est la fondatrice,
+          Éric n'est jamais présenté comme fondateur ni créateur). Ne pas le
+          réattribuer à Mégane sans un texte venant d'elle. */}
 
       {/* SCEAU DE CLÔTURE */}
       <SectionWrapper withDivider rhythm="editorial">

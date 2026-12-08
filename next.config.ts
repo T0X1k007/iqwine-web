@@ -44,6 +44,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
+    // La page 404 de marque (`app/global-not-found.tsx`) : le layout racine
+    // vit sous `[locale]`, aucun `not-found.tsx` commun n'est possible.
+    globalNotFound: true,
   },
   async headers() {
     // Content Security Policy et en-têtes de sécurité : `lib/regles-de-bord`.
