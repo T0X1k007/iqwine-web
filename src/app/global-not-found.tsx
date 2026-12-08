@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { TEXTES_404, ACCUEILS_404 } from '@/lib/page-404';
 import './polices.css';
 import './globals.css';
 
@@ -11,47 +12,38 @@ import './globals.css';
  * layout commun où poser un `not-found.tsx`, d'où `global-not-found`
  * (`experimental.globalNotFound` dans `next.config.ts`).
  *
- * Une seule page statique pour toutes les langues : l'export Cloudflare
- * l'écrit dans `out/404.html` et le Worker la sert avec le statut 404
- * (`not_found_handling: 404-page`). Elle ne peut donc pas connaître la langue
- * du visiteur : elle parle anglais (la langue par défaut) et offre l'accueil
- * dans chacune des six langues, chacun dans sa propre langue. Aucun texte ici
- * ne passe par les dictionnaires : il n'y a ni `choisir` ni hydratation.
+ * Next la rend en ANGLAIS (`out/404.html`). L'export Cloudflare en écrit une
+ * copie par langue (`out/<langue>/404.html`, voir `lib/page-404.ts`) : le
+ * Worker sert la plus proche du chemin demandé, avec le statut 404. Le logo
+ * mène à la racine, qui négocie la langue du visiteur.
  */
-export const metadata: Metadata = {
-  title: 'Page not found · iQWine',
-  description: 'This page does not exist. Return to iQWine, your personal sommelier.',
-};
+const EN = TEXTES_404.en;
 
-const ACCUEILS = [
-  { lang: 'en', href: '/en', label: 'Back to home' },
-  { lang: 'fr', href: '/fr', label: 'Retour à l’accueil' },
-  { lang: 'es', href: '/es', label: 'Volver al inicio' },
-  { lang: 'pt', href: '/pt', label: 'Voltar ao início' },
-  { lang: 'it', href: '/it', label: 'Torna alla home' },
-  { lang: 'de', href: '/de', label: 'Zur Startseite' },
-] as const;
+export const metadata: Metadata = {
+  title: EN.titre,
+  description: EN.description,
+};
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <main className="min-h-screen flex items-center justify-center px-6 py-20">
           <div className="mx-auto max-w-xl text-center">
-            <Link href="/en" aria-label="iQWine" className="inline-block mb-10">
+            <Link href="/" aria-label="iQWine" className="inline-block mb-10">
               {/* eslint-disable-next-line @next/next/no-img-element -- page statique hors layout, même fichier que `Logo` */}
               <img src="/logo-iqwine.png" alt="" width={57} height={64} />
             </Link>
             <p className="iq-eyebrow mb-5">404</p>
             <h1 className="font-[family-name:var(--font-display)] italic text-or text-4xl sm:text-5xl leading-tight">
-              This bottle is not in the cellar.
+              {EN.h1}
             </h1>
             <p className="mt-6 font-body text-muted-foreground text-[17px] leading-relaxed">
-              The page you are looking for does not exist or has moved.
+              {EN.texte}
             </p>
-            <nav aria-label="Home" className="mt-12">
+            <nav aria-label={EN.nav} className="mt-12">
               <ul className="flex flex-col items-center gap-3 font-body text-[15px]">
-                {ACCUEILS.map(({ lang, href, label }) => (
+                {ACCUEILS_404.map(({ lang, href, label }) => (
                   <li key={lang}>
                     <Link
                       href={href}

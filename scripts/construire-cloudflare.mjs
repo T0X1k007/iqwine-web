@@ -26,7 +26,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { LOCALES } from '../src/lib/locale.ts';
+import { LOCALES, BCP47 } from '../src/lib/locale.ts';
+import { TEXTES_404 } from '../src/lib/page-404.ts';
 import { SLUGS_TRADUITS, enTetesDeSecurite, redirectionsPermanentes } from '../src/lib/regles-de-bord.ts';
 
 const RACINE = new URL('..', import.meta.url).pathname;
@@ -88,6 +89,34 @@ for (const { langue, dossier, slug } of SLUGS_TRADUITS) {
     const vers = join(OUT, langue, slug + suffixe);
     cpSync(de, vers, { recursive: true });
     rmSync(de, { recursive: true, force: true });
+  }
+}
+
+// ── 2 bis. La page 404 dans chaque langue ───────────────────────────────────
+// Next ne rend qu'une 404, en anglais (`app/global-not-found.tsx`). Cloudflare
+// sert le `404.html` le plus proche du chemin demandé : une copie par dossier
+// de langue, ses textes remplacés depuis la même source (`lib/page-404.ts`),
+// donne `/es/xyz` en espagnol. Chaque texte anglais doit être trouvé, sinon la
+// construction échoue plutôt que de publier une 404 à moitié traduite.
+{
+  const modele = readFileSync(join(OUT, '404.html'), 'utf8');
+  const en = TEXTES_404.en;
+  for (const l of LOCALES) {
+    const t = TEXTES_404[l];
+    let html = modele;
+    const remplacer = (avant, apres, quoi) => {
+      if (!html.includes(avant)) {
+        console.error(`✗ 404 ${l} : « ${quoi} » introuvable dans out/404.html`);
+        process.exit(1);
+      }
+      html = html.split(avant).join(apres);
+    };
+    remplacer('<html lang="en"', `<html lang="${BCP47[l]}"`, 'html lang');
+    for (const cle of ['titre', 'description', 'h1', 'texte']) remplacer(en[cle], t[cle], cle);
+    remplacer(`aria-label="${en.nav}"`, `aria-label="${t.nav}"`, 'nav');
+    // Le même attribut dans le flux RSC du HTML, pour que l'hydratation concorde.
+    remplacer(`\\"aria-label\\":\\"${en.nav}\\"`, `\\"aria-label\\":\\"${t.nav}\\"`, 'nav RSC');
+    writeFileSync(join(OUT, l, '404.html'), html);
   }
 }
 

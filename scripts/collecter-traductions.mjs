@@ -33,8 +33,12 @@ const LANGUES = ['es', 'pt', 'it', 'de'];
 const construction = process.argv.includes('--construction');
 const verifier = process.argv.includes('--verifier');
 
-/** Fichiers dont les paires `{ fr, en }` ne sont PAS des textes (slugs, réglages). */
-const EXCLUS = new Set(['src/lib/locale.ts', 'src/lib/regles-de-bord.ts', 'src/lib/traduction.ts']);
+/**
+ * Fichiers dont les paires `{ fr, en }` ne passent PAS par les dictionnaires :
+ * slugs et réglages, et la page 404, qui porte elle-même ses six langues
+ * (`lib/page-404.ts`, copiées par `construire-cloudflare.mjs`).
+ */
+const EXCLUS = new Set(['src/lib/locale.ts', 'src/lib/regles-de-bord.ts', 'src/lib/traduction.ts', 'src/lib/page-404.ts']);
 
 const textes = new Map(); // en → { fr, fichiers:Set }
 
