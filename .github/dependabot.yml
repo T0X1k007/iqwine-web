@@ -1,0 +1,16 @@
+# Mises a jour de versions (decision d'Eric du 2026-12-12, mandat de reparation autonome).
+# Les alertes et les correctifs de securite sont actives dans les reglages du depot et ne dependent pas de ce fichier.
+# Une seule PR groupee par mois, patch et mineures seulement : pas de doublon, pas de CI sans valeur. Les majeures restent manuelles.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      patch-et-mineures:
+        update-types: [patch, minor]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
